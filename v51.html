@@ -1,4 +1,4 @@
-<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Mekong Manager · V49 thử nghiệm online</title><meta name="theme-color" content="#080b3a"><meta name="apple-mobile-web-app-title" content="Mekong"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./mekong-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./mekong-icon-180.png"><link rel="manifest" href="./mekong-manifest.webmanifest">
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Global Manager · V49 thử nghiệm online</title><meta name="theme-color" content="#08172e"><meta name="apple-mobile-web-app-title" content="Global Manager"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./global-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./global-icon-180.png"><link rel="manifest" href="./global-manifest.webmanifest">
 <script>
 function moneyNum44(v){
  let s=String(v??'').trim();
@@ -180,7 +180,18 @@ article{display:grid;grid-template-columns:51% 49%;border-radius:19px}.hero,.pre
 .work11 .av10{vertical-align:middle;margin-right:8px}.work11 #supInner{min-width:0}.work11 .item8{overflow-wrap:anywhere}
 @media(max-width:1000px){.work11 .counts{grid-template-columns:1fr 1fr}.work11 .banner11{padding:12px}}
 </style>
-<header><div class=id14></div><div class=time14></div><button class="staff push primary" onclick="pin(0)" data-i=user>NV Kinh doanh</button><button class=staff onclick="pin(1)" data-i=team>Giám sát</button><button class=staff onclick="pin(2)" data-i=shield>Quản lý KD</button><button class=staff onclick="director27()">Giám đốc</button><button class=staff data-i=bell aria-label="Thông báo" onclick="pin(0,3)"></button><button class=staff onclick="lockApp()" aria-label="Khóa" data-i="shield">Khóa</button><button id=leave class=push onclick="pin(3)">Thoát trình chiếu</button><div class="staff" id="shiftBar"><button id="elapsed" onclick="pin(0)"></button><button id="visitBtn" onclick="toggleVisit()"></button></div></header>
+<style>
+#gmIntro49{position:fixed;inset:0;z-index:2147483646;background:#08172e;color:#fff;display:grid;place-items:center;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;animation:gmIntroOut49 .2s ease 1.2s forwards}
+#gmIntro49 .gmCenter49{text-align:center;padding:24px}
+#gmIntro49 .gmLogo49{width:clamp(105px,24vw,175px);height:auto;display:block;margin:0 auto 14px;border-radius:24px}
+#gmIntro49 strong{display:block;font-size:clamp(24px,5vw,40px);letter-spacing:.045em;font-weight:800;line-height:1.2}
+#gmIntro49 .gmSub49{color:#c3eae3;margin-top:9px;font-size:clamp(13px,2.3vw,18px)}
+#gmIntro49 .gmBar49{width:65px;height:3px;border-radius:4px;background:#00bf9a;margin:26px auto 0;transform-origin:left;animation:gmBarIn49 1.15s ease-out both}
+#gmIntro49 .gmBy49{position:absolute;bottom:max(32px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#d3dce9;font-size:14px}
+@keyframes gmBarIn49{from{transform:scaleX(.1)}to{transform:scaleX(1)}}@keyframes gmIntroOut49{to{opacity:0;visibility:hidden;pointer-events:none}}
+@media(prefers-reduced-motion:reduce){#gmIntro49{animation-duration:.01s}#gmIntro49 .gmBar49{animation:none}}
+</style><div id="gmIntro49" role="status" aria-label="Global Manager, Developed by Mr. Trai"><div class="gmCenter49"><img class="gmLogo49" src="./global-icon-512.png" width="512" height="512" alt=""><strong>GLOBAL MANAGER</strong><div class="gmSub49">Smart Business Management</div><div class="gmBar49" aria-hidden="true"></div></div><div class="gmBy49">Developed by Mr. Trai</div></div>
+<style>.gmBrand49{display:flex;align-items:center;gap:7px;flex-shrink:0;color:#08172e;font-weight:800;font-size:12px;letter-spacing:.025em}.gmBrand49 img{width:32px;height:32px;border-radius:8px;display:block}@media(max-width:720px){.gmBrand49 b{display:none}}</style><header><div class="gmBrand49"><img src="./global-icon-32.png" width="32" height="32" alt="Global Manager"><b>GLOBAL MANAGER</b></div><div class=id14></div><div class=time14></div><button class="staff push primary" onclick="pin(0)" data-i=user>NV Kinh doanh</button><button class=staff onclick="pin(1)" data-i=team>Giám sát</button><button class=staff onclick="pin(2)" data-i=shield>Quản lý KD</button><button class=staff onclick="director27()">Giám đốc</button><button class=staff data-i=bell aria-label="Thông báo" onclick="pin(0,3)"></button><button class=staff onclick="lockApp()" aria-label="Khóa" data-i="shield">Khóa</button><button id=leave class=push onclick="pin(3)">Thoát trình chiếu</button><div class="staff" id="shiftBar"><button id="elapsed" onclick="pin(0)"></button><button id="visitBtn" onclick="toggleVisit()"></button></div></header>
 <main><div class="row intro"><div><h1 id=heading>Bộ công cụ bán hàng</h1><p id=subtitle>Chọn giải pháp để giới thiệu đến khách hàng.</p></div><button class="push staff primary" onclick="showcase(true)" data-i=screen>Trình chiếu</button></div>
 <div class=grid id=cards></div><div class=bottom><span class=status>Demo ngoại tuyến</span><span id=date></span><span class="push staff" id=clock></span></div></main>
 <nav><button data-i=user onclick="pin(0,2)">Khách hàng</button><button data-i=pen onclick="pin(0,10)">Đăng ký dùng thử</button><button data-i=doc onclick="pin(0,11)">Hồ sơ hợp đồng</button><button data-i=cal onclick="pin(0,3)">Lịch hẹn</button></nav>
@@ -483,7 +494,7 @@ function box(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h)}
 function text38(s,x,y,size=27,color='#15334e',bold=false,max=1080){g.fillStyle=color;g.font=(bold?'bold ':'')+size+'px Arial';g.fillText(s,x,y,max)}
 function block(s,y){let a=Array.from(s||'—');for(let i=0;i<a.length;i+=70)text38(a.slice(i,i+70).join(''),80,y+i/70*35,26)}
 box(0,0,1240,1754,'white');box(0,0,1240,240,'#132f51')
-text38('MEKONG    /    MẪU THỬ NỘI BỘ',80,68,25,'#85eada',true)
+text38('GLOBAL MANAGER    /    MẪU THỬ NỘI BỘ',80,68,25,'#85eada',true)
 text38('HỢP ĐỒNG DỊCH VỤ · '+p.product,80,139,46,'white',true)
 text38(p.code+'     /     '+(p.renew?'Tái ký':'Ký mới')+'     /     '+pretty(p.date),80,198,27,'#d6e6ff')
 text38('01     THÔNG TIN ĐĂNG KÝ',80,307,27,'#086d69',true)
@@ -697,7 +708,7 @@ function line(a,b,end=R,color=border){rect(a,b,end-a,2,color)}
 function wrap(value,width,size=27,bold=false){
 font(size,bold);let out=[];for(let para of String(value??'—').split(/\r?\n/)){let row='';for(let word of para.split(/\s+/)){if(x.measureText(word).width>width){for(let ch of word){if(x.measureText(row+ch).width>width){out.push(row);row=''}row+=ch}continue}let next=row?row+' '+word:word;if(row&&x.measureText(next).width>width){out.push(row);row=word}else row=next}out.push(row||' ')}return out
 }
-function page(){c=document.createElement('canvas');c.width=W;c.height=H;x=c.getContext('2d');pages.push(c);rect(0,0,W,H,'#fff');rect(0,0,W,18,teal);text('MEKONG MANAGER',M,72,25,true,teal);text('PHIẾU CÔNG TÁC',R,72,25,true,gray,'right');line(M,99);y=123;if(pages.length>1){text('Tiếp theo · '+d.code,M,y,24,true);y+=48}}
+function page(){c=document.createElement('canvas');c.width=W;c.height=H;x=c.getContext('2d');pages.push(c);rect(0,0,W,H,'#fff');rect(0,0,W,18,teal);text('GLOBAL MANAGER',M,72,25,true,teal);text('PHIẾU CÔNG TÁC',R,72,25,true,gray,'right');line(M,99);y=123;if(pages.length>1){text('Tiếp theo · '+d.code,M,y,24,true);y+=48}}
 function need(h){if(y+h>B)page()}
 function section(t){need(75);rect(M,y,6,36,teal);text(t,M+20,y+28,28,true);y+=45}
 function lines(label,value,w=R-M){let vals=wrap(value||'—',w,27);need(65);text(label,M,y+21,21,true,gray);y+=34;for(let v of vals){need(34);text(v,M,y+25,26);y+=34}y+=6}
