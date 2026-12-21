@@ -1,4 +1,4 @@
-<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Global Manager · GM77 Pilot</title><meta name="theme-color" content="#174c83"><meta name="apple-mobile-web-app-title" content="Global Manager"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./global-blue-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./global-blue-icon-180.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Global Manager · GM77.1 · 5 phút</title><meta name="theme-color" content="#174c83"><meta name="apple-mobile-web-app-title" content="Global Manager"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./global-blue-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./global-blue-icon-180.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script>
 function moneyNum44(v){
  let s=String(v??'').trim();
@@ -2097,7 +2097,7 @@ function dispatchBoundary73(){let a=syncLinked71(),meta=a&&syncMeta71(a.uid);ret
 let syncAccountLast71='';
 
 /* GM77 – isolated, encrypted, event-driven pilot. No production writes. */
-let gm77Client=null,gm77Session=null,gm77Key=null,gm77Channel=null,gm77Busy=false,gm77Again=false,gm77Catch=false,gm77Timer=null,gm77Info='',gm77Last=0,gm77Conflicts=0,gm77Ready=false,gm77Remote=new Map();
+let gm77Client=null,gm77Session=null,gm77Key=null,gm77Busy=false,gm77Timer=null,gm77Info='',gm77Last=0,gm77Conflicts=0,gm77Ready=false,gm77Remote=new Map(),gm77Next=0,gm77Sent=0,gm77Received=0,gm77ServerCount=0; const gm77Period=300000;
 const gm77Prefix='gm76.dirty.',gm77Enc=new TextEncoder(),gm77Dec=new TextDecoder();
 function gm77B64(a){let s='';for(let j=0;j<a.length;j+=8192)s+=String.fromCharCode(...a.subarray(j,j+8192));return btoa(s)}
 function gm77Bytes(s){return Uint8Array.from(atob(s),x=>x.charCodeAt(0))}
@@ -2111,11 +2111,11 @@ function gm77Status(){
  if(gm77Busy)return {color:'yellow',title:'Đang đồng bộ',detail:n+' nhóm chờ'};
  if(gm77Conflicts||gm77Info)return {color:'yellow',title:'Cần kiểm tra',detail:gm77Info||gm77Conflicts+' nhóm xung đột, giữ dữ liệu trên máy'};
  if(n)return {color:'yellow',title:'Chờ đồng bộ',detail:n+' nhóm thay đổi'};
- return {color:gm77Last?'green':'yellow',title:gm77Last?'Đã đồng bộ':'Đã ghép máy',detail:gm77Last?'Lần cuối: '+new Date(gm77Last).toLocaleTimeString('vi-VN'):'Chờ đối chiếu máy chủ'};
+ return {color:gm77Last?'green':'yellow',title:gm77Last?(gm77ServerCount?'Đã đối chiếu':'Máy chủ chưa có dữ liệu'):'Đã ghép máy',detail:gm77Last?'Kiểm tra lúc '+new Date(gm77Last).toLocaleTimeString('vi-VN')+' · Gửi '+gm77Sent+' · Nhận '+gm77Received+' · Kho máy chủ '+gm77ServerCount+' nhóm':'Chờ đối chiếu máy chủ'};
 }
 function gm77Render(){
  let p=syncPanelDialog71?.querySelector('.sync71content');if(!p)return;
- p.innerHTML='<h2>Đồng bộ GM77 · Thử nghiệm</h2><p class=sync71status></p><p><b>Chỉ dùng dữ liệu giả.</b> Kho thử độc lập với app v51. Các máy ghép cùng mã dùng chung kho thử nghiệm; chưa phân quyền riêng cho sale và quản lý trên máy chủ.</p><p>Tự gửi khi lưu/sửa/gửi nội dung, khi có mạng trở lại. Ảnh, tệp lớn, mã PIN và dữ liệu xung đột không tự ghi đè.</p>'+
+ p.innerHTML='<h2>Đồng bộ GM77.1 · Mỗi 5 phút</h2><p class=sync71status></p><p><b>Chỉ dùng dữ liệu giả.</b> Kho thử độc lập với app v51. Các máy ghép cùng mã dùng chung kho thử nghiệm; chưa phân quyền riêng cho sale và quản lý trên máy chủ.</p><p>Tự kiểm tra và gửi/nhận mỗi 5 phút khi app đang mở và có Internet. Có mạng trở lại sẽ kiểm tra ngay. Chỉ gửi nhóm thay đổi; ảnh, tệp lớn, mã PIN và dữ liệu xung đột không tự ghi đè.</p>'+
  (gm77Session&&gm77Key?'<button type=button class=primary onclick="gm77Kick(true)">Đồng bộ ngay</button>':'<form id=gm77pair><label>Mã ghép thiết bị<input name=code type=password autocomplete=off required placeholder="Mã do quản lý cấp"></label><button type=submit class=primary>Ghép thiết bị thử</button><p class=sync71err role=status></p></form>');
  let f=p.querySelector('form');if(f)f.onsubmit=gm77Pair;syncPaint71();
 }
@@ -2127,7 +2127,7 @@ async function gm77Init(){
  try{let b=localStorage.getItem('gm77-pilot-key');if(b)gm77Key=await crypto.subtle.importKey('raw',gm77Bytes(b),'AES-GCM',false,['encrypt','decrypt']);
  let {data,error}=await gm77Client.auth.getSession();if(error)throw error;gm77Session=data.session;
  gm77Client.auth.onAuthStateChange((event,session)=>{gm77Session=session;if(event==='SIGNED_OUT')gm77Info='Phiên hết hạn; cần ghép lại.';});
- if(gm77Session&&gm77Key){gm77Subscribe();gm77Kick(true)}
+ if(gm77Session&&gm77Key){gm77StartClock();gm77Kick(true)}
  }catch(e){gm77Info='Chưa khôi phục được phiên. Ghép lại khi có mạng.'}syncPaint71();
 }
 async function gm77Pair(e){
@@ -2142,17 +2142,20 @@ async function gm77Pair(e){
  let key=await crypto.subtle.digest('SHA-256',gm77Enc.encode('GM77 pilot encryption v1:'+code));
  let r=await gm77Client.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});if(r.error||!r.data.session)throw Error('Chưa nhận được phiên.');
  localStorage.setItem('gm77-pilot-key',gm77B64(new Uint8Array(key)));gm77Key=await crypto.subtle.importKey('raw',key,'AES-GCM',false,['encrypt','decrypt']);gm77Session=r.data.session;
- gm77Info='';f.reset();gm77Subscribe();gm77Render();gm77Kick(true);
+ gm77Info='';f.reset();gm77StartClock();gm77Render();gm77Kick(true);
  }catch(ex){err.textContent=ex.message||'Chưa kết nối được.'}finally{b.disabled=false}
 }
-function gm77Subscribe(){
- if(!gm77Client||!gm77Session||gm77Channel)return;let uid=gm77Session.user.id;
- gm77Channel=gm77Client.channel('gm77:'+uid).on('postgres_changes',{event:'*',schema:'public',table:'gm77_pilot_state',filter:'owner_id=eq.'+uid},p=>{if(p.new?.source_key){let row=p.new,old=gm77Remote.get(row.source_key);if(!old||+row.revision>+old.revision)gm77Remote.set(row.source_key,row);gm77Kick()}}).subscribe(status=>{if(status==='SUBSCRIBED')gm77Kick(true);if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){gm77Info='Kênh nhận thay đổi chưa kết nối; mở lại app hoặc bấm đồng bộ.';syncPaint71()}});
+function gm77StartClock(){
+ if(gm77Timer!==null)return;
+ gm77Next=Date.now()+gm77Period;
+ gm77Timer=setInterval(()=>gm77Kick(true),gm77Period);
 }
-function gm77Kick(catchup=false){
- if(catchup)gm77Catch=true;gm77Again=true;clearTimeout(gm77Timer);
- if(!gm77Session||!gm77Key||!navigator.onLine)return;
- gm77Timer=setTimeout(gm77Run,550);
+function gm77Kick(force=false){
+ // Save operations mark the durable queue; only clock/manual/reconnect initiate transport.
+ syncPaint71();
+ if(!force||!gm77Session||!gm77Key||!navigator.onLine||!db18||gm77Busy)return;
+ gm77Next=Date.now()+gm77Period;
+ gm77Run();
 }
 function gm77Rows(mode,fn){
  return new Promise((ok,no)=>{
@@ -2192,18 +2195,25 @@ async function gm77Apply(row){
   put(k,raw);put(gm77Known(k),JSON.stringify({rev:+row.revision,event:row.event_id}));return 'applied';
  });
  if(out==='conflict')gm77Conflicts++;
- if(out==='applied'){channel31?.postMessage([k]);if(!document.activeElement?.matches('input,textarea,select,[contenteditable=true]')){try{readQueue31([k])}catch{}}}
+ if(out==='applied'){gm77Received++;channel31?.postMessage([k]);if(!document.activeElement?.matches('input,textarea,select,[contenteditable=true]')){try{readQueue31([k])}catch{}}}
 }
 async function gm77Run(){
- if(gm77Busy){gm77Again=true;return}if(!navigator.onLine||!gm77Session||!gm77Key||!db18)return;
- gm77Busy=true;gm77Again=false;gm77Info='';gm77Conflicts=0;let pull=gm77Catch;gm77Catch=false;syncPaint71();
+ if(gm77Busy||!navigator.onLine||!gm77Session||!gm77Key||!db18)return;
+ gm77Busy=true;gm77Info='';gm77Conflicts=0;gm77Sent=0;gm77Received=0;gm77Remote.clear();syncPaint71();
  try{
  let uid=gm77Session.user.id,table=()=>gm77Client.from('gm77_pilot_state');
- if(pull){
-  let {data,error}=await table().select('source_key,revision,event_id').eq('owner_id',uid).limit(1000);if(error)throw error;
-  for(let m of data){let known=gm77Parse(cache18.get(gm77Known(m.source_key)))||{rev:0};if(+m.revision<=known.rev)continue;let rr=await table().select('*').eq('owner_id',uid).eq('source_key',m.source_key).single();if(rr.error)throw rr.error;let prior=gm77Remote.get(m.source_key);if(!prior||+rr.data.revision>+prior.revision)gm77Remote.set(m.source_key,rr.data)}
+ let membership=await gm77Client.from('gm77_pilot_accounts').select('expires_at').eq('user_id',uid).maybeSingle();
+ if(membership.error)throw membership.error;
+ if(!membership.data||Date.parse(membership.data.expires_at)<=Date.now())throw Error('Mã thử nghiệm hết hạn hoặc chưa được cấp quyền.');
+ let count=0;
+ for(let offset=0;offset<20000;offset+=500){
+  let {data,error}=await table().select('source_key,revision,event_id').eq('owner_id',uid).order('source_key').range(offset,offset+499);if(error)throw error;count+=data.length;
+  for(let m of data){let known=gm77Parse(cache18.get(gm77Known(m.source_key)))||{rev:0};if(+m.revision<=known.rev)continue;let rr=await table().select('*').eq('owner_id',uid).eq('source_key',m.source_key).single();if(rr.error)throw rr.error;gm77Remote.set(m.source_key,rr.data)}
+  if(data.length<500)break;
+  if(offset===19500)throw Error('Kho thử vượt giới hạn đối chiếu an toàn.');
  }
- let incoming=[...gm77Remote.values()];gm77Remote.clear();for(let row of incoming)await gm77Apply(row);
+ gm77ServerCount=count;
+ let incoming=[...gm77Remote.values()];gm77Remote.clear();for(let row of incoming){try{await gm77Apply(row)}catch(e){gm77Info='Chưa nhận được một nhóm: '+(e.message||'lỗi đọc dữ liệu');}}
  let rows=await gm77Rows('readonly',r=>r),keys=new Set([...rows].filter(([k,v])=>k.startsWith(gm77Prefix)&&v).map(([k,v])=>gm77Parse(v)?.key).filter(Boolean));
  for(let k of keys){
   if(!navigator.onLine)break;let pending=gm77Dirty(rows,k),last=pending.at(-1)?.[1];if(!last||!gm76Class(k))continue;
@@ -2212,16 +2222,16 @@ async function gm77Run(){
    let envelope=await gm77Seal(k,text),body={owner_id:uid,source_key:k,envelope,revision:known.rev+1,event_id:last.id};
    let res=known.rev?await table().update(body).eq('owner_id',uid).eq('source_key',k).eq('revision',known.rev).select().maybeSingle():await table().insert(body).select().single();
    if(res.error||!res.data){let r=await table().select('*').eq('owner_id',uid).eq('source_key',k).maybeSingle();if(r.data?.event_id===last.id)res=r;else if(r.data){gm77Conflicts++;continue}else throw res.error||r.error||Error('Máy chủ chưa xác nhận.')}
-   await gm77Rows('readwrite',(now,put)=>{for(let [id,p] of pending)if(gm77Parse(now.get(id))?.id===p.id)put(id,null);put(gm77Known(k),JSON.stringify({rev:+res.data.revision,event:last.id}));});
+   await gm77Rows('readwrite',(now,put)=>{for(let [id,p] of pending)if(gm77Parse(now.get(id))?.id===p.id)put(id,null);put(gm77Known(k),JSON.stringify({rev:+res.data.revision,event:last.id}));});gm77Sent++;if(!known.rev)gm77ServerCount++;
   }catch(e){gm77Info=e.message||'Một nhóm dữ liệu chưa gửi; giữ trên máy.'}
  }
- gm77Last=Date.now();
+ if(!gm77Info&&!gm77Conflicts)gm77Last=Date.now();
  }catch(e){gm77Info='Chưa hoàn tất đối chiếu: '+(e.message||'lỗi kết nối');}
- finally{gm77Busy=false;syncPaint71();if(gm77Again||gm77Remote.size)gm77Kick();}
+ finally{gm77Busy=false;syncPaint71();}
 }
 window.addEventListener('online',()=>{gm77Kick(true);syncPaint71()});
 window.addEventListener('offline',()=>syncPaint71());
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')gm77Kick(true)});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()>=gm77Next)gm77Kick(true)});
 
 function syncWatch71(){syncPaint71();syncSettings71()}
 setInterval(syncWatch71,1500);
