@@ -901,7 +901,7 @@ form.onsubmit=async e=>{e.preventDefault();if(save.disabled)return;let name=a.fu
 let uid=p.id,latest=p;
 if(!fresh){let actor=who13(),r=role;if(!pinScope54(uid))return show('Không có quyền sửa hồ sơ này.');save.disabled=true;try{latest=(await pinRead54(uid,actor)).employee}catch{return show('Chưa đọc được hồ sơ mới nhất. Vui lòng thử lại.')}finally{save.disabled=false}if(!form.isConnected||role!==r||who13()!==actor||!pinScope54(uid,latest))return}
 let updated={...latest,...Object.fromEntries(moneyData44(form)),name,image:photo,id:uid};delete updated.fullname;delete updated.temp
-if(fresh){updated.pin=a.temp.value;updated.changed=true;updated.first=true;updated.boss=role===1?team12:'Mekong';updated.pending=role===1;if(index11().includes(uid))return show('Mã đã được sử dụng, vui lòng mở lại.')}
+if(fresh){updated.pin=a.temp.value;updated.changed=true;updated.first=true;updated.boss=role===1?team12:'Mekong';updated.pending=role===1;if(updated.pending)updated.request31=Date.now();if(index11().includes(uid))return show('Mã đã được sử dụng, vui lòng mở lại.')}
 if(!await profiles18([[pk11(uid),updated],...(fresh?[['5s.index11',[...index11(),uid]]]:[])]))return;notice17('Đã lưu hồ sơ '+uid)
 if(!fresh)context11(uid);panel11(1,fresh&&role===1?'Đã gửi Quản lý KD vùng phê duyệt.':'Đã lưu hồ sơ.')}
 }
@@ -1046,7 +1046,7 @@ function mgrOverview57(){
 let month=today().slice(0,7),ids=active11(),a=ids.map(x=>snapshot11(x)),m=ids.map(x=>snapshot11(x,today(),true)),rec=get35(mgr13,month),pay=rec.snap||preview35(mgr13,month),waiting=pending27(),sup=teams13.map(pro15),live=sup.filter(p=>!p.paused&&rows13(p.id).some(x=>!x.end)).length;
 let metrics=[['Giám sát đang làm việc',live+' / '+sup.length,'panel11(8)','team'],['NVKD đang làm việc',sum(a,'active')+' / '+ids.length,'panel11(2)','user'],['Doanh số toàn vùng',money8(sum(m,'ds')),'panel11(5)','chart'],[rec.snap?'Thu nhập cá nhân đã chốt':'Thu nhập cá nhân tạm tính',money8(pay.total),'open36(mgr13)','doc']];
 let cards=[...sup.map(p=>({id:p.id,name:p.name,area:p.area,image:p.image,state:p.paused?'Tạm ngưng':rows13(p.id).some(x=>!x.end)?'Đang làm việc':'Chưa vào việc',live:!p.paused&&rows13(p.id).some(x=>!x.end)})),{id:mgr13,name:'NVKD trực thuộc',area:'Quản lý trực tiếp',state:'',live:false}];
-$('supInner').innerHTML='<div class="sale55dash mgr57dash"><div class=sale55title><h2>Tổng quan quản lý</h2><span>'+pretty(today())+'</span></div><div class=sale55metrics>'+metrics.map(([l,v,fn,ic])=>bt('<span class=sale55metricicon>'+icon(ic)+'</span><span>'+l+'<b>'+v+'</b></span>',fn,'sale55metric')).join('')+'</div><div class="sup56tasks mgr57tasks">'+bt('Chờ duyệt <b>'+waiting+'</b>','panel11(6)',waiting?'primary':'soft')+bt('Giao kế hoạch','panel11(4);form27(false)','soft')+bt('Đề xuất Giám đốc','panel11(16)','soft')+'</div><div class=sup56heading><h3>Hoạt động các đội</h3>'+bt('Quản lý Giám sát','panel11(8)')+'</div><div class=sup56members>'+cards.map(p=>{let own=p.id===mgr13,aa=a.filter(r=>staff11(r.x).boss===p.id),mm=m.filter(r=>staff11(r.x).boss===p.id);return '<article class=sup56member><div class=sup56person>'+avatar10(p.image,p.name)+'<div><b>'+esc(p.name)+'</b><small>'+esc(p.area||'')+'</small></div>'+(own?'':'<span class="sup56state '+(p.live?'live56':'')+'">'+esc(p.state)+'</span>')+'</div><div class=sup56numbers><span>NVKD đang làm <b>'+sum(aa,'active')+' / '+aa.length+'</b></span><span>Lượt gặp hôm nay <b>'+sum(aa,'visits')+'</b></span></div><div class=mgr57revenue>Doanh số tháng <b>'+money8(sum(mm,'ds'))+'</b></div>'+bt(own?'Xem NVKD trực thuộc':'Xem đội',own?'panel11(1)':"panel11(8);group13('"+p.id+"')",'soft')+'</article>'}).join('')+'</div></div>'
+$('supInner').innerHTML='<div class="sale55dash mgr57dash"><div class=sale55title><h2>Tổng quan quản lý</h2><span>'+pretty(today())+'</span></div><div class=sale55metrics>'+metrics.map(([l,v,fn,ic])=>bt('<span class=sale55metricicon>'+icon(ic)+'</span><span>'+l+'<b>'+v+'</b></span>',fn,'sale55metric')).join('')+'</div><div class="sup56tasks mgr57tasks">'+bt('Chờ duyệt <b id=mgrHomePending73>'+waiting+'</b>','panel11(6)',waiting?'primary':'soft')+bt('Giao kế hoạch','panel11(4);form27(false)','soft')+bt('Đề xuất Giám đốc','panel11(16)','soft')+'</div><div class=sup56heading><h3>Hoạt động các đội</h3>'+bt('Quản lý Giám sát','panel11(8)')+'</div><div class=sup56members>'+cards.map(p=>{let own=p.id===mgr13,aa=a.filter(r=>staff11(r.x).boss===p.id),mm=m.filter(r=>staff11(r.x).boss===p.id);return '<article class=sup56member><div class=sup56person>'+avatar10(p.image,p.name)+'<div><b>'+esc(p.name)+'</b><small>'+esc(p.area||'')+'</small></div>'+(own?'':'<span class="sup56state '+(p.live?'live56':'')+'">'+esc(p.state)+'</span>')+'</div><div class=sup56numbers><span>NVKD đang làm <b>'+sum(aa,'active')+' / '+aa.length+'</b></span><span>Lượt gặp hôm nay <b>'+sum(aa,'visits')+'</b></span></div><div class=mgr57revenue>Doanh số tháng <b>'+money8(sum(mm,'ds'))+'</b></div>'+bt(own?'Xem NVKD trực thuộc':'Xem đội',own?'panel11(1)':"panel11(8);group13('"+p.id+"')",'soft')+'</article>'}).join('')+'</div></div>'
 }
 function overview11(){
 let a=active11().map(x=>snapshot11(x)),m=active11().map(x=>snapshot11(x,today(),true)),mgr=role===2,need=a.find(r=>r.pending),pending=list11().filter(x=>staff11(x).pending).length
@@ -1724,7 +1724,7 @@ function extra31(){
 let out=[],mgr=role===2,me=who13()
 for(let t of list11()){
 let p=staff11(t)
-if(mgr&&(p.pending||p.activated31))out.push({t,hr:true,cat:'Nhân sự',title:'Kích hoạt · '+boss11(t),sent:p.activated31||p.joined||'—',kind:'Nhân sự',st:p.pending?1:2})
+if(mgr&&(p.pending||p.activated31))out.push({t,hr:true,cat:'Nhân sự',title:'Kích hoạt · '+boss11(t),sent:p.activated31||(p.request31?new Date(p.request31).toLocaleString('vi-VN'):p.joined)||'—',kind:'Nhân sự',st:p.pending?1:2})
 if(p.pending)continue
 for(let m of read11('months35',[])){let r=get35(t,m);if(mgr&&r.snap&&proposal37(t,m).pending)out.push({t,rank37:m,cat:'Thăng bậc · '+m,title:p.name+' · Đề xuất bậc '+proposal37(t,m).goal,sent:r.sent,kind:'Thăng bậc',st:1});if(r.stage===role)out.push({t,close35:m,cat:'Đối soát tháng '+m,title:p.name,sent:r.sent,kind:'Chốt tháng',st:1})}
 for(let c of read11(dk11(t),{}).clients||[])if(due33(t,c))out.push({t,deal:c.id,cat:'Hợp đồng',title:c.name+' · '+money8(c.value),sent:c.sent33,kind:'Hợp đồng',st:1})
@@ -1742,7 +1742,7 @@ function open31(n){panel11(role===2?6:12);type27=n===1?'Lịch và phí':'Nhân 
 function refresh31(){
 if(![1,2].includes(role))return
 let nav=document.querySelector('#saleDesk aside');if(!nav)return
-if(role===1&&$('supPending56'))$('supPending56').textContent=pending27();if(role===2&&$('mgrPending57'))$('mgrPending57').textContent=pending27();
+if(role===1&&$('supPending56'))$('supPending56').textContent=pending27();if(role===2&&$('mgrPending57'))$('mgrPending57').textContent=pending27();if(role===2&&$('mgrHomePending73'))$('mgrHomePending73').textContent=pending27();
 for(let b of nav.querySelectorAll('button')){
 let text=b.textContent.trim()
 if(text.startsWith('Chờ duyệt ·'))b.lastChild.textContent='Chờ duyệt · '+pending27();if(text.startsWith('Duyệt hồ sơ ·'))b.lastChild.textContent='Duyệt hồ sơ · '+pending27()
@@ -1868,6 +1868,16 @@ function noticeItems70(a){
  if(!a)return [];let rows=read11(noticeBoxKey70(a.id),[]).map(x=>({...x,source:'message'}));
  for(let p of dispatchInbox73(a))if(!rows.some(r=>r.id===p.id))rows.push(p);
  let add=(id,title,body,from,date,route)=>rows.push({id,title,body,from,date,route,source:'auto'});
+ // Nhân sự: hồ sơ chờ kích hoạt được gửi kèm theo danh sách tài khoản, không tạo bản sao dữ liệu.
+ for(let id of index11()){
+  let p=staff11(id),boss=p.boss,request=p.request31||p.joined||'';
+  if(a.role===2&&p.pending){
+   add('hr:request:'+id+':'+request,'Nhân viên mới chờ duyệt',p.name+' · '+id+' · '+(p.area||'')+' · Cần Quản lý kích hoạt',boss,request,'hr');
+  }
+  if(!p.pending&&p.activated31&&((a.role===1&&boss===a.id)||(a.role===0&&a.id===id))){
+   add('hr:activated:'+id+':'+p.activated31,'Nhân viên đã được kích hoạt',p.name+' · '+id+' · Quản lý đã duyệt hồ sơ',mgr13,p.activated31,a.role===0?'account':'staff');
+  }
+ }
  let saleIds=a.role===0?[a.id]:index11().filter(x=>!staff11(x).pending&&(a.role===2||staff11(x).boss===a.id));
  for(let id of saleIds){
   let db=read11(dk11(id),{}),boss=staff11(id).boss;
@@ -1951,8 +1961,8 @@ async function noticeMark70(ids){let a=noticeUser70();if(!a)return false;let ok=
 async function noticeReadAll70(){if(await noticeMark70(noticeItems70(noticeUser70()).map(p=>p.id)))noticeRender70()}
 async function noticeReadOne70(i){let p=noticeDialog70?.querySelector('.noticePanel70')?.noticeItems70?.[i];if(p&&await noticeMark70([p.id]))noticeRender70()}
 async function noticeRoute70(i){let p=noticeDialog70?.querySelector('.noticePanel70')?.noticeItems70?.[i],a=noticeUser70();if(!p||!a)return;if(!await noticeMark70([p.id]))return;noticeDialog70.close();
- if(a.role===0){if(p.route==='plan')salePanel(3);else if(p.route==='salary')salePanel(7);else if(p.route==='forms'){salePanel(6);forms13()}else salePanel(2)}
- else{if(p.route==='review')panel11(a.role===1?12:6);else if(p.route==='salary')panel11(13);else if(p.route==='forms'){panel11(a.role===1?6:10);forms13()}else panel11(4)}
+ if(a.role===0){if(p.route==='account')salePanel(0);else if(p.route==='plan')salePanel(3);else if(p.route==='salary')salePanel(7);else if(p.route==='forms'){salePanel(6);forms13()}else salePanel(2)}
+ else{if(p.route==='hr'&&a.role===2)open31(2);else if(p.route==='staff'&&a.role===1)panel11(1);else if(p.route==='review')panel11(a.role===1?12:6);else if(p.route==='salary')panel11(13);else if(p.route==='forms'){panel11(a.role===1?6:10);forms13()}else panel11(4)}
 }
 /* Existing explicit subpage back controls keep their routes; otherwise return to the preceding main section. */
 let backState70={account:'',page:null,stack:[]},backRestoring70=false;
@@ -2187,7 +2197,7 @@ function gm77Profile(k){return /^(sup\.11(?:\.\d+)?|manager15|5s\.demo\.profile\
 function gm77Projection(k,raw){
  if(raw==null)throw Error('Có thao tác xóa cần kiểm tra, không tự đồng bộ.');
  let v=JSON.parse(raw);
- if(gm77Profile(k)){if(!v||Array.isArray(v)||typeof v!=='object')throw Error('Hồ sơ không phù hợp.');v=Object.fromEntries(Object.entries(v).filter(([p])=>['id','name','area','boss','pending','paused','joined','products','active','status','pin','first','changed'].includes(p)));}
+ if(gm77Profile(k)){if(!v||Array.isArray(v)||typeof v!=='object')throw Error('Hồ sơ không phù hợp.');v=Object.fromEntries(Object.entries(v).filter(([p])=>['id','name','area','boss','pending','paused','joined','products','active','status','pin','first','changed','request31','activated31'].includes(p)));}
  let text=JSON.stringify(v);if(gm77Enc.encode(text).length>100000||/data:[^;,]+;base64,/i.test(text))throw Error('Có ảnh/tệp hoặc nhóm quá lớn, giữ trên máy.');return text;
 }
 async function gm77Seal(k,text){
@@ -2282,7 +2292,7 @@ if($('salaryMonth45')&&keys.some(k=>k.startsWith('salaryPaid45.')||k.startsWith(
 refresh31()
 if($('team27'))review27()
 else if($('author13'))forms13(-1,$('author13').value)
-else if($('desk').querySelector('h2')?.textContent==='Tổng quan'&&$('supInner')?.querySelector('.banner11,.sup56dash,.mgr57dash'))panel11(0)
+else if(Number($('saleDesk')?.dataset.page70)===0&&$('supInner')?.querySelector('.banner11,.sup56dash,.mgr57dash'))panel11(0)
 else if($('cards8')&&!$('cards8').querySelector('.expanded:not([hidden])')){data8=read8();inbox()}
 }}
 if(channel31)channel31.onmessage=e=>{if(Array.isArray(e.data))readQueue31(e.data)}

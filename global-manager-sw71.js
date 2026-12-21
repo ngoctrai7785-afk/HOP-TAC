@@ -1,5 +1,5 @@
 /* Global Manager V71 offline shell. Scope is /HOP-TAC/v51.html only. */
-const CACHE='global-manager-shell-v73-account-r1',ROOT=new URL('./',self.location.href),APP=new URL('v51.html',ROOT),BUILD=new URL('v51.html?build=global-notice-70',ROOT);
+const CACHE='global-manager-shell-v73-account-hr-r2',ROOT=new URL('./',self.location.href),APP=new URL('v51.html',ROOT),BUILD=new URL('v51.html?build=global-notice-70',ROOT);
 const ASSETS=['global-blue-manifest.webmanifest','global-blue-icon-32.png','global-blue-icon-180.png','global-blue-icon-192.png','global-blue-icon-512.png','global-blue-icon-maskable.png'].map(p=>new URL(p,ROOT).href);
 async function storeApp(cache,res){if(!res.ok||!res.headers.get('content-type')?.includes('text/html'))throw Error('Invalid app shell');let body=await res.clone().text();if(!body.includes('<title>Global Manager · V73 · Đồng bộ tài khoản</title>')||!body.includes('gm77Period=30000'))throw Error('App shell not ready');await cache.put(APP.href,res.clone());return res}
 self.addEventListener('install',e=>e.waitUntil((async()=>{let c=await caches.open(CACHE);await storeApp(c,await fetch(BUILD.href,{cache:'reload'}));await Promise.allSettled(ASSETS.map(url=>c.add(new Request(url,{cache:'reload'}))));await self.skipWaiting()})()));
