@@ -1,4 +1,4 @@
-<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Global Manager · V58</title><meta name="theme-color" content="#174c83"><meta name="apple-mobile-web-app-title" content="Global Manager"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./global-blue-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./global-blue-icon-180.png"><link rel="manifest" href="./global-blue-manifest.webmanifest">
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Global Manager · V59</title><meta name="theme-color" content="#174c83"><meta name="apple-mobile-web-app-title" content="Global Manager"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./global-blue-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./global-blue-icon-180.png"><link rel="manifest" href="./global-blue-manifest.webmanifest">
 <script>
 function moneyNum44(v){
  let s=String(v??'').trim();
@@ -206,6 +206,7 @@ article{display:grid;grid-template-columns:51% 49%;border-radius:19px}.hero,.pre
 let blocked17=!db18&&!legacy18
 function notice17(msg,err=false){let x=document.createElement('div');x.className='notice17'+(err?' err':'');x.setAttribute('role','status');x.textContent=msg;document.querySelectorAll('.notice17').forEach(n=>n.remove());(document.querySelector('dialog[open]')||document.body).appendChild(x);setTimeout(()=>x.remove(),err?8000:3800)}
 function save17(entries){
+if(window.support59){supportBlocked59();return false}
 let prev=[]
 try{
 if(blocked17)throw Error()
@@ -255,6 +256,8 @@ if(!parent||parent.querySelector(':scope > .home53'))return;
 let b=document.createElement('button');b.type='button';b.className='home53';b.title='Trang chủ';b.setAttribute('aria-label','Trang chủ');b.innerHTML=icon('home');b.onclick=home53Go;parent.append(b)
 }
 function home53Go(){
+if(window.support59){return supportReturn59()}
+
 if(document.querySelector('#dlg[open] #login'))return;
 let dialogs=[...document.querySelectorAll('dialog[open]')];
 if(dialogs.some(d=>d.querySelector('form[data-home53-dirty="1"]'))&&!confirm('Về trang chủ? Nội dung chưa lưu có thể bị mất.'))return;
@@ -279,7 +282,7 @@ let storeDB,blobURL
 const storageReady=new Promise(resolve=>{
  try{let r=indexedDB.open('MekongOnlineTestFiles49',1);r.onupgradeneeded=()=>r.result.createObjectStore('items',{keyPath:'key'});r.onerror=r.onblocked=()=>resolve();r.onsuccess=()=>{storeDB=r.result;let q=storeDB.transaction('items').objectStore('items').getAll();q.onsuccess=()=>{for(let o of q.result)(files[o.group]??=[]).push(o);resolve()};q.onerror=()=>{storeDB=null;resolve()}}}catch{resolve()}
 })
-function save(o,remove=false){return new Promise(resolve=>{try{let tx=storeDB.transaction('items','readwrite'),s=tx.objectStore('items');if(remove)s.delete(o.key);else s.put(o);tx.oncomplete=()=>resolve(true);tx.onabort=tx.onerror=()=>resolve(false)}catch{resolve(false)}})}
+function save(o,remove=false){if(window.support59)return Promise.resolve(false);return new Promise(resolve=>{try{let tx=storeDB.transaction('items','readwrite'),s=tx.objectStore('items');if(remove)s.delete(o.key);else s.put(o);tx.oncomplete=()=>resolve(true);tx.onabort=tx.onerror=()=>resolve(false)}catch{resolve(false)}})}
 function clearURL(){if(blobURL)URL.revokeObjectURL(blobURL);blobURL=null}
 modal.addEventListener('close',clearURL)
 function view(o,i,j){let ext=o.ext;clearURL();blobURL=URL.createObjectURL(o.file);let photo=/^(jpg|jpeg|png|gif|webp|avif|bmp)$/.test(ext),clip=/^(mp4|mov|m4v|webm|ogv)$/.test(ext)
@@ -312,7 +315,7 @@ if(s){$('elapsed').innerHTML=fmtDate(today())+'<b>'+dur(Math.max(0,n-s.start))+'
 document.querySelectorAll('[data-since]').forEach(x=>x.textContent=dur(Math.max(0,n-Number(x.dataset.since))))}
 window.addEventListener('storage',e=>{if(e.key===key){shifts=JSON.parse(e.newValue||'[]');refresh()}})
 refresh();setInterval(refresh,1000);document.addEventListener('visibilitychange',refresh)
-async function startShift(){if(role!==0||!index11().includes(sid)||staff11(sid).pending)return;let t=sid;selectWork50(t);let a=await attendance51(t,rows=>{if(rows.some(s=>!s.end))return false;rows.push({start:Date.now(),visits:[]});return true});if(!a)return paint14();if(clockAccount50()===t){if(sid===t)shifts=a;refresh();modal.close();paint14();window.scrollTo(0,0)}}
+async function startShift(){if(window.support59)return supportBlocked59();if(role!==0||!index11().includes(sid)||staff11(sid).pending)return;let t=sid;selectWork50(t);let a=await attendance51(t,rows=>{if(rows.some(s=>!s.end))return false;rows.push({start:Date.now(),visits:[]});return true});if(!a)return paint14();if(clockAccount50()===t){if(sid===t)shifts=a;refresh();modal.close();paint14();window.scrollTo(0,0)}}
 async function toggleVisit(t=clockAccount50(),expected){if(!index11().includes(t)||staff11(t).pending||busyPunch51.has(t))return;busyPunch51.add(t);let v,out;
 try{let a=await attendance51(t,rows=>{let s=rows.find(s=>!s.end);if(!s)return false;let live=s.visits.find(v=>!v.end);if(expected!==undefined&&!!live!==expected)return false;out=!!live;if(live){live.end=Math.max(live.start,Date.now());v=live}else{v={start:Date.now(),name:'Khách '+(s.visits.length+1),result:''};s.visits.push(v)}return true});if(!a)return; if(clockAccount50()===t){role=0;context11(t);shifts=a;refresh();editVisit({...v},out)}paint14()}finally{busyPunch51.delete(t)}}
 function editVisit(v,out){let owner=sid,shiftStart=shifts.find(s=>(s.visits||[]).some(x=>x.start===v.start))?.start;async function saveVisit50(){let patch={name:v.name,product:v.product};if(out)patch.result=v.result;for(let k of [out?'outGPS':'inGPS',out?'outPic':'inPic'])if(v[k]!==undefined)patch[k]=v[k];let rows=await attendance51(owner,rows=>{let visit=rows.find(s=>s.start===shiftStart)?.visits?.find(x=>x.start===v.start);if(!visit)return false;Object.assign(visit,patch);return true});if(rows&&sid===owner){shifts=rows;refresh()}return !!rows}openBox(out?'Đã kết thúc gặp khách · '+dur(v.end-v.start):'Đang gặp khách',`<p>${out?'Đã ghi nhận lượt gặp. Ca vẫn tiếp tục.':'Bắt đầu lúc '+tm(v.start)+' · Đồng hồ đang chạy'}</p><form id=visitForm><label>Tên khách hàng<input maxlength=100 id=cname value="${esc(v.name)}"></label>${out?'<label>Kết quả<select id=outcome>'+['Chưa ghi nhận','Chưa gặp chủ','Đã giới thiệu','Đã Demo','Đã xem','Hẹn gặp lại','Đồng ý trải nghiệm','Đồng ý ký hợp đồng','Đã ký hợp đồng','Từ chối'].map(t=>'<option '+(t===v.result?'selected':'')+'>'+t+'</option>').join('')+'</select></label>':''}<label>Sản phẩm<select id=productChoice>${['5S Smart F&B','5S Đặt Nhanh · NPP'].map((x,i)=>'<option value="'+i+'" '+(v.product===i?'selected':'')+'>'+x+'</option>').join('')}</select></label><label>Ảnh ${out?'khi rời điểm':'khi đến'} · tùy chọn<input id=camera type=file accept="image/*" capture=environment></label><button type=button id=loc class=soft>Ghi vị trí GPS tại điểm này</button><p id=geo></p><button class=primary id=okvisit>Lưu lượt gặp</button>${out?'<button type=button class=soft id=visitClient55>Lập hồ sơ khách hàng</button>':''}</form>`)
@@ -328,7 +331,7 @@ function stats(id,day,month=false,source=records(id)){let d=new Date((month?day.
 for(let s of source){let x=Math.max(from,s.start),y=Math.min(until,s.end||n);if(y<x||s.start>=until||(s.end&&s.end<=from))continue;a.raw+=y-x;a.list.push(s)
 for(let t=new Date(x);+t<y;t.setDate(t.getDate()+1)){t.setHours(0,0,0,0);let noon=+t+43200000;if(x<=noon&&y>=noon+3600000)a.rest+=3600000}
 for(let v of s.visits){let z=Math.min(y,v.end||n)-Math.max(x,v.start);if(z>=0&&v.start<until&&(!v.end||v.end>from)){a.meet+=z;a.visits.push(v)}}}a.net=a.raw-a.rest;return a}
-function endShift(){let s=current();if(!s||ongoing())return;s.end=Math.max(s.start,Date.now());persist();let a=stats(0,today());openBox('Đã kết thúc việc hôm nay',`<p>Hôm nay bạn đã làm việc</p><h1>${dur(a.net)}</h1>`+entries([['Ca vừa kết thúc',tm(s.start)+' – '+tm(s.end)],['Tổng thời gian hôm nay',dur(a.raw)],['Trừ nghỉ trưa',dur(a.rest)],['Lượt gặp',a.visits.length],['Thời gian gặp khách',dur(a.meet)]])+'<button class=primary onclick="report(0)">Xem bảng công</button>')}
+function endShift(){if(window.support59)return supportBlocked59();let s=current();if(!s||ongoing())return;s.end=Math.max(s.start,Date.now());persist();let a=stats(0,today());openBox('Đã kết thúc việc hôm nay',`<p>Hôm nay bạn đã làm việc</p><h1>${dur(a.net)}</h1>`+entries([['Ca vừa kết thúc',tm(s.start)+' – '+tm(s.end)],['Tổng thời gian hôm nay',dur(a.raw)],['Trừ nghỉ trưa',dur(a.rest)],['Lượt gặp',a.visits.length],['Thời gian gặp khách',dur(a.meet)]])+'<button class=primary onclick="report(0)">Xem bảng công</button>')}
 function dashboard(i){role=i;if(i)panel11(0);else salePanel(0)}
 function manager(){panel11(0)}
 function report(id,day=today()){if(!role){salePanel(1);calendarView(day,false)}else{openBox(id?people[id]:profile.name,'<div id=inside></div>');calendarView(day,false,id)}}
@@ -644,6 +647,7 @@ let desc=r.state==='budget'?'SUP duyệt lịch · chuyển Quản lý duyệt k
 r.history=[...(r.history||[]),now13()+' · '+person13(actor)+' · '+desc];r.updated47=now13();return desc
 }
 function mutatePlan47(x,id,change){
+if(window.support59){supportBlocked59();return Promise.resolve(null)}
 let key=dk11(x),apply=raw=>{let data=raw==null?{plans:[],clients:[]}:JSON.parse(raw),r=(data.plans||[]).find(p=>p.id===id);if(!r)throw Error('Không tìm thấy lịch công tác.');let message=change(r);return {data,message}}
 if(!db18){try{let {data,message}=apply(disk17.getItem(key));if(!save17([[key,data]]))return Promise.resolve(null);return Promise.resolve({data,message})}catch(e){alert(e.message);return Promise.resolve(null)}}
 return new Promise(resolve=>{let tx=db18.transaction('app','readwrite'),st=tx.objectStore('app'),result,error='';let req=st.get(key);req.onsuccess=()=>{try{result=apply(req.result===undefined?disk17.getItem(key):req.result);st.put(JSON.stringify(result.data),key)}catch(e){error=e.message;tx.abort()}};tx.oncomplete=()=>{cache18.set(key,JSON.stringify(result.data));channel31?.postMessage([key]);resolve(result)};tx.onabort=()=>{alert(error||'Chưa lưu được quyết định. Vui lòng thử lại.');resolve(null)}})
@@ -914,6 +918,7 @@ function context11(x){sid=x;key=sk11(x);db8=dk11(x);key10=pk11(x);profile=staff1
 context11(home11)
 modal.addEventListener('close',()=>{if(!modal.open){role=0;context11(home11)}})
 function login11(i,page){
+if(window.support59)return;window.auth59=null;
 let options=index11().map(x=>'<option value="'+x+'" '+(x===home11?'selected':'')+'>'+x+' · '+esc(staff11(x).name)+'</option>').join('')
 openBox(roles[i],'<form id=signin autocomplete=off>'+(i===1?'<label>Tài khoản giám sát<select id=team12><option value="">Tự nhận diện theo PIN</option>'+options15()+'</select></label>':i===0?'<label>Tài khoản NVKD<select id=who11>'+options+'</select></label>':'')+'<p>Nhập PIN 6 số</p><input type=password inputmode=numeric required maxlength=6 autocomplete=off><small></small><p id=err style="color:#ba3326"></p><button class=primary>Mở</button></form>')
 let f=$('signin'),inp=f.querySelector('input');inp.focus()
@@ -951,7 +956,7 @@ if(i===2)team12='SUP01';if(i===1&&sup11().paused)return $('err').textContent='T�
 if(i===3)return showcase(false)
 history15=[];route15=null;reset27();group27=0;role=i
 let account=i===2?'Mekong':i===1?team12:x
-selectWork50(account)
+window.auth59={role:i,id:account};selectWork50(account)
 if(!i&&p.first){home11=x;context11(x);return personal11(true)}
 if(page===-14){if(active14(account)){modal.close();paint14();return}if(!i){home11=x;write11('home.11',x);context11(x);startShift()}else toggle13();paint14();return}
 if(!i){home11=x;write11('home.11',x);context11(x);if(p.first)return personal11(true);salePanel(page)}
@@ -975,7 +980,7 @@ let keys=[pk11(x),key15(actor,'sup.11'),'5s.index11'],raw={};
 if(db18){await new Promise((ok,no)=>{let tx=db18.transaction('app'),st=tx.objectStore('app');for(let k of keys){let q=st.get(k);q.onsuccess=()=>{if(q.result!==undefined)raw[k]=q.result}}tx.oncomplete=ok;tx.onabort=()=>no(tx.error)});for(let k of keys)if(raw[k]!==undefined)cache18.set(k,raw[k])}
 return {employee:staff11(x),admin:pro15(actor)}
 }
-function pinHelp11(x=sid){
+function pinHelp11(x=sid){if(window.support59)return supportBlocked59();
 if(!pinScope54(x))return;
 let r=role,actor=who13(),p=staff11(x),d=popup38('<div class=pin54><h3>Xem PIN NVKD</h3><p><b>'+esc(p.name)+'</b> · '+esc(x)+'</p><form autocomplete=off><label>PIN '+(r===2?'Quản lý':'Giám sát')+'<input type=password inputmode=numeric required pattern="[0-9]{6}" maxlength=6 autocomplete=off></label><p role=status class=pin54msg></p><div class=bar><button type=submit class=primary>Xem PIN hiện tại</button><button type=button onclick="this.closest(\'dialog\').close()">Đóng</button></div></form></div>');
 let f=d.querySelector('form'),msg=d.querySelector('.pin54msg'),input=f.querySelector('input'),btn=f.querySelector('button');input.focus();
@@ -1275,6 +1280,7 @@ $('reportDay48').onchange=e=>{if(e.target.value)personalReport48(e.target.value)
 }
 const payKey45=(id,m)=>'salaryPaid45.'+id+'.'+m,payRows45=(id,m)=>read11(payKey45(id,m),[]),sumPay45=rows=>rows.reduce((sum,r)=>sum+(r.voided?0:Number(r.amount)||0),0),paid45=(id,m)=>sumPay45(payRows45(id,m)),ids45=()=>[...new Set([...teams13,...index11()])],allowed45=id=>role===4?id===mgr13:role===2&&id!==mgr13&&ids45().includes(id)
 function salaryTxn45(id,m,calc){
+if(window.support59){supportBlocked59();return Promise.resolve(false)}
 let keys=[key35(id,m),payKey45(id,m),'months35'],defaults=[{},[],[]]
 const parse=(raw,i)=>raw==null?defaults[i]:JSON.parse(raw)
 if(!db18){try{return Promise.resolve(save17(calc(...keys.map((k,i)=>parse(disk17.getItem(k),i)))))}catch(e){alert(e.message);return Promise.resolve(false)}}
@@ -1383,7 +1389,20 @@ function links48(r){
 let common=[['Tổng quan','home',0,0,0],['Quản lý SUP','team',null,null,8],['Quản lý NVKD','user',null,1,1],['Bảng công','time',1,2,2],['Khách hàng','user',2,3,3],['Lịch công tác và phí','cal',3,4,4],['Doanh số và HĐ','chart',4,5,5],['Duyệt hồ sơ','doc',null,12,6],['Báo cáo và đề xuất','doc',6,6,10],['Lương và thanh toán','chart',7,13,13],['Cài đặt','gear',5,7,7]]
 return common.filter(x=>x[r+2]!=null).map(x=>({label:x[0],icon:x[1],page:x[r+2],pay:x[0]==='Lương và thanh toán',review:x[0]==='Duyệt hồ sơ'}))
 }
-function roleBar48(r,k){return '<div class="rolebar sale55bar"><div class=id14></div><div class=time14></div><button type=button class="settings55'+(k===(r?7:5)?' here11':'')+'" aria-label="Cài đặt" title="Cài đặt" onclick="'+(r?'panel11(7)':'salePanel(5)')+'">'+icon('gear')+'</button></div>'}
+function supervisor59(id){if(id===mgr13)return '';let t=id.startsWith('SL')?staff11(id).boss:mgr13;return t&&(t===mgr13||teams13.includes(t))?pro15(t).name:''}
+function supportTargets59(a){if(!a||![1,2].includes(a.role))return [];if(a.role===1&&(!teams13.includes(a.id)||pro15(a.id).paused))return [];let ss=a.role===2?teams13.filter(t=>!pro15(t).paused):[];let ns=index11().filter(t=>!staff11(t).pending&&(a.role===2||staff11(t).boss===a.id));return [...ss,...ns]}
+function supportControls59(r){let a=window.auth59;if(window.support59){return '<div class=support59notice><span>Đang xem tài khoản · Chỉ xem</span>'+bt('Trở về '+(window.support59.role===2?'Quản lý':'Giám sát'),'supportReturn59()','support59return')+'</div>'}if(!a||a.role!==r||a.id!==who13()||![1,2].includes(r))return '';let targets=supportTargets59(a);return '<details class=support59pick><summary>Truy cập tài khoản</summary><div><label>Chọn tài khoản<select id=support59target><option value="">Chọn nhân sự</option>'+targets.map(t=>'<option value="'+esc(t)+'">'+esc(person13(t))+' · '+(t.startsWith('SL')?'NVKD':'Giám sát')+' · '+esc(t)+'</option>').join('')+'</select></label>'+bt('Mở tài khoản',"supportEnter59($('support59target').value)",'primary')+'</div></details>'}
+function supportEnter59(t){let a=window.auth59;if(!a||window.support59||!modal.open||!$('saleDesk')||role!==a.role||who13()!==a.id||!supportTargets59(a).includes(t))return; if(window.busy18||busyPunch51.size||ending30)return alert('Đang lưu công việc, vui lòng thử lại.');
+window.support59={role:role,id:a.id,team:team12,sale:sid,selected:selected11,target:t};history15=[];route15=null;reset27();group27=0;
+try{if(t.startsWith('SL')){role=0;context11(t);salePanel(0)}else{role=1;team12=t;selected11=active11()[0]||'SL000';panel11(0)}paint14()}catch(e){supportReturn59();alert('Chưa mở được tài khoản. Vui lòng thử lại.')}
+}
+function supportReturn59(){let a=window.support59;if(!a)return;for(let d of [...document.querySelectorAll('dialog[open]')].reverse())if(d!==modal)d.close();window.support59=null;role=a.role;team12=a.team;selected11=a.selected;history15=[];route15=null;reset27();group27=0;context11(a.sale);if(modal.open)panel11(0);paint14()}
+function supportBlocked59(){if(!window.support59)return false;notice17('Chế độ chỉ xem. Trở về tài khoản của anh để thực hiện thay đổi.',true);return true}
+function supportButton59(t){if(!window.support59&&window.auth59&&supportTargets59(window.auth59).includes(t))return bt('Truy cập tài khoản',"supportEnter59('"+t+"')");return ''}
+modal.addEventListener('cancel',e=>{if(window.support59){e.preventDefault();supportReturn59()}});modal.addEventListener('close',()=>{if(!modal.open){window.support59=null;window.auth59=null}});
+document.addEventListener('submit',e=>{if(window.support59){e.preventDefault();e.stopImmediatePropagation();supportBlocked59()}},true);
+document.addEventListener('click',e=>{if(!window.support59)return;let b=e.target.closest?.('button');if(!b||b.closest('aside')||b.classList.contains('support59return')||b.classList.contains('home53'))return;let l=(b.textContent||'').trim();if(/^(?:[＋+]\s*)?(?:Lưu|Xóa|Xoá|Gỡ|Chốt|Thanh toán|Xác nhận|Kích hoạt|Tạm ngưng|Gửi|Từ chối|Phê duyệt|Đổi PIN|Vào việc|Hết việc|Bắt đầu gặp|Kết thúc gặp|Chụp ảnh|Chọn ảnh|Nhập dữ liệu|Khôi phục)/i.test(l)){e.preventDefault();e.stopImmediatePropagation();supportBlocked59()}},true);
+function roleBar48(r,k){return '<div class="rolebar sale55bar"><div class=id14></div><div class=time14></div><button type=button class="settings55'+(k===(r?7:5)?' here11':'')+'" aria-label="Cài đặt" title="Cài đặt" onclick="'+(r?'panel11(7)':'salePanel(5)')+'">'+icon('gear')+'</button>'+supportControls59(r)+'</div>'}
 
 const menu52Groups=[
 {label:'Nhân sự',icon:'team',items:['Quản lý SUP','Quản lý NVKD','Bảng công']},
@@ -1447,11 +1466,13 @@ function clockAccount50(){return modal.open&&$('saleDesk')&&[0,1,2].includes(rol
 function workRows50(t){return validWork50(t)?read11(t.startsWith('SL')?sk11(t):shiftkey(t),[]):[]}
 const busyPunch51=new Set()
 async function attendance51(t,change){
+if(window.support59){supportBlocked59();return null}
 if(!validWork50(t))return null;let k=t.startsWith('SL')?sk11(t):shiftkey(t)
 if(!db18){let rows=read11(k,[]);return change(rows)&&write11(k,rows)?rows:null}
 try{return await new Promise((resolve,reject)=>{let tx=db18.transaction('app','readwrite'),obj=tx.objectStore('app'),req=obj.get(k),rows=null,raw=null;
 tx.oncomplete=()=>{if(raw!==null){cache18.set(k,raw);channel31?.postMessage([k])}resolve(rows)};tx.onabort=()=>reject(tx.error);req.onsuccess=()=>{try{let a=JSON.parse(req.result??disk17.getItem(k)??'[]');if(change(a)){rows=a;raw=JSON.stringify(a);obj.put(raw,k)}}catch(e){tx.abort();reject(e)}}})}catch(e){alert('Chưa lưu được chấm công. Vui lòng thử lại.');return null}}
 async function toggle13(visit=false,t=clockAccount50(),purpose='Gặp khách',expected){
+if(window.support59)return supportBlocked59();
 if(!validWork50(t)||t.startsWith('SL')||busyPunch51.has(t))return;busyPunch51.add(t);
 try{let ended=false,rows=await attendance51(t,a=>{let s=a.find(s=>!s.end),v=s?.visits.find(v=>!v.end),n=Date.now();
 if(!s){if(visit)return false;if(t!==mgr13&&pro15(t).paused){alert('Tài khoản đang tạm ngưng.');return false}a.push({start:n,visits:[]})}
@@ -1475,7 +1496,7 @@ h+=table11(['Nhân viên','Lượt gặp','Dùng thử','Hợp đồng','Giá tr
 for(let x of members.filter(x=>staff11(x).pending))h+='<div class=line13>'+esc(staff11(x).name)+' · Chờ duyệt '+bt('Kích hoạt',"approve11('"+x+"')",'start')+'</div>'
 }
 host13().innerHTML=h+'<p>Chọn tên để xem chi tiết. Giá trị hợp đồng tính theo ngày bắt đầu, chưa đối soát thu tiền.</p>'}
-function detail13(x){if(!pinScope54(x))return;let p=staff11(x);host13().innerHTML='<div class=box13><h3>'+esc(p.name)+' · '+x+'</h3>'+esc(p.area)+' · '+boss11(x)+'<div class=line13>'+''+bt('Hồ sơ',"edit11('"+x+"')")+bt('Xem PIN',"pinHelp11('"+x+"')")+bt('Doanh số và thưởng',"individual16('"+x+"',0)")+bt('Báo cáo và đề xuất',"individual16('"+x+"',1)")+[2,3,4].map(k=>bt(nav11[k],"choose11('"+x+"',"+k+")")).join('')+'</div></div>'}
+function detail13(x){if(!pinScope54(x))return;let p=staff11(x);host13().innerHTML='<div class=box13><h3>'+esc(p.name)+' · '+x+'</h3>'+esc(p.area)+' · '+boss11(x)+'<div class=line13>'+''+bt('Hồ sơ',"edit11('"+x+"')")+supportButton59(x)+bt('Xem PIN',"pinHelp11('"+x+"')")+bt('Doanh số và thưởng',"individual16('"+x+"',0)")+bt('Báo cáo và đề xuất',"individual16('"+x+"',1)")+[2,3,4].map(k=>bt(nav11[k],"choose11('"+x+"',"+k+")")).join('')+'</div></div>'}
 const formsList=()=>read11('dx13',[]),states13=['Nháp','Chờ duyệt','Đã duyệt','Cần bổ sung','Từ chối'],types13=['Chi phí công tác','Hỗ trợ khách hàng','Phát triển thị trường','Tuyển dụng','Chính sách kinh doanh','Hỗ trợ thiết bị','Khác'],person13=x=>x.startsWith('SL')?staff11(x).name:pro15(x).name
 function forms13(state=-1,filter=''){
 let me=who13(),a=formsList().filter(r=>r.by===me||r.state&&(r.to===me||role===2||role===1&&r.boss===me)),li=a.filter(r=>(state!==1||!role||r.to===me)&&(state<0||r.state===state)&&(!filter||r.by===filter))
@@ -1524,6 +1545,7 @@ function active14(id=clockAccount50()){
 let s=workRows50(id).find(x=>!x.end);return s?{id,s}:null}
 function anyActive50(){return [mgr13,...teams13,...index11()].some(t=>!!active14(t))}
 function finish30(id=clockAccount50()){
+if(window.support59)return supportBlocked59();
 let a=active14(id);if(!a)return paint14()
 if(a.s.visits.some(v=>!v.end))return alert('Anh đang gặp khách. Bấm Kết thúc gặp khách trước khi hết việc hôm nay.')
 let t=a.id,emp=t.startsWith('SL'),p=emp?staff11(t):pro15(t),who=p.name+' · '+(emp?t:t==='Mekong'?'Quản lý KD':t)
@@ -1550,10 +1572,10 @@ if(id.startsWith('SL'))toggleVisit(id,expected);else toggle13(true,id,$('purpose
 function paint14(){
 document.querySelectorAll('.id14').forEach(el=>{
 let desk=!!el.closest('#saleDesk'),id=desk?who13():workAccount50(),a=active14(id),sl=id.startsWith('SL'),p=sl?staff11(id):pro15(id),name=p.name||id
-let key=id+name+p.area+(p.image||'')
-if(el.dataset.k!==key){el.dataset.k=key;el.innerHTML=avatar10(p.image,name)+'<div><b>'+esc(name)+'</b><small>'+(sl?'NV Kinh doanh · '+id:id===mgr13?'Quản lý kinh doanh vùng':'Giám sát KD · '+id)+'</small><small>'+esc(p.area||'')+'</small></div>'}
-let bar=el.nextElementSibling,v=a?.s.visits.find(x=>!x.end),mode=[id,a?.s.start,!!v,today()].join()
-if(bar.dataset.k!==mode){bar.dataset.k=mode;bar.innerHTML='<div><small>'+fmtDate(today())+'</small><strong></strong></div>'+(a?bt(v?'Kết thúc gặp khách <small></small>':'Bắt đầu gặp khách',"punch14('"+id+"')",v?'green14':'primary'):bt('Vào việc hôm nay',desk?(role?'toggle13()':'startShift()'):'begin14()','green14'));if(a)bar.insertAdjacentHTML('beforeend',bt('Hết việc hôm nay',"finish30('"+id+"')",'finish30'))}
+let manager=supervisor59(id),key=JSON.stringify([id,name,p.area,p.image||'',manager])
+if(el.dataset.k!==key){el.dataset.k=key;el.innerHTML=avatar10(p.image,name)+'<div><b>'+esc(name)+'</b><small>'+(sl?'NV Kinh doanh · '+id:id===mgr13?'Quản lý kinh doanh vùng':'Giám sát KD · '+id)+'</small><small>'+esc(p.area||'')+'</small>'+(manager?'<small class=boss59>Giám sát bởi: <b>'+esc(manager)+'</b></small>':'')+'</div>'}
+let bar=el.nextElementSibling,v=a?.s.visits.find(x=>!x.end),mode=[id,a?.s.start,!!v,today(),!!window.support59].join()
+if(bar.dataset.k!==mode){bar.dataset.k=mode;bar.innerHTML='<div><small>'+fmtDate(today())+'</small><strong></strong></div>'+(!window.support59?(a?bt(v?'Kết thúc gặp khách <small></small>':'Bắt đầu gặp khách',"punch14('"+id+"')",v?'green14':'primary'):bt('Vào việc hôm nay',desk?(role?'toggle13()':'startShift()'):'begin14()','green14')):'');if(a&&!window.support59)bar.insertAdjacentHTML('beforeend',bt('Hết việc hôm nay',"finish30('"+id+"')",'finish30'))}
 bar.querySelector('strong').textContent=a?dur(Math.max(0,Date.now()-a.s.start)):'00:00:00'
 if(v&&bar.querySelector('button small'))bar.querySelector('button small').textContent=dur(Math.max(0,Date.now()-v.start))
 if(desk){
@@ -1590,7 +1612,7 @@ function teamsPage15(){
 let all=teams13.map(pro15),areas=[...new Set(all.map(p=>p.area))],li=all.filter(p=>(!areaTeam15||p.area===areaTeam15)&&normal(p.name+' '+p.id+' '+p.area).includes(normal(search15)))
 let h='<div class=strip25>'+bt('← Trở về','back15()','prev25')+'<b>Quản lý giám sát</b><input id=gsMonth type=month value="'+gsMonth33+'" style="width:155px" onchange="if(this.value){gsMonth33=this.value;teamsPage15()}"><input aria-label="Tìm tên hoặc mã Giám sát" id=q15 placeholder="Tìm tên hoặc mã Giám sát"><select id=area15><option value="">Tất cả khu vực</option>'+areas.map(x=>'<option '+(x===areaTeam15?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select>'+bt('＋ Thêm Giám sát','edit15()','primary')
 let cards=li.map(p=>{let t=p.id,on21=rows13(t).some(s=>!s.end),ids=members16(t),n=ids.filter(x=>!staff11(x).pending).length,news=rep16(t).filter(r=>r.status==='Đã gửi Mekong'),dx=dx16(t).filter(r=>r.state===1&&r.to===mgr13),run="date16=gsMonth33;group13('"+t+"')";
-return '<article class=sup56member><div class=sup56person>'+avatar10(p.image,p.name)+'<div><b>'+esc(p.name)+'</b><small>'+esc(t)+' · '+esc(p.area)+'</small></div><span class="sup56state '+(on21&&!p.paused?'live56':'')+'">'+(p.paused?'Tạm ngưng':on21?'Đang làm việc':'Không hoạt động')+'</span></div><div class=sup56numbers><span>NVKD đã kích hoạt <b>'+n+'</b></span><span>Doanh số đội <b>'+money8(sum(ids.filter(x=>!staff11(x).pending).flatMap(x=>approved33(x,gsMonth33)),'v'))+'</b></span></div>'+(ids.length>n?'<span class=mgr57wait>'+(ids.length-n)+' NVKD chờ kích hoạt</span>':'')+'<div class=sup56actions>'+bt('Hồ sơ',"edit15('"+t+"')")+bt('Xem đội',run,'primary')+'</div><details class=mgr57more><summary>Thao tác khác'+(news.length+dx.length?' · '+(news.length+dx.length)+' chờ':'')+'</summary><div class=sup56actions>'+bt('Báo cáo'+num16(news.filter(r=>r.k!==3).length),"state16=-1;messages16('"+t+"',0)")+bt('Đề xuất'+num16(dx.length+news.filter(r=>r.k===3).length),"state16=-1;messages16('"+t+"',1)")+bt(p.paused?'Kích hoạt':'Tạm ngưng',"pause15('"+t+"')")+'</div></details></article>'});
+return '<article class=sup56member><div class=sup56person>'+avatar10(p.image,p.name)+'<div><b>'+esc(p.name)+'</b><small>'+esc(t)+' · '+esc(p.area)+'</small></div><span class="sup56state '+(on21&&!p.paused?'live56':'')+'">'+(p.paused?'Tạm ngưng':on21?'Đang làm việc':'Không hoạt động')+'</span></div><div class=sup56numbers><span>NVKD đã kích hoạt <b>'+n+'</b></span><span>Doanh số đội <b>'+money8(sum(ids.filter(x=>!staff11(x).pending).flatMap(x=>approved33(x,gsMonth33)),'v'))+'</b></span></div>'+(ids.length>n?'<span class=mgr57wait>'+(ids.length-n)+' NVKD chờ kích hoạt</span>':'')+'<div class=sup56actions>'+bt('Hồ sơ',"edit15('"+t+"')")+bt('Xem đội',run,'primary')+supportButton59(t)+'</div><details class=mgr57more><summary>Thao tác khác'+(news.length+dx.length?' · '+(news.length+dx.length)+' chờ':'')+'</summary><div class=sup56actions>'+bt('Báo cáo'+num16(news.filter(r=>r.k!==3).length),"state16=-1;messages16('"+t+"',0)")+bt('Đề xuất'+num16(dx.length+news.filter(r=>r.k===3).length),"state16=-1;messages16('"+t+"',1)")+bt(p.paused?'Kích hoạt':'Tạm ngưng',"pause15('"+t+"')")+'</div></details></article>'});
 screen16('Quản lý giám sát',h+'<div class=tot25><b>'+li.length+' giám sát</b><span>'+li.reduce((n,p)=>n+members16(p.id).filter(x=>!staff11(x).pending).length,0)+' NVKD đã kích hoạt</span></div></div><div class=sup56members>'+cards.join('')+'</div>'+(cards.length?'':'<p>Không tìm thấy giám sát.</p>'))
 $('q15').value=search15;$('area15').onchange=e=>{areaTeam15=e.target.value;teamsPage15()};$('q15').oninput=e=>{search15=e.target.value;teamsPage15();$('q15').focus()}}
 function banner16(t){let p=pro15(t);return '<div class=summary16>'+avatar10(p.image,p.name)+'<div><b>'+esc(p.name)+'</b><div>'+t+' · '+esc(p.area)+'</div></div><span class=push></span>'+members16(t).filter(x=>!staff11(x).pending).length+' NVKD</div>'}
@@ -1633,7 +1655,7 @@ return [...result].filter(([k])=>k!=='user14'&&!k.startsWith('probe17.'))
 }
 async function exportFull49(){if(role!==2||!db18)return alert('Sao lưu toàn bộ cần IndexedDB. Mở trên trình duyệt có hỗ trợ lưu dữ liệu.');let pass=prompt('Đặt mật khẩu sao lưu toàn bộ (ít nhất 8 ký tự)');if(!pass)return;if(pass.length<8||pass!==prompt('Nhập lại mật khẩu'))return alert('Mật khẩu không khớp hoặc quá ngắn.');
 try{let rows=await backupRows49(),salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),data=await crypto.subtle.encrypt({name:'AES-GCM',iv},await key17(pass,salt),enc17.encode(JSON.stringify({app:'MekongFull49',rows}))),url=URL.createObjectURL(new Blob([JSON.stringify([b6417(salt),b6417(iv),b6417(new Uint8Array(data))])],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='Mekong_ToanBo_'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}catch(e){alert('Chưa tạo được bản sao lưu toàn bộ. Kiểm tra trình duyệt và bộ nhớ.')}}
-async function importFull49(input){
+async function importFull49(input){if(window.support59)return supportBlocked59();
 let file=input.files[0];input.value='';if(!file||role!==2||!db18)return;let pass=prompt('Mật khẩu bản sao lưu toàn bộ');if(!pass)return;
 try{let [salt,iv,body]=JSON.parse(await file.text()).map(bytes17),d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},await key17(pass,salt),body)));
 if(d.app!=='MekongFull49'||!Array.isArray(d.rows)||d.rows.some(r=>!Array.isArray(r)||r.length!==2||typeof r[0]!=='string'||!r[0]||r[0]==='user14'||!(r[1]===null||typeof r[1]==='string'))||new Set(d.rows.map(r=>r[0])).size!==d.rows.length)throw Error('Bản sao lưu không hợp lệ.');
@@ -1828,8 +1850,8 @@ let db18=null,legacy18
 try{const prefix='mekong-test49:';legacy18={get length(){return Object.keys(localStorage).filter(k=>k.startsWith(prefix)).length},key(i){return Object.keys(localStorage).filter(k=>k.startsWith(prefix))[i]?.slice(prefix.length)||null},getItem(k){return localStorage.getItem(prefix+k)},setItem(k,v){localStorage.setItem(prefix+k,v)},removeItem(k){localStorage.removeItem(prefix+k)}};legacy18.getItem('manager15')}catch{legacy18=null}
 const disk17={
 getItem(k){if(cache18.has(k))return cache18.get(k);try{return legacy18?.getItem(k)??null}catch{return null}},
-setItem(k,v){if(!db18)return legacy18.setItem(k,v);let old=this.getItem(k);cache18.set(k,String(v));commit18([[k,String(v)]]).catch(()=>{cache18.set(k,old);alert('Chưa lưu được thay đổi. Kiểm tra dung lượng và quyền lưu dữ liệu.')})},
-removeItem(k){if(!db18)return legacy18.removeItem(k);cache18.set(k,null);commit18([[k,null]]).catch(()=>alert('Chưa lưu được thay đổi.'))}}
+setItem(k,v){if(window.support59)throw Error('Chế độ chỉ xem');if(!db18)return legacy18.setItem(k,v);let old=this.getItem(k);cache18.set(k,String(v));commit18([[k,String(v)]]).catch(()=>{cache18.set(k,old);alert('Chưa lưu được thay đổi. Kiểm tra dung lượng và quyền lưu dữ liệu.')})},
+removeItem(k){if(window.support59)throw Error('Chế độ chỉ xem');if(!db18)return legacy18.removeItem(k);cache18.set(k,null);commit18([[k,null]]).catch(()=>alert('Chưa lưu được thay đổi.'))}}
 let channel31
 try{channel31=new BroadcastChannel('mekong.online.test49')}catch{}
 async function readQueue31(keys){
@@ -1853,8 +1875,9 @@ else if($('desk').querySelector('h2')?.textContent==='Tổng quan'&&$('supInner'
 else if($('cards8')&&!$('cards8').querySelector('.expanded:not([hidden])')){data8=read8();inbox()}
 }}
 if(channel31)channel31.onmessage=e=>{if(Array.isArray(e.data))readQueue31(e.data)}
-function commit18(rows){return new Promise((ok,no)=>{let tx=db18.transaction('app','readwrite'),store=tx.objectStore('app');tx.oncomplete=()=>{ok();let keys=rows.map(r=>r[0]).filter(k=>/^(reports\.11|dx13|work27|5s\.(sales|index11|demo\.profile|shifts)|mekong\.ca\.v4\.001$|mgr13$|supshift11|teams15|sup\.11|close35|months35|salaryPaid45)/.test(k));if(keys.length)channel31?.postMessage(keys)};tx.onabort=()=>no(tx.error);for(let [k,v] of rows)store.put(v,k)})}
+function commit18(rows){if(window.support59)return Promise.reject(Error('Chế độ chỉ xem'));return new Promise((ok,no)=>{let tx=db18.transaction('app','readwrite'),store=tx.objectStore('app');tx.oncomplete=()=>{ok();let keys=rows.map(r=>r[0]).filter(k=>/^(reports\.11|dx13|work27|5s\.(sales|index11|demo\.profile|shifts)|mekong\.ca\.v4\.001$|mgr13$|supshift11|teams15|sup\.11|close35|months35|salaryPaid45)/.test(k));if(keys.length)channel31?.postMessage(keys)};tx.onabort=()=>no(tx.error);for(let [k,v] of rows)store.put(v,k)})}
 async function profiles18(entries){
+if(window.support59){supportBlocked59();return false}
 if(!db18)return save17(entries)
 try{if(window.busy18)return false;window.busy18=true;let rows=entries.map(([k,v])=>[k,k==='running13'&&v===null?null:JSON.stringify(v)]);await commit18(rows);for(let [k,v] of rows)cache18.set(k,v);return true}
 catch(e){alert('Chưa lưu hồ sơ. '+(e.name==='QuotaExceededError'?'Kho lưu dữ liệu trình duyệt đã hết chỗ. Hãy sao lưu trước khi dọn dung lượng.':'Trình duyệt không ghi được dữ liệu. Giữ trang mở và thử lại.'));return false}finally{window.busy18=false}}
@@ -3610,5 +3633,14 @@ dialog:not(#dlg)::before{display:none!important}
 #saleDesk.unified48[data-role58] .sup56numbers,#saleDesk.unified48[data-role58] .customer55more{background:var(--ui-bg)}
 #dlg:has(#saleDesk[data-role58="1"])>button.home53{background:#17654e!important}
 #dlg:has(#saleDesk[data-role58="2"])>button.home53{background:#60438d!important}
+</style>
+<style id="support59css">
+#saleDesk .id14 .boss59{font-size:12px;line-height:1.4;color:var(--ink);white-space:normal}#saleDesk .id14 .boss59 b{display:inline;font-size:inherit;color:inherit;font-weight:650}
+#saleDesk .support59pick{position:relative;color:var(--ink);flex:0 1 auto;z-index:20}
+#saleDesk .support59pick summary{list-style:none;cursor:pointer;border:1px solid var(--ui-border);background:var(--light);font-size:13px;font-weight:700;border-radius:10px;padding:10px 12px;min-height:40px}
+#saleDesk .support59pick summary::after{content:" ▾"}#saleDesk .support59pick[open]>div{position:absolute;right:0;top:calc(100% + 6px);width:min(310px,80vw);background:white;border:1px solid var(--ui-border);box-shadow:0 10px 30px #15233a26;border-radius:12px;padding:12px;display:grid;gap:10px}
+#saleDesk .support59pick select{width:100%;min-width:0;min-height:42px;margin:5px 0 0}#saleDesk .support59notice{flex:1 0 100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--light);color:var(--ink);border:1px solid var(--ui-border);border-radius:10px;padding:7px 10px;font-size:13px;font-weight:600;order:20}
+#saleDesk .support59return{background:var(--tone);color:white;min-height:42px;margin:0;white-space:normal}
+@media(max-width:620px){#saleDesk .support59pick{order:15}#saleDesk .support59pick[open]>div{left:0;right:auto}#saleDesk .id14 .boss59{font-size:11px}}
 </style>
 </html>
