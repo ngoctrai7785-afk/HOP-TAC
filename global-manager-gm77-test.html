@@ -1,4 +1,4 @@
-<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Global Manager · GM77.1 · 5 phút</title><meta name="theme-color" content="#174c83"><meta name="apple-mobile-web-app-title" content="Global Manager"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./global-blue-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./global-blue-icon-180.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Global Manager · GM77.2 · 5 phút</title><meta name="theme-color" content="#174c83"><meta name="apple-mobile-web-app-title" content="Global Manager"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./global-blue-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./global-blue-icon-180.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script>
 function moneyNum44(v){
  let s=String(v??'').trim();
@@ -2115,10 +2115,63 @@ function gm77Status(){
 }
 function gm77Render(){
  let p=syncPanelDialog71?.querySelector('.sync71content');if(!p)return;
- p.innerHTML='<h2>Đồng bộ GM77.1 · Mỗi 5 phút</h2><p class=sync71status></p><p><b>Chỉ dùng dữ liệu giả.</b> Kho thử độc lập với app v51. Các máy ghép cùng mã dùng chung kho thử nghiệm; chưa phân quyền riêng cho sale và quản lý trên máy chủ.</p><p>Tự kiểm tra và gửi/nhận mỗi 5 phút khi app đang mở và có Internet. Có mạng trở lại sẽ kiểm tra ngay. Chỉ gửi nhóm thay đổi; ảnh, tệp lớn, mã PIN và dữ liệu xung đột không tự ghi đè.</p>'+
- (gm77Session&&gm77Key?'<button type=button class=primary onclick="gm77Kick(true)">Đồng bộ ngay</button>':'<form id=gm77pair><label>Mã ghép thiết bị<input name=code type=password autocomplete=off required placeholder="Mã do quản lý cấp"></label><button type=submit class=primary>Ghép thiết bị thử</button><p class=sync71err role=status></p></form>');
+ p.innerHTML='<h2>Đồng bộ GM77.2 · Mỗi 5 phút</h2><p class=sync71status></p><p><b>Chỉ dùng dữ liệu giả, ngoại trừ tên giám sát anh chủ động chọn để thử.</b> Kho thử độc lập với app v51. Các máy ghép cùng mã dùng chung kho thử nghiệm; chưa phân quyền riêng cho sale và quản lý trên máy chủ.</p><p>Tự kiểm tra và gửi/nhận mỗi 5 phút khi app đang mở và có Internet. Có mạng trở lại sẽ kiểm tra ngay. Chỉ gửi nhóm thay đổi; ảnh, tệp lớn, mã PIN và dữ liệu xung đột không tự ghi đè.</p>'+
+ (gm77Session&&gm77Key?'<button type=button class=primary onclick="gm77Kick(true)">Đồng bộ ngay</button> <button type=button class=soft onclick="gm78Pick()">Chọn tên giám sát đúng từ máy này</button><div id=gm78source></div>':'<form id=gm77pair><label>Mã ghép thiết bị<input name=code type=password autocomplete=off required placeholder="Mã do quản lý cấp"></label><button type=submit class=primary>Ghép thiết bị thử</button><p class=sync71err role=status></p></form>');
  let f=p.querySelector('form');if(f)f.onsubmit=gm77Pair;syncPaint71();
 }
+
+/* GM77.2: explicit, narrow supervisor-name transfer. Read only the selected name from v51. */
+function gm78IsSup(k){return /^sup\.11(?:\.\d{1,6})?$/.test(k)}
+function gm78ID(k){return k==='sup.11'?'SUP01':'SUP'+k.split('.').at(-1)}
+function gm78Name(v){let x=gm77Parse(v);return typeof x?.name==='string'?x.name.trim().slice(0,100):''}
+async function gm78LegacyNames(){
+ let found=new Map();
+ try{for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k?.startsWith('mekong-test49:')){let key=k.slice('mekong-test49:'.length);if(gm78IsSup(key)){let n=gm78Name(localStorage.getItem(k));if(n)found.set(key,n)}}}}catch{}
+ // A missing legacy DB is not created; abort its upgrade transaction.
+ await new Promise(resolve=>{let req;
+ try{req=indexedDB.open('MekongOnlineTestData49');}catch{return resolve()}
+ req.onupgradeneeded=()=>{try{req.transaction.abort()}catch{}resolve()};
+ req.onerror=req.onblocked=()=>resolve();
+ req.onsuccess=()=>{let db=req.result;try{
+ if(!db.objectStoreNames.contains('app')){db.close();return resolve()}
+ let tx=db.transaction('app','readonly'),st=tx.objectStore('app'),q=st.openCursor(IDBKeyRange.bound('sup.11','sup.11\uffff'));
+ q.onsuccess=()=>{let c=q.result;if(c){if(gm78IsSup(c.key)){let n=gm78Name(c.value);if(n)found.set(c.key,n)}c.continue()}};
+ tx.oncomplete=tx.onabort=tx.onerror=()=>{db.close();resolve()};
+ }catch{db.close();resolve()}};
+ });
+ return found;
+}
+async function gm78Pick(){
+ let el=document.getElementById('gm78source');if(!el||!gm77Session||!gm77Key)return;
+ el.textContent='Đang tìm tên giám sát đã lưu trên máy này…';
+ try{
+ let options=[],legacy=await gm78LegacyNames(),local=await gm77Rows('readonly',r=>r);
+ for(let [k,name] of legacy)options.push({k,name,source:'v51 trên máy này'});
+ for(let [k,v] of local){if(!gm78IsSup(k))continue;let name=gm78Name(v);if(name&&!options.some(o=>o.k===k&&o.name===name))options.push({k,name,source:'GM77 trên máy này'})}
+ if(!options.length){el.textContent='Không tìm được tên đã lưu. Mở đúng máy có tên Thùy.';return}
+ el.innerHTML='<h3>Chọn đúng giám sát từ tablet</h3><p>Chỉ chuyển mã giám sát và tên đã chọn. Không đọc PIN, không thay đổi dữ liệu v51.</p><form id=gm78nameform><label>Tên đúng<select name=choice required><option value="">— Chọn tên cần gửi —</option>'+options.map((o,i)=>'<option value="'+i+'">'+esc(gm78ID(o.k)+' · '+o.name+' ('+o.source+')')+'</option>').join('')+'</select></label><button class=primary type=submit>Gửi tên đã chọn</button><p class=sync71err role=status></p></form>';
+ let form=el.querySelector('form');form.onsubmit=async e=>{
+  e.preventDefault();let choice=new FormData(form).get('choice'),o=choice===''?null:options[Number(choice)];if(!o)return;
+  let err=form.querySelector('.sync71err'),b=form.querySelector('button');if(!confirm('Dùng tên '+o.name+' cho '+gm78ID(o.k)+' trên kho thử nghiệm? Chỉ gửi tên và mã giám sát.'))return;
+  b.disabled=true;
+  try{await gm78Stage(o.k,o.name);err.textContent='Đã đưa '+o.name+' vào hàng chờ. Hệ thống chỉ xác nhận khi máy chủ nhận thành công.';gm77Kick(true);}
+  catch(ex){err.textContent=ex.message||'Chưa lưu được tên.'}finally{b.disabled=false}
+ };
+ }catch(e){el.textContent='Chưa đọc được tên trên máy: '+(e.message||'lỗi dữ liệu')}
+}
+async function gm78Stage(k,name){
+ if(!gm78IsSup(k)||typeof name!=='string'||!name.trim()||name.length>100)throw Error('Tên hoặc mã giám sát không hợp lệ.');
+ if(!gm77Session||!gm77Key)throw Error('Cần ghép máy trước.');
+ await gm77Rows('readwrite',(rows,put)=>{
+  let old=rows.get(k),p=gm77Parse(old)||{};
+  if(old!=null)put('gm77.backup.'+encodeURIComponent(k),old);
+  put(k,JSON.stringify({...p,name}));
+  let marker={kind:'staff',key:k,actor:'tablet-source',role:2,at:Date.now(),id:crypto.randomUUID(),state:'local_pending_review',nameOnly:true,nameValue:name};
+  put(gm77Prefix+'tablet-source.'+encodeURIComponent(k),JSON.stringify(marker));
+ });
+ channel31?.postMessage([k]);try{readQueue31([k])}catch{}syncPaint71();
+}
+
 async function gm77Init(){
  if(gm77Ready)return;
  if(!window.supabase?.createClient){gm77Info='Không tải được thư viện đồng bộ; kiểm tra Internet và tải lại trang.';syncPaint71();return}
@@ -2182,7 +2235,8 @@ async function gm77Apply(row){
  let k=row.source_key;if(!gm76Class(k)||!Number.isSafeInteger(+row.revision))return;
  let raw=await gm77Open(row),out=await gm77Rows('readwrite',(rows,put)=>{
   let known=gm77Parse(rows.get(gm77Known(k)))||{rev:0};if(known.rev>=+row.revision)return 'old';
-  let pending=gm77Dirty(rows,k);
+  let pending=gm77Dirty(rows,k),nameRecord=gm78IsSup(k)&&gm77Parse(raw)?.gm78NameOnly===true;
+  if(nameRecord){let incoming=gm77Parse(raw),name=String(incoming.name||'').trim();if(!name||name.length>100)throw Error('Tên giám sát không hợp lệ.');let previous=rows.get(k),local=gm77Parse(previous)||{};let own=pending.find(x=>x[1].id===row.event_id);if(pending.some(x=>x[1].nameOnly&&!own))return 'conflict';if(previous!=null)put('gm77.backup.'+encodeURIComponent(k),previous);put(k,JSON.stringify({...local,name}));if(own)put(own[0],null);put(gm77Known(k),JSON.stringify({rev:+row.revision,event:row.event_id}));return 'applied';}
   if(pending.length){
    let match=pending.find(x=>x[1].id===row.event_id);
    if(!match)return 'conflict';
@@ -2218,11 +2272,11 @@ async function gm77Run(){
  for(let k of keys){
   if(!navigator.onLine)break;let pending=gm77Dirty(rows,k),last=pending.at(-1)?.[1];if(!last||!gm76Class(k))continue;
   try{
-   let text=gm77Projection(k,rows.get(k)),known=gm77Parse(rows.get(gm77Known(k)))||{rev:0};
+   let text=last.nameOnly&&gm78IsSup(k)?JSON.stringify({name:last.nameValue,gm78NameOnly:true}):gm77Projection(k,rows.get(k)),known=gm77Parse(rows.get(gm77Known(k)))||{rev:0};
    let envelope=await gm77Seal(k,text),body={owner_id:uid,source_key:k,envelope,revision:known.rev+1,event_id:last.id};
    let res=known.rev?await table().update(body).eq('owner_id',uid).eq('source_key',k).eq('revision',known.rev).select().maybeSingle():await table().insert(body).select().single();
    if(res.error||!res.data){let r=await table().select('*').eq('owner_id',uid).eq('source_key',k).maybeSingle();if(r.data?.event_id===last.id)res=r;else if(r.data){gm77Conflicts++;continue}else throw res.error||r.error||Error('Máy chủ chưa xác nhận.')}
-   await gm77Rows('readwrite',(now,put)=>{for(let [id,p] of pending)if(gm77Parse(now.get(id))?.id===p.id)put(id,null);put(gm77Known(k),JSON.stringify({rev:+res.data.revision,event:last.id}));});gm77Sent++;if(!known.rev)gm77ServerCount++;
+   await gm77Rows('readwrite',(now,put)=>{for(let [id,p] of pending)if((!last.nameOnly||p.id===last.id)&&gm77Parse(now.get(id))?.id===p.id)put(id,null);put(gm77Known(k),JSON.stringify({rev:+res.data.revision,event:last.id}));});gm77Sent++;if(!known.rev)gm77ServerCount++;
   }catch(e){gm77Info=e.message||'Một nhóm dữ liệu chưa gửi; giữ trên máy.'}
  }
  if(!gm77Info&&!gm77Conflicts)gm77Last=Date.now();
