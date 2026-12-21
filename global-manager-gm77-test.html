@@ -1,4 +1,4 @@
-<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Global Manager · GM77.2 · 5 phút</title><meta name="theme-color" content="#174c83"><meta name="apple-mobile-web-app-title" content="Global Manager"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./global-blue-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./global-blue-icon-180.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Global Manager · GM77.3 · 30 giây</title><meta name="theme-color" content="#174c83"><meta name="apple-mobile-web-app-title" content="Global Manager"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./global-blue-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./global-blue-icon-180.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script>
 function moneyNum44(v){
  let s=String(v??'').trim();
@@ -2097,7 +2097,7 @@ function dispatchBoundary73(){let a=syncLinked71(),meta=a&&syncMeta71(a.uid);ret
 let syncAccountLast71='';
 
 /* GM77 – isolated, encrypted, event-driven pilot. No production writes. */
-let gm77Client=null,gm77Session=null,gm77Key=null,gm77Busy=false,gm77Timer=null,gm77Info='',gm77Last=0,gm77Conflicts=0,gm77Ready=false,gm77Remote=new Map(),gm77Next=0,gm77Sent=0,gm77Received=0,gm77ServerCount=0; const gm77Period=300000;
+let gm77Client=null,gm77Session=null,gm77Key=null,gm77Busy=false,gm77Timer=null,gm77Info='',gm77Last=0,gm77Conflicts=0,gm77Ready=false,gm77Remote=new Map(),gm77Next=0,gm77Sent=0,gm77Received=0,gm77ServerCount=0; const gm77Period=30000;
 const gm77Prefix='gm76.dirty.',gm77Enc=new TextEncoder(),gm77Dec=new TextDecoder();
 function gm77B64(a){let s='';for(let j=0;j<a.length;j+=8192)s+=String.fromCharCode(...a.subarray(j,j+8192));return btoa(s)}
 function gm77Bytes(s){return Uint8Array.from(atob(s),x=>x.charCodeAt(0))}
@@ -2115,7 +2115,7 @@ function gm77Status(){
 }
 function gm77Render(){
  let p=syncPanelDialog71?.querySelector('.sync71content');if(!p)return;
- p.innerHTML='<h2>Đồng bộ GM77.2 · Mỗi 5 phút</h2><p class=sync71status></p><p><b>Chỉ dùng dữ liệu giả, ngoại trừ tên giám sát anh chủ động chọn để thử.</b> Kho thử độc lập với app v51. Các máy ghép cùng mã dùng chung kho thử nghiệm; chưa phân quyền riêng cho sale và quản lý trên máy chủ.</p><p>Tự kiểm tra và gửi/nhận mỗi 5 phút khi app đang mở và có Internet. Có mạng trở lại sẽ kiểm tra ngay. Chỉ gửi nhóm thay đổi; ảnh, tệp lớn, mã PIN và dữ liệu xung đột không tự ghi đè.</p>'+
+ p.innerHTML='<h2>Đồng bộ GM77.3 · Mỗi 30 giây</h2><p class=sync71status></p><p><b>Chỉ dùng dữ liệu giả, ngoại trừ tên giám sát anh chủ động chọn để thử.</b> Kho thử độc lập với app v51. Các máy ghép cùng mã dùng chung kho thử nghiệm; chưa phân quyền riêng cho sale và quản lý trên máy chủ.</p><p>Tự kiểm tra và gửi/nhận mỗi 30 giây khi app đang mở và có Internet. Có mạng trở lại sẽ kiểm tra ngay. Chỉ gửi nhóm thay đổi; ảnh, tệp lớn, mã PIN và dữ liệu xung đột không tự ghi đè.</p>'+
  (gm77Session&&gm77Key?'<button type=button class=primary onclick="gm77Kick(true)">Đồng bộ ngay</button> <button type=button class=soft onclick="gm78Pick()">Chọn tên giám sát đúng từ máy này</button><div id=gm78source></div>':'<form id=gm77pair><label>Mã ghép thiết bị<input name=code type=password autocomplete=off required placeholder="Mã do quản lý cấp"></label><button type=submit class=primary>Ghép thiết bị thử</button><p class=sync71err role=status></p></form>');
  let f=p.querySelector('form');if(f)f.onsubmit=gm77Pair;syncPaint71();
 }
@@ -3890,9 +3890,10 @@ module.exports = QRCode;
 
 }},cache={};function req(n){if(!cache[n]){const m={exports:{}};cache[n]=m;mods[n](m,m.exports,req)}return cache[n].exports}return req('./index')})();
 function qrPanel41(){return `<section class="p15" style="display:block;margin-top:14px"><h3>QR cài đặt / đổi thiết bị</h3><p>Quét bằng camera máy mới để mở app. Không chứa PIN hoặc dữ liệu cá nhân.</p><label>Đường dẫn app HTTPS <input id="qrUrl41" type="url" placeholder="https://..." style="width:100%;box-sizing:border-box"></label><div class="line13"><button type="button" onclick="drawQR41()">Tạo QR</button><button type="button" onclick="copyQR41()">Sao chép link</button></div><p id="qrMsg41" role="status"></p><canvas id="qrCanvas41" hidden style="max-width:100%;image-rendering:pixelated"></canvas><p><small>QR chỉ mở app, không chuyển dữ liệu cục bộ. Máy mới cần mạng để mở link lần đầu. Quản lý có thể dùng chức năng sao lưu / khôi phục cài đặt hiện có.</small></p></section>`}
-function initQR41(){let e=$('qrUrl41');if(!e)return;let v='';try{v=localStorage.getItem('gm77.pilot.qr.url')||''}catch{}if(!v&&location.protocol==='https:')v=location.origin+location.pathname;e.value=v;if(v)drawQR41()}
-function validQR41(){let u=new URL($('qrUrl41').value.trim());if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash)throw Error('Nhập link HTTPS công khai của app, không có tham số hoặc mã bí mật.');return u.href}
-function drawQR41(){if(![1,2].includes(role))return;let c=$('qrCanvas41'),m=$('qrMsg41');c.hidden=true;try{let u=validQR41(),q=new QR41(-1,1);q.addData(u);q.make();let n=q.getModuleCount(),k=Math.max(3,Math.floor(300/(n+8)));c.width=c.height=(n+8)*k;let x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';for(let r=0;r<n;r++)for(let j=0;j<n;j++)if(q.isDark(r,j))x.fillRect((j+4)*k,(r+4)*k,k,k);c.hidden=false;try{localStorage.setItem('gm77.pilot.qr.url',u)}catch{}m.textContent='QR sẵn sàng: '+u}catch(e){m.textContent=e.message||'Không tạo được QR.'}}
+function currentQR41(){if(location.protocol!=='https:')throw Error('QR chỉ tạo khi mở đúng bản online.');let u=new URL(location.href);let build=u.searchParams.get('build');u.hash='';u.search='';if(build&&/^[a-zA-Z0-9_-]{1,80}$/.test(build))u.searchParams.set('build',build);return u.href}
+function initQR41(){let e=$('qrUrl41');if(!e)return;e.readOnly=true;try{e.value=currentQR41();drawQR41()}catch(ex){e.value='';$('qrMsg41').textContent=ex.message}}
+function validQR41(){return currentQR41()}
+function drawQR41(){if(![1,2].includes(role))return;let c=$('qrCanvas41'),m=$('qrMsg41');c.hidden=true;try{let u=validQR41(),q=new QR41(-1,1);q.addData(u);q.make();let n=q.getModuleCount(),k=Math.max(3,Math.floor(300/(n+8)));c.width=c.height=(n+8)*k;let x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';for(let r=0;r<n;r++)for(let j=0;j<n;j++)if(q.isDark(r,j))x.fillRect((j+4)*k,(r+4)*k,k,k);c.hidden=false;m.textContent='QR sẵn sàng: '+u}catch(e){m.textContent=e.message||'Không tạo được QR.'}}
 async function copyQR41(){try{let u=validQR41();await navigator.clipboard.writeText(u);$('qrMsg41').textContent='Đã sao chép link.'}catch{$('qrUrl41').select();$('qrMsg41').textContent='Hãy sao chép đường dẫn đã chọn.'}}
 </script><style>
 #policyForm37 .tier42{overflow-x:auto;max-width:100%;scrollbar-width:thin}
