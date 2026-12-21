@@ -654,7 +654,7 @@ function mutatePlan47(x,id,change){
 if(window.support59){supportBlocked59();return Promise.resolve(null)}
 let key=dk11(x),apply=raw=>{let data=raw==null?{plans:[],clients:[]}:JSON.parse(raw),r=(data.plans||[]).find(p=>p.id===id);if(!r)throw Error('Không tìm thấy lịch công tác.');let message=change(r);return {data,message}}
 if(!db18){try{let {data,message}=apply(disk17.getItem(key));if(!save17([[key,data]]))return Promise.resolve(null);return Promise.resolve({data,message})}catch(e){alert(e.message);return Promise.resolve(null)}}
-return new Promise(resolve=>{let tx=db18.transaction('app','readwrite'),st=tx.objectStore('app'),result,error='';let req=st.get(key);req.onsuccess=()=>{try{result=apply(req.result===undefined?disk17.getItem(key):req.result);st.put(JSON.stringify(result.data),key)}catch(e){error=e.message;tx.abort()}};tx.oncomplete=()=>{cache18.set(key,JSON.stringify(result.data));channel31?.postMessage([key]);resolve(result)};tx.onabort=()=>{alert(error||'Chưa lưu được quyết định. Vui lòng thử lại.');resolve(null)}})
+return new Promise(resolve=>{let tx=db18.transaction('app','readwrite'),st=tx.objectStore('app'),result,error='';let req=st.get(key);req.onsuccess=()=>{try{result=apply(req.result===undefined?disk17.getItem(key):req.result);const raw=JSON.stringify(result.data);gm76Mark(st,[[key,raw]]);st.put(raw,key)}catch(e){error=e.message;tx.abort()}};tx.oncomplete=()=>{cache18.set(key,JSON.stringify(result.data));channel31?.postMessage([key]);resolve(result)};tx.onabort=()=>{alert(error||'Chưa lưu được quyết định. Vui lòng thử lại.');resolve(null)}})
 }
 let busyPlan47=false;
 async function act8(id,action,amount){
@@ -1292,7 +1292,7 @@ return new Promise(resolve=>{
 let tx=db18.transaction('app','readwrite'),st=tx.objectStore('app'),values=[],left=keys.length,rows=[],failure=''
 tx.oncomplete=()=>{for(let [k,v] of rows)cache18.set(k,JSON.stringify(v));channel31?.postMessage(rows.map(x=>x[0]));resolve(true)}
 tx.onabort=()=>{alert(failure||'Không lưu được. Vui lòng kiểm tra bộ nhớ và thử lại.');resolve(false)}
-for(let [i,k] of keys.entries()){let req=st.get(k);req.onsuccess=()=>{try{values[i]=parse(req.result===undefined?disk17.getItem(k):req.result,i);if(--left===0){rows=calc(...values);for(let [key,value] of rows)st.put(JSON.stringify(value),key)}}catch(e){failure=e.message;tx.abort()}}}
+for(let [i,k] of keys.entries()){let req=st.get(k);req.onsuccess=()=>{try{values[i]=parse(req.result===undefined?disk17.getItem(k):req.result,i);if(--left===0){rows=calc(...values);const raw=rows.map(([key,value])=>[key,JSON.stringify(value)]);gm76Mark(st,raw);for(let [key,value] of raw)st.put(value,key)}}catch(e){failure=e.message;tx.abort()}}}
 })
 }
 function stageWrite45(id,m,r,expected){return salaryTxn45(id,m,(current,ledger,months)=>{
@@ -1481,7 +1481,7 @@ if(window.support59){supportBlocked59();return null}
 if(!validWork50(t))return null;let k=t.startsWith('SL')?sk11(t):shiftkey(t)
 if(!db18){let rows=read11(k,[]);if(change(rows)&&write11(k,rows)){syncSchedule71(t);return rows}return null}
 try{return await new Promise((resolve,reject)=>{let tx=db18.transaction('app','readwrite'),obj=tx.objectStore('app'),req=obj.get(k),rows=null,raw=null;
-tx.oncomplete=()=>{if(raw!==null){cache18.set(k,raw);channel31?.postMessage([k]);syncSchedule71(t)}resolve(rows)};tx.onabort=()=>reject(tx.error);req.onsuccess=()=>{try{let a=JSON.parse(req.result??disk17.getItem(k)??'[]');if(change(a)){rows=a;raw=JSON.stringify(a);obj.put(raw,k)}}catch(e){tx.abort();reject(e)}}})}catch(e){alert('Chưa lưu được chấm công. Vui lòng thử lại.');return null}}
+tx.oncomplete=()=>{if(raw!==null){cache18.set(k,raw);channel31?.postMessage([k]);syncSchedule71(t)}resolve(rows)};tx.onabort=()=>reject(tx.error);req.onsuccess=()=>{try{let a=JSON.parse(req.result??disk17.getItem(k)??'[]');if(change(a)){rows=a;raw=JSON.stringify(a);gm76Mark(obj,[[k,raw]]);obj.put(raw,k)}}catch(e){tx.abort();reject(e)}}})}catch(e){alert('Chưa lưu được chấm công. Vui lòng thử lại.');return null}}
 async function toggle13(visit=false,t=clockAccount50(),purpose='Gặp khách',expected){
 if(window.support59)return supportBlocked59();
 if(!validWork50(t)||t.startsWith('SL')||busyPunch51.has(t))return;busyPunch51.add(t);
@@ -2086,7 +2086,7 @@ function syncRender71(){
   h+='<h3>Bảng công đã đồng bộ · 30 ngày gần nhất</h3>';
   let rows=[...syncRemote71.values()].sort((x,y)=>y.start_ms-x.start_ms);h+=rows.length?rows.map(r=>{let p=r.payload;return '<details class=sync71row><summary><b>'+esc(r.account_code)+'</b> · '+esc(new Date(r.start_ms).toLocaleDateString('vi-VN'))+' · '+esc(dur(Math.max(0,(p.end||Date.now())-p.start)))+' · '+(p.visits||[]).length+' lượt</summary><p>'+esc(tm(p.start))+' → '+(p.end?esc(tm(p.end)):'Đang làm')+'</p>'+(p.visits||[]).map(v=>'<div class=entry><b>'+esc(v.name||v.purpose||'Khách hàng')+'</b><p>'+esc(tm(v.start))+' → '+(v.end?esc(tm(v.end)):'Đang gặp')+'</p>'+(v.inGPS?'Khi đến: '+visitMapLink68(v.inGPS):'')+(v.outGPS?' · Khi rời: '+visitMapLink68(v.outGPS):'')+'</div>').join('')+'</details>'}).join(''):'<p>Chưa có dữ liệu trên máy chủ.</p>'
  }
- if(a)h+='<h3>Hàng chờ văn bản</h3>'+dispatchList73(a.id);pane.innerHTML=h;let f=pane.querySelector('#sync71form');if(f){f.onsubmit=syncConnect71;f.querySelector('#syncSignup72').onclick=()=>syncSignup72(f)}syncPaint71()
+ if(a)h+='<h3>Hàng chờ văn bản</h3>'+dispatchList73(a.id);h+=gm76Panel();pane.innerHTML=h;let f=pane.querySelector('#sync71form');if(f){f.onsubmit=syncConnect71;f.querySelector('#syncSignup72').onclick=()=>syncSignup72(f)}syncPaint71()
 }
 
 /* V73 – durable outbox per message ID, separate from attendance batch. */
@@ -2157,8 +2157,8 @@ let db18=null,legacy18
 try{const prefix='mekong-test49:';legacy18={get length(){return Object.keys(localStorage).filter(k=>k.startsWith(prefix)).length},key(i){return Object.keys(localStorage).filter(k=>k.startsWith(prefix))[i]?.slice(prefix.length)||null},getItem(k){return localStorage.getItem(prefix+k)},setItem(k,v){localStorage.setItem(prefix+k,v)},removeItem(k){localStorage.removeItem(prefix+k)}};legacy18.getItem('manager15')}catch{legacy18=null}
 const disk17={
 getItem(k){if(cache18.has(k))return cache18.get(k);try{return legacy18?.getItem(k)??null}catch{return null}},
-setItem(k,v){if(window.support59)throw Error('Chế độ chỉ xem');if(!db18)return legacy18.setItem(k,v);let old=this.getItem(k);cache18.set(k,String(v));commit18([[k,String(v)]]).catch(()=>{cache18.set(k,old);alert('Chưa lưu được thay đổi. Kiểm tra dung lượng và quyền lưu dữ liệu.')})},
-removeItem(k){if(window.support59)throw Error('Chế độ chỉ xem');if(!db18)return legacy18.removeItem(k);cache18.set(k,null);commit18([[k,null]]).catch(()=>alert('Chưa lưu được thay đổi.'))}}
+setItem(k,v){if(window.support59)throw Error('Chế độ chỉ xem');if(!db18){gm76LegacyGuard(k);return legacy18.setItem(k,v)}let old=this.getItem(k);cache18.set(k,String(v));commit18([[k,String(v)]]).catch(()=>{cache18.set(k,old);alert('Chưa lưu được thay đổi. Kiểm tra dung lượng và quyền lưu dữ liệu.')})},
+removeItem(k){if(window.support59)throw Error('Chế độ chỉ xem');if(!db18){gm76LegacyGuard(k);return legacy18.removeItem(k)}cache18.set(k,null);commit18([[k,null]]).catch(()=>alert('Chưa lưu được thay đổi.'))}}
 let channel31
 try{channel31=new BroadcastChannel('mekong.online.test49')}catch{}
 async function readQueue31(keys){
@@ -2182,7 +2182,53 @@ else if($('desk').querySelector('h2')?.textContent==='Tổng quan'&&$('supInner'
 else if($('cards8')&&!$('cards8').querySelector('.expanded:not([hidden])')){data8=read8();inbox()}
 }}
 if(channel31)channel31.onmessage=e=>{if(Array.isArray(e.data))readQueue31(e.data)}
-function commit18(rows){if(window.support59)return Promise.reject(Error('Chế độ chỉ xem'));return new Promise((ok,no)=>{let tx=db18.transaction('app','readwrite'),store=tx.objectStore('app');tx.oncomplete=()=>{ok();let keys=rows.map(r=>r[0]).filter(k=>/^(reports\.11|dx13|work27|5s\.(sales|index11|demo\.profile|shifts)|mekong\.ca\.v4\.001$|mgr13$|supshift11|teams15|sup\.11|close35|months35|salaryPaid45|notice70\.|gm73\.)/.test(k));if(keys.length)channel31?.postMessage(keys)};tx.onabort=()=>no(tx.error);for(let [k,v] of rows)store.put(v,k)})}
+
+// GM76: audit-only local dirty markers. Never transmits payload or authentication data.
+function gm76Active(){return new URLSearchParams(location.search).get('audit-sync')==='1'}
+function gm76Class(key){
+ if(/^(?:sup\.11(?:\.\d+)?|manager15|5s\.demo\.profile\.SL\d+|teams15|5s\.index11)$/.test(key))return 'staff';
+ if(/^(?:5s\.sales\.(?:v8|SL\d+))$/.test(key))return 'customers_contracts_plans';
+ if(/^(?:mekong\.ca\.v4\.001|5s\.shifts\.SL\d+|supshift11(?:\.\d+)?|mgr13|5s-off-.*)$/.test(key))return 'attendance';
+ if(/^reports\.11(?:\.\d+)?$/.test(key))return 'report';
+ if(key==='dx13')return 'proposal';
+ if(key==='work27')return 'work_plan';
+ if(/^notice70\.(?:in|sent|read)\./.test(key))return 'notice';
+ if(/^(?:policy37|months35|close35\..+|levels35\..+|pay34\..+|salaryPaid45\..+)$/.test(key))return 'payroll';
+ return null; // settings, credentials/session, local timers, receipts and sync caches are not a business payload.
+}
+function gm76Actor(){
+ const a=window.auth59;if(!gm76Active()||window.support59||!a||![0,1,2,4].includes(a.role)||typeof a.id!=='string')return null;
+ return {id:a.id,role:a.role};
+}
+function gm76Marker(actor,key,oldValue,newValue,at,id){
+ const kind=gm76Class(key);if(!kind||!actor||(oldValue??null)===(newValue??null))return null;
+ return ['gm76.dirty.'+encodeURIComponent(actor.id)+'.'+encodeURIComponent(key),{kind,key,actor:actor.id,role:actor.role,at,id,state:'local_pending_review',tombstone:newValue==null}];
+}
+function gm76Mark(st,rows){
+ const actor=gm76Actor();if(!actor)return;
+ // Queue reads before the business write in the same IndexedDB transaction.
+ for(const [key,value] of new Map(rows)){
+  if(!gm76Class(key))continue;
+  const req=st.get(key);
+  req.onsuccess=()=>{
+   const old=req.result===undefined?(legacy18?.getItem(key)??null):req.result;
+   const m=gm76Marker(actor,key,old,value,Date.now(),crypto.randomUUID());
+   if(!m)return;
+   const raw=JSON.stringify(m[1]);st.put(raw,m[0]);
+   st.transaction.addEventListener('complete',()=>cache18.set(m[0],raw),{once:true});
+  };
+ }
+}
+function gm76LegacyGuard(key){
+ if(!db18&&gm76Actor()&&gm76Class(key))throw Error('Bản kiểm tra đồng bộ cần IndexedDB để ghi hàng chờ cùng dữ liệu.');
+}
+function gm76Panel(){
+ if(!gm76Active())return '';
+ const a=gm76Actor(),rows=a?[...cache18].filter(([k,v])=>k.startsWith('gm76.dirty.'+encodeURIComponent(a.id)+'.')&&v!=null):[];
+ return '<h3>Rà soát điểm lưu dữ liệu (chỉ trên máy)</h3><p>'+rows.length+' nhóm dữ liệu thay đổi đang chờ tích hợp máy chủ. Chưa gửi dữ liệu nhạy cảm, chưa xác nhận đồng bộ.</p>';
+}
+
+function commit18(rows){if(window.support59)return Promise.reject(Error('Chế độ chỉ xem'));return new Promise((ok,no)=>{let tx=db18.transaction('app','readwrite'),store=tx.objectStore('app');tx.oncomplete=()=>{ok();let keys=rows.map(r=>r[0]).filter(k=>/^(reports\.11|dx13|work27|5s\.(sales|index11|demo\.profile|shifts)|mekong\.ca\.v4\.001$|mgr13$|supshift11|teams15|sup\.11|close35|months35|salaryPaid45|notice70\.|gm73\.)/.test(k));if(keys.length)channel31?.postMessage(keys)};tx.onabort=()=>no(tx.error);gm76Mark(store,rows);for(let [k,v] of rows)store.put(v,k)})}
 async function profiles18(entries){
 if(window.support59){supportBlocked59();return false}
 if(!db18)return save17(entries)
