@@ -1,4 +1,4 @@
-<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Global Manager · V73 · Đồng bộ tài khoản</title><meta name="theme-color" content="#174c83"><meta name="apple-mobile-web-app-title" content="Global Manager"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./global-blue-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./global-blue-icon-180.png"><link rel="manifest" href="./global-blue-manifest.webmanifest"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Global Manager · V73 · Đồng bộ dữ liệu</title><meta name="theme-color" content="#174c83"><meta name="apple-mobile-web-app-title" content="Global Manager"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./global-blue-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./global-blue-icon-180.png"><link rel="manifest" href="./global-blue-manifest.webmanifest"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script>
 function moneyNum44(v){
  let s=String(v??'').trim();
@@ -283,7 +283,7 @@ let storeDB,blobURL
 const storageReady=new Promise(resolve=>{
  try{let r=indexedDB.open('GlobalManagerV73CleanFiles20261221',1);r.onupgradeneeded=()=>r.result.createObjectStore('items',{keyPath:'key'});r.onerror=r.onblocked=()=>resolve();r.onsuccess=()=>{storeDB=r.result;let q=storeDB.transaction('items').objectStore('items').getAll();q.onsuccess=()=>{for(let o of q.result)(files[o.group]??=[]).push(o);resolve()};q.onerror=()=>{storeDB=null;resolve()}}}catch{resolve()}
 })
-function save(o,remove=false){if(window.support59)return Promise.resolve(false);return new Promise(resolve=>{try{let tx=storeDB.transaction('items','readwrite'),s=tx.objectStore('items');if(remove)s.delete(o.key);else s.put(o);tx.oncomplete=()=>resolve(true);tx.onabort=tx.onerror=()=>resolve(false)}catch{resolve(false)}})}
+async function save(o,remove=false){if(window.support59)return Promise.resolve(false);let ok=await new Promise(resolve=>{try{let tx=storeDB.transaction('items','readwrite'),s=tx.objectStore('items');if(remove)s.delete(o.key);else s.put(o);tx.oncomplete=()=>resolve(true);tx.onabort=tx.onerror=()=>resolve(false)}catch{resolve(false)}});if(ok&&!remove){try{if(!await gm73QueueFile(o))notice17('Tệp đã lưu trên máy nhưng chưa vào hàng chờ đồng bộ.',true)}catch(e){notice17('Tệp đã lưu trên máy, chưa gửi được.',true)}}if(ok&&remove)notice17('Đã gỡ bản sao trên máy này; kho online chưa xóa.');return ok}
 function clearURL(){if(blobURL)URL.revokeObjectURL(blobURL);blobURL=null}
 modal.addEventListener('close',clearURL)
 function view(o,i,j){let ext=o.ext;clearURL();blobURL=URL.createObjectURL(o.file);let photo=/^(jpg|jpeg|png|gif|webp|avif|bmp)$/.test(ext),clip=/^(mp4|mov|m4v|webm|ogv)$/.test(ext)
@@ -293,7 +293,7 @@ $('extlink').href=$('download').href=blobURL;$('download').download=o.file.name;
 async function library(i,j,msg=''){
 await storageReady;clearURL()
 let group=i+'-'+j,arr=files[group]??=[],vid=j===6,media=j===0,extensions=vid?'mp4 mov m4v webm ogv':media?'mp4 mov m4v webm ogv jpg jpeg png gif webp avif bmp':'doc docx xls xlsx pdf',allow=extensions.split(' '),kind=vid?'Video giới thiệu':labels[j]
-openBox(kind,'<p>'+products[i]+' · '+arr.length+' tệp</p>'+(media?'<button class=soft id=try>Trải nghiệm '+(i?'gọi món':'đặt hàng')+' trực tiếp</button>':'')+'<div id=list></div><p id=warning></p>'+(presenting()?'':'<input hidden id=pick type=file multiple><button class=primary id=choose>＋ Thêm nhiều '+(vid?'clip':media?'clip, ảnh':'tệp')+'</button><p>'+(media?'Video và ảnh':vid?'Video MP4, MOV, WebM':'Word (.doc, .docx), Excel (.xls, .xlsx), PDF')+'</p><p><small>'+(storeDB?'Lưu cục bộ trong trình duyệt này. Xóa dữ liệu trình duyệt có thể làm mất bản sao.':'Chỉ giữ tệp trong phiên này.')+' Chỉ thêm tài liệu được phép cho khách xem.</small></p>'))
+openBox(kind,'<p>'+products[i]+' · '+arr.length+' tệp</p>'+(media?'<button class=soft id=try>Trải nghiệm '+(i?'gọi món':'đặt hàng')+' trực tiếp</button>':'')+'<div id=list></div><p id=warning></p>'+(presenting()?'':'<input hidden id=pick type=file multiple><button class=primary id=choose>＋ Thêm nhiều '+(vid?'clip':media?'clip, ảnh':'tệp')+'</button><p>'+(media?'Video và ảnh':vid?'Video MP4, MOV, WebM':'Word (.doc, .docx), Excel (.xls, .xlsx), PDF')+'</p><p><small>'+(storeDB?'Lưu trên máy; tệp đến 4 MB được đưa vào hàng chờ đồng bộ nếu đã kết nối kho.':'Chỉ giữ tệp trong phiên này.')+' Chỉ thêm tài liệu được phép cho khách xem.</small></p>'))
 if(media)$('try').onclick=()=>order(i)
 $('warning').textContent=msg
 if(!arr.length)$('list').innerHTML='<div class=entry>Chưa có tệp. '+(presenting()?'Thoát trình chiếu để thêm tệp.':'Chọn tệp trên máy để bổ sung vào mục này.')+'</div>'
@@ -1899,6 +1899,13 @@ function noticeItems70(a){
    if(a.role>0&&step===a.role)add(key,'Hồ sơ hợp đồng chờ duyệt',person13(id)+' · '+(c.name||'Khách hàng'),id,c.date,'review');
   }
  }
+ for(let t of (a.role===2?teams13:a.role===1?[a.id]:[])){
+  for(let [i,r] of rep16(t).entries()){
+   const key='report:'+t+':'+i+':'+r.status+':'+(r.reply||r.sent||'');
+   if(a.role===2&&r.status==='Đã gửi Mekong')add(key,'Báo cáo Giám sát chờ duyệt',(r.period||'')+' · '+(r.note||r.summary||''),t,r.sent,'review');
+   if(a.role===1&&['Đã duyệt','Cần bổ sung','Từ chối','Đã phản hồi'].includes(r.status))add(key,'Phản hồi báo cáo',(r.period||'')+' · '+(r.reply||r.status),mgr13,r.sent,'reports');
+  }
+ }
  for(let p of plans27()){
   let status=Number(p.state),key='work:'+p.id+':'+status+':'+(p.updated||'');
   if(a.role===1&&!p.gd&&p.to===a.id&&[1,2,3,4].includes(status))add(key,status===1?'Quản lý giao kế hoạch':'Phản hồi kế hoạch',p.title+' · '+(p.note||'')+(p.reply?' · '+p.reply:''),mgr13,p.updated,'work');
@@ -1962,7 +1969,7 @@ async function noticeReadAll70(){if(await noticeMark70(noticeItems70(noticeUser7
 async function noticeReadOne70(i){let p=noticeDialog70?.querySelector('.noticePanel70')?.noticeItems70?.[i];if(p&&await noticeMark70([p.id]))noticeRender70()}
 async function noticeRoute70(i){let p=noticeDialog70?.querySelector('.noticePanel70')?.noticeItems70?.[i],a=noticeUser70();if(!p||!a)return;if(!await noticeMark70([p.id]))return;noticeDialog70.close();
  if(a.role===0){if(p.route==='account')salePanel(0);else if(p.route==='plan')salePanel(3);else if(p.route==='salary')salePanel(7);else if(p.route==='forms'){salePanel(6);forms13()}else salePanel(2)}
- else{if(p.route==='hr'&&a.role===2)open31(2);else if(p.route==='staff'&&a.role===1)panel11(1);else if(p.route==='review')panel11(a.role===1?12:6);else if(p.route==='salary')panel11(13);else if(p.route==='forms'){panel11(a.role===1?6:10);forms13()}else panel11(4)}
+ else{if(p.route==='hr'&&a.role===2)open31(2);else if(p.route==='staff'&&a.role===1)panel11(1);else if(p.route==='reports'&&a.role===1)panel11(6);else if(p.route==='review')panel11(a.role===1?12:6);else if(p.route==='salary')panel11(13);else if(p.route==='forms'){panel11(a.role===1?6:10);forms13()}else panel11(4)}
 }
 /* Existing explicit subpage back controls keep their routes; otherwise return to the preceding main section. */
 let backState70={account:'',page:null,stack:[]},backRestoring70=false;
@@ -2118,25 +2125,25 @@ function gm77Parse(v){try{return JSON.parse(v)}catch{return null}}
 function gm77Pending(){return [...cache18].filter(([k,v])=>k.startsWith(gm77Prefix)&&v&&gm73Directory(gm77Parse(v)?.key)).length}
 const gm73CodeStorage='gm73-management-workspace-code-v1';
 let gm73Code='',gm73Booting=false;
-function gm73Directory(k){return typeof k==='string'&&/^(teams15|5s\.index11|manager15|sup\.11(?:\.\d{1,6})?|5s\.demo\.profile\.SL\d+)$/.test(k)}
+function gm73Directory(k){return typeof k==='string'&&k.length<=160&&/^(?:teams15|5s\.index11|manager15|sup\.11(?:\.\d{1,6})?|5s\.demo\.profile\.SL\d{1,9}|5s\.sales\.(?:v8|SL\d{1,9})|mekong\.ca\.v4\.001|5s\.shifts\.SL\d{1,9}|supshift11(?:\.\d{1,6})?|mgr13|5s-off-[A-Za-z0-9_.-]{1,130}|reports\.11(?:\.\d{1,6})?|dx13|work27|notice70\.(?:in|sent|read)\.(?:Mekong|GD|SUP\d+|SL\d+)|gm73\.out\.(?:Mekong|GD|SUP\d+|SL\d+)\.[0-9a-f-]{36}|policy37|months35|close35\.(?:Mekong|GD|SUP\d+|SL\d+)\.\d{4}-\d{2}|levels35\.(?:Mekong|GD|SUP\d+|SL\d+)|pay34\.(?:Mekong|GD|SUP\d+|SL\d+)\.\d{4}-\d{2}|salaryPaid45\.(?:Mekong|GD|SUP\d+|SL\d+)\.\d{4}-\d{2}|gm73\.file\.[0-9.-]{3,80})$/.test(k)}
 async function gm73Call(op,fields={},code=gm73Code){
  if(!navigator.onLine)throw Error('Không có Internet.');
- const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),15000);
+ const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),fields.envelope?.length>100000||op==='get'?60000:15000);
  try{let r=await fetch(syncURL71+'/functions/v1/gm73-manager-workspace',{method:'POST',headers:{apikey:syncKey71,'Content-Type':'application/json'},body:JSON.stringify({op,code,...fields}),cache:'no-store',signal:ctl.signal});let d=await r.json();if(!r.ok){let e=Error(d.error||'Máy chủ chưa phản hồi.');e.status=r.status;throw e}return d}finally{clearTimeout(tm)}
 }
 function gm77Status(){
  let n=0;try{n=gm77Pending()}catch{}
- if(!navigator.onLine)return {color:'red',title:'Mất mạng',detail:n+' nhóm tài khoản lưu trên máy'};
+ if(!navigator.onLine)return {color:'red',title:'Mất mạng',detail:n+' nhóm dữ liệu lưu trên máy'};
  if(!gm77Session||!gm77Key)return {color:'yellow',title:'Chưa kết nối kho quản lý',detail:gm77Info||'Kết nối lần đầu bằng mã hoặc QR riêng'};
  if(gm77Busy)return {color:'yellow',title:'Đang đồng bộ',detail:n+' nhóm chờ'};
  if(gm77Conflicts||gm77Info)return {color:'yellow',title:'Cần kiểm tra',detail:gm77Info||gm77Conflicts+' nhóm xung đột, giữ dữ liệu trên máy'};
  if(n)return {color:'yellow',title:'Chờ đồng bộ',detail:n+' nhóm thay đổi'};
- return {color:gm77Last?'green':'yellow',title:gm77Last?(gm77ServerCount?'Đã đối chiếu tài khoản':'Kho tài khoản đang trống'):'Đã kết nối',detail:gm77Last?'Kiểm tra lúc '+new Date(gm77Last).toLocaleTimeString('vi-VN')+' · Gửi '+gm77Sent+' · Nhận '+gm77Received+' · Kho máy chủ '+gm77ServerCount+' nhóm':'Chờ đối chiếu máy chủ'};
+ return {color:gm77Last?'green':'yellow',title:gm77Last?(gm77ServerCount?'Đã đối chiếu dữ liệu':'Kho dữ liệu đang trống'):'Đã kết nối',detail:gm77Last?'Kiểm tra lúc '+new Date(gm77Last).toLocaleTimeString('vi-VN')+' · Gửi '+gm77Sent+' · Nhận '+gm77Received+' · Kho máy chủ '+gm77ServerCount+' nhóm':'Chờ đối chiếu máy chủ'};
 }
 function gm77Render(){
  let p=syncPanelDialog71?.querySelector('.sync71content');if(!p)return;
- p.innerHTML='<h2>Đồng bộ tài khoản V73 · 30 giây</h2><p class=sync71status></p><p><b>Chỉ cấp quyền kết nối cho tablet quản lý tin cậy.</b> Các máy kết nối cùng kho sẽ nhận danh sách tài khoản, PIN và phân công đã mã hóa. Chưa có phân quyền dữ liệu riêng cho thiết bị NVKD/Giám sát; chưa dùng cho thiết bị nhân viên độc lập.</p><p>Kiểm tra 30 giây khi mở app có Internet. Hồ sơ chi tiết, ảnh, chấm công, khách hàng, báo cáo và lương chưa đồng bộ trong bước này.</p>'+
- (gm77Session&&gm77Key?'<button type=button class=primary onclick="gm77Kick(true)">Đồng bộ ngay</button>':'<form id=gm77pair><label>Mã kết nối kho quản lý<input name=code type=password autocomplete=off required placeholder="Nhập một lần"></label><button type=submit class=primary>Kết nối tablet</button><p class=sync71err role=status></p></form>');
+ p.innerHTML='<h2>Đồng bộ dữ liệu V73 · 30 giây</h2><p class=sync71status></p><p><b>Chỉ cấp quyền kết nối cho tablet quản lý tin cậy.</b> Các tablet quản lý cùng kho nhận dữ liệu nghiệp vụ đã mã hóa. Chỉ dùng dữ liệu mẫu vì chưa có phân quyền máy chủ theo từng nhân viên.</p><p>Tự gửi khi lưu, kiểm tra lại mỗi 30 giây khi có Internet. Đồng bộ hồ sơ, chấm công, khách hàng, hợp đồng, báo cáo, đề xuất, thông báo, lương, cài đặt chung và tệp thư viện đến 4 MB. Nhóm quá lớn hoặc xung đột giữ trên máy và báo cần kiểm tra.</p>'+
+ (gm77Session&&gm77Key?'<button type=button class=primary onclick="gm77Kick(true)">Đồng bộ ngay</button>'+(window.auth59?.role===2?'<button type=button class=soft onclick="gm73SeedExisting()">Gửi dữ liệu cũ chưa có trên máy chủ</button>':''):'<form id=gm77pair><label>Mã kết nối kho quản lý<input name=code type=password autocomplete=off required placeholder="Nhập một lần"></label><button type=submit class=primary>Kết nối tablet</button><p class=sync71err role=status></p></form>');
  let f=p.querySelector('form');if(f)f.onsubmit=gm77Pair;syncPaint71();
 }
 function gm78IsSup(k){return /^sup\.11(?:\.\d{1,6})?$/.test(k)}
@@ -2177,12 +2184,13 @@ function gm77StartClock(){
  gm77Next=Date.now()+gm77Period;
  gm77Timer=setInterval(()=>gm77Kick(true),gm77Period);
 }
+let gm73SaveTimer=null,gm73Rerun=false;
 function gm77Kick(force=false){
- // Save operations mark the durable queue; only clock/manual/reconnect initiate transport.
  syncPaint71();
- if(!force||!gm77Session||!gm77Key||!navigator.onLine||!db18||gm77Busy)return;
- gm77Next=Date.now()+gm77Period;
- gm77Run();
+ if(!gm77Session||!gm77Key||!navigator.onLine||!db18)return;
+ if(!force){clearTimeout(gm73SaveTimer);gm73SaveTimer=setTimeout(()=>gm77Kick(true),1200);return}
+ if(gm77Busy){gm73Rerun=true;return}
+ gm77Next=Date.now()+gm77Period;gm77Run();
 }
 function gm77Rows(mode,fn){
  return new Promise((ok,no)=>{
@@ -2195,10 +2203,32 @@ function gm77Rows(mode,fn){
 function gm77Dirty(rows,k){return [...rows].filter(([key,v])=>key.startsWith(gm77Prefix)&&v&&gm77Parse(v)?.key===k).map(([key,v])=>[key,gm77Parse(v)]).sort((a,b)=>a[1].at-b[1].at||a[1].id.localeCompare(b[1].id))}
 function gm77Profile(k){return /^(sup\.11(?:\.\d+)?|manager15|5s\.demo\.profile\.SL\d+)$/.test(k)}
 function gm77Projection(k,raw){
- if(raw==null)throw Error('Có thao tác xóa cần kiểm tra, không tự đồng bộ.');
- let v=JSON.parse(raw);
- if(gm77Profile(k)){if(!v||Array.isArray(v)||typeof v!=='object')throw Error('Hồ sơ không phù hợp.');v=Object.fromEntries(Object.entries(v).filter(([p])=>['id','name','area','boss','pending','paused','joined','products','active','status','pin','first','changed','request31','activated31'].includes(p)));}
- let text=JSON.stringify(v);if(gm77Enc.encode(text).length>100000||/data:[^;,]+;base64,/i.test(text))throw Error('Có ảnh/tệp hoặc nhóm quá lớn, giữ trên máy.');return text;
+ if(raw==null)throw Error('Có thao tác xóa cần kiểm tra, không tự xóa trên máy khác.');
+ if(!gm73Directory(k))throw Error('Dữ liệu riêng của thiết bị không đồng bộ.');
+ let v=JSON.parse(raw);if(gm77Profile(k)&&(!v||Array.isArray(v)||typeof v!=='object'))throw Error('Hồ sơ không phù hợp.');
+ if(k.startsWith('gm73.file.')&&v?.localOnly)throw Error('Tệp vượt 4 MB, giữ trên máy; chưa gửi tệp lớn.');
+ let text=JSON.stringify(v);if(gm77Enc.encode(text).length>8*1024*1024)throw Error('Nhóm dữ liệu vượt 8 MB, giữ trên máy và cần tách nhóm.');return text;
+}
+async function gm73SeedExisting(){
+ if(window.auth59?.role!==2||window.support59||!gm77Session||gm77Busy)return;
+ if(!confirm('Chỉ thực hiện trên máy có dữ liệu gốc đầy đủ. Gửi nhóm chưa có trên máy chủ, không ghi đè nhóm đã có?'))return;
+ try{let remote=new Set();for(let offset=0;offset<=10000;offset+=250){let r=await gm73Call('list',{offset});for(let x of r.rows)remote.add(x.source_key);if(r.rows.length<250)break;if(offset===10000)throw Error('Kho quá lớn');}
+  await gm77Rows('readwrite',(rows,put)=>{for(let [k,v] of rows){if(!gm73Directory(k)||v==null||remote.has(k)||gm77Dirty(rows,k).length)continue;let x=gm77Parse(v);if(x==null||Array.isArray(x)&&!x.length)continue;let id=crypto.randomUUID();put('gm76.dirty.gm73seed.'+encodeURIComponent(k),JSON.stringify({key:k,at:Date.now(),id,kind:'existing',actor:'Mekong',role:2}));}});await storageReady;for(let group of Object.values(files))for(let o of group){let k='gm73.file.'+o.key;if(!remote.has(k)&&!cache18.get(k))await gm73QueueFile(o)}gm77Kick(true);
+ }catch(e){alert('Chưa gửi được dữ liệu cũ: '+e.message)}
+}
+async function gm73QueueFile(o){
+ if(!gm73Directory('gm73.file.'+o.key))return false;
+ let meta={key:o.key,group:o.group,ext:o.ext,name:o.file.name,type:o.file.type,lastModified:o.file.lastModified};
+ if(o.file.size>4*1024*1024)meta.localOnly=true;else meta.data=gm77B64(new Uint8Array(await o.file.arrayBuffer()));
+ return record18('gm73.file.'+o.key,meta);
+}
+async function gm73RestoreFile(raw){
+ let v=JSON.parse(raw);if(v.localOnly||!v.data||!v.key||!v.group)return;
+ await storageReady;if(!storeDB)throw Error('Kho tài liệu trên máy chưa sẵn sàng.');
+ let file=new File([gm77Bytes(v.data)],v.name,{type:v.type||'',lastModified:v.lastModified||0});
+ let o={key:v.key,group:v.group,ext:v.ext,file};
+ await new Promise((ok,no)=>{let tx=storeDB.transaction('items','readwrite');tx.objectStore('items').put(o);tx.oncomplete=ok;tx.onabort=tx.onerror=()=>no(Error('Không lưu được tệp nhận về.'));});
+ let arr=files[o.group]??=[],i=arr.findIndex(x=>x.key===o.key);if(i>=0)arr[i]=o;else arr.push(o);
 }
 async function gm77Seal(k,text){
  let iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:gm77Enc.encode(k)},gm77Key,gm77Enc.encode(text));
@@ -2223,7 +2253,7 @@ async function gm77Apply(row){
   put(k,raw);put(gm77Known(k),JSON.stringify({rev:+row.revision,event:row.event_id}));return 'applied';
  });
  if(out==='conflict')gm77Conflicts++;
- if(out==='applied'){gm77Received++;if(k==='teams15')teams13.splice(0,teams13.length,...read11('teams15',[]));channel31?.postMessage([k]);if(!document.activeElement?.matches('input,textarea,select,[contenteditable=true]')){try{readQueue31([k])}catch{}}}
+ if(out==='applied'){if(k.startsWith('gm73.file.')){try{await gm73RestoreFile(raw)}catch(e){await gm77Rows('readwrite',(rows,put)=>put(gm77Known(k),null));throw e}}gm77Received++;if(k==='teams15')teams13.splice(0,teams13.length,...read11('teams15',[]));channel31?.postMessage([k]);if(!document.activeElement?.matches('input,textarea,select,[contenteditable=true]')){try{readQueue31([k])}catch{}}}
 }
 async function gm77Run(){
  if(gm77Busy||!navigator.onLine||!gm77Session||!gm77Key||!db18)return;
@@ -2233,7 +2263,7 @@ async function gm77Run(){
   for(let offset=0;offset<=10000;offset+=250){
    let r=await gm73Call('list',{offset});count+=r.rows.length;
    for(let m of r.rows){if(!gm73Directory(m.source_key))continue;remote.set(m.source_key,m);let known=gm77Parse(cache18.get(gm77Known(m.source_key)))||{rev:0};if(+m.revision<=known.rev)continue;
-    let got=await gm73Call('get',{key:m.source_key});if(got.row)try{await gm77Apply(got.row)}catch(e){gm77Info='Chưa nhận được một nhóm tài khoản.'}
+    let got=await gm73Call('get',{key:m.source_key});if(got.row)try{await gm77Apply(got.row)}catch(e){gm77Info='Chưa nhận được một nhóm dữ liệu.'}
    }
    if(r.rows.length<250)break;if(offset===10000)throw Error('Danh sách quá lớn, cần kiểm tra.');
   }
@@ -2248,11 +2278,11 @@ async function gm77Run(){
     let envelope=await gm77Seal(k,text),res=await gm73Call('put',{key:k,expected:known.rev,event:last.id,envelope});
     await gm77Rows('readwrite',(now,put)=>{for(let [id,p] of pending)if(gm77Parse(now.get(id))?.id===p.id)put(id,null);put(gm77Known(k),JSON.stringify({rev:+res.row.revision,event:last.id}));});
     gm77Sent++;if(!known.rev)gm77ServerCount++;
-   }catch(e){if(e.status===409)gm77Conflicts++;else gm77Info=e.message||'Một nhóm tài khoản chưa gửi; giữ trên máy.'}
+   }catch(e){if(e.status===409)gm77Conflicts++;else gm77Info=e.message||'Một nhóm dữ liệu chưa gửi; giữ trên máy.'}
   }
   if(!gm77Info&&!gm77Conflicts)gm77Last=Date.now();
  }catch(e){gm77Info='Chưa hoàn tất đối chiếu: '+(e.message||'lỗi kết nối');}
- finally{gm77Busy=false;syncPaint71();}
+ finally{gm77Busy=false;syncPaint71();noticePaint70();try{refresh31()}catch{}if(gm73Rerun){gm73Rerun=false;gm77Kick()}}
 }
 window.addEventListener('online',()=>{if(!gm77Session){gm77Ready=false;gm77Init()}else gm77Kick(true);syncPaint71()});
 window.addEventListener('offline',()=>syncPaint71());
@@ -2297,7 +2327,7 @@ else if($('cards8')&&!$('cards8').querySelector('.expanded:not([hidden])')){data
 }}
 if(channel31)channel31.onmessage=e=>{if(Array.isArray(e.data))readQueue31(e.data)}
 
-// GM76: audit-only local dirty markers. Never transmits payload or authentication data.
+// GM76: business save markers committed with local changes; GM77 sends encrypted groups.
 function gm76Active(){return true}
 function gm76Class(key){
  if(/^(?:sup\.11(?:\.\d+)?|manager15|5s\.demo\.profile\.SL\d+|teams15|5s\.index11)$/.test(key))return 'staff';
@@ -2305,6 +2335,7 @@ function gm76Class(key){
  if(/^(?:mekong\.ca\.v4\.001|5s\.shifts\.SL\d+|supshift11(?:\.\d+)?|mgr13|5s-off-.*)$/.test(key))return 'attendance';
  if(/^reports\.11(?:\.\d+)?$/.test(key))return 'report';
  if(/^gm73\.out\./.test(key))return 'dispatch_text';
+ if(/^gm73\.file\./.test(key))return 'library_file';
  if(key==='dx13')return 'proposal';
  if(key==='work27')return 'work_plan';
  if(/^notice70\.(?:in|sent|read)\./.test(key))return 'notice';
@@ -2320,14 +2351,14 @@ function gm76Marker(actor,key,oldValue,newValue,at,id){
  return ['gm76.dirty.'+encodeURIComponent(actor.id)+'.'+encodeURIComponent(key),{kind,key,actor:actor.id,role:actor.role,at,id,state:'local_pending_review',tombstone:newValue==null}];
 }
 function gm76Mark(st,rows){
- const actor=gm76Actor();if(!actor)return;
+ const actor=gm76Actor();if(!actor&&!rows.some(([k])=>k.startsWith('gm73.file.')))return;
  // Queue reads before the business write in the same IndexedDB transaction.
  for(const [key,value] of new Map(rows)){
-  if(!gm76Class(key))continue;
+  if(!gm73Directory(key)||(!actor&&!key.startsWith('gm73.file.')))continue;
   const req=st.get(key);
   req.onsuccess=()=>{
    const old=req.result===undefined?(legacy18?.getItem(key)??null):req.result;
-   const m=gm76Marker(actor,key,old,value,Date.now(),crypto.randomUUID());
+   const m=gm76Marker(actor||{id:'local-file',role:2},key,old,value,Date.now(),crypto.randomUUID());
    if(!m)return;
    const raw=JSON.stringify(m[1]);st.put(raw,m[0]);
    st.transaction.addEventListener('complete',()=>{cache18.set(m[0],raw);gm77Kick()},{once:true});
@@ -3865,7 +3896,7 @@ module.exports = QRCode;
 
 }},cache={};function req(n){if(!cache[n]){const m={exports:{}};cache[n]=m;mods[n](m,m.exports,req)}return cache[n].exports}return req('./index')})();
 function qrPanel41(){if(role!==2)return '';return `<section class="p15" style="display:block;margin-top:14px"><h3>QR cài đặt / đổi thiết bị</h3><p>Quét bằng camera máy mới để mở app. Không chứa PIN hoặc dữ liệu cá nhân.</p><label>Đường dẫn app HTTPS <input id="qrUrl41" type="url" placeholder="https://..." style="width:100%;box-sizing:border-box"></label><div class="line13"><button type="button" onclick="drawQR41()">Tạo QR</button><button type="button" onclick="copyQR41()">Sao chép link</button></div><p id="qrMsg41" role="status"></p><canvas id="qrCanvas41" hidden style="max-width:100%;image-rendering:pixelated"></canvas><p><small>QR riêng chứa quyền truy cập kho tài khoản quản lý. Chỉ quét trên tablet quản lý tin cậy; không gửi QR cho NVKD hoặc công khai. Nếu chưa kết nối kho, QR chỉ mở app.</small></p></section>`}
-function currentQR41(){if(location.protocol!=='https:')throw Error('QR chỉ tạo khi mở đúng bản online.');let u=new URL('./v51.html',location.href);u.searchParams.set('build','global-notice-70');if(gm73Code&&role===2&&window.auth59?.role===2)u.hash='gm73='+gm73Code;return u.href}
+function currentQR41(){if(location.protocol!=='https:')throw Error('QR chỉ tạo khi mở đúng bản online.');let u=new URL('./v51.html',location.href);u.searchParams.set('build','global-notice-70');u.searchParams.set('verify','data-r3');if(gm73Code&&role===2&&window.auth59?.role===2)u.hash='gm73='+gm73Code;return u.href}
 function initQR41(){if(role!==2)return;let e=$('qrUrl41');if(!e)return;e.readOnly=true;try{e.value=currentQR41();drawQR41()}catch(ex){e.value='';$('qrMsg41').textContent=ex.message}}
 function validQR41(){return currentQR41()}
 function drawQR41(){if(role!==2)return;let c=$('qrCanvas41'),m=$('qrMsg41');c.hidden=true;try{let u=validQR41(),q=new QR41(-1,1);q.addData(u);q.make();let n=q.getModuleCount(),k=Math.max(3,Math.floor(300/(n+8)));c.width=c.height=(n+8)*k;let x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';for(let r=0;r<n;r++)for(let j=0;j<n;j++)if(q.isDark(r,j))x.fillRect((j+4)*k,(r+4)*k,k,k);c.hidden=false;m.textContent='QR sẵn sàng. Không chia sẻ QR quản lý công khai.'}catch(e){m.textContent=e.message||'Không tạo được QR.'}}
@@ -4297,7 +4328,7 @@ body[data-scope61] #homeHeader64 .homeSession66>.noticeBell70:not([hidden]){disp
 </style>
 
 <style id=sync71css>
-body::before,dialog::before{content:"V73 · Đồng bộ tài khoản trên tablet quản lý"}
+body::before,dialog::before{content:"V73 · Đồng bộ dữ liệu trên tablet quản lý"}
 .sync71btn{display:inline-flex!important;align-items:center;gap:5px;justify-content:center;max-width:100%;min-height:36px;padding:6px 8px!important;margin:0!important;border:1px solid #d5e0ec!important;background:#f2f6fc!important;color:#174c83!important;font-size:11px!important;font-weight:700!important;border-radius:9px!important;white-space:nowrap}
 .sync71dot{display:inline-block;width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#d97706}
 .sync71btn[data-state=green] .sync71dot{background:#15803d}.sync71btn[data-state=red] .sync71dot{background:#b91c1c}
