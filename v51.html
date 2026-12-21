@@ -2061,7 +2061,7 @@ async function syncPull71(auth){
  }
  if(!complete)throw Error('Dữ liệu nhiều, cần thử lại.');syncCursor71=last
 }
-async function syncNow71(){gm77Kick(true)}
+async function syncNow71(){gm80Resume(true)}
 function syncPanel71(){if(syncPanelDialog71?.open)return;let d=popup38('<section class=sync71content></section>');d.classList.add('sync71dialog');syncPanelDialog71=d;d.addEventListener('close',()=>{if(syncPanelDialog71===d)syncPanelDialog71=null});syncRender71()}
 function syncRender71(){gm77Render()}
 /* V73 – durable outbox per message ID, separate from attendance batch. */
@@ -2143,8 +2143,8 @@ function gm77Status(){
 }
 function gm77Render(){
  let p=syncPanelDialog71?.querySelector('.sync71content');if(!p)return;
- p.innerHTML='<h2>Đồng bộ dữ liệu V73 · 30 giây</h2><p class=sync71status></p><p><b>Chỉ cấp quyền kết nối cho tablet quản lý tin cậy.</b> Các tablet quản lý cùng kho nhận dữ liệu nghiệp vụ đã mã hóa. Chỉ dùng dữ liệu mẫu vì chưa có phân quyền máy chủ theo từng nhân viên.</p><p>Tự gửi khi lưu, kiểm tra lại mỗi 30 giây khi có Internet. Đồng bộ hồ sơ, chấm công, khách hàng, hợp đồng, báo cáo, đề xuất, thông báo, lương, cài đặt chung và tệp thư viện đến 4 MB. Nhóm quá lớn hoặc xung đột giữ trên máy và báo cần kiểm tra.</p>'+
- (gm77Session&&gm77Key?'<button type=button class=primary onclick="gm77Kick(true)">Đồng bộ ngay</button>'+(window.auth59?.role===2?'<button type=button class=soft onclick="gm73SeedExisting()">Gửi dữ liệu cũ chưa có trên máy chủ</button>':''):'<form id=gm77pair><label>Mã kết nối kho quản lý<input name=code type=password autocomplete=off required placeholder="Nhập một lần"></label><button type=submit class=primary>Kết nối tablet</button><p class=sync71err role=status></p></form>');
+ p.innerHTML='<h2>Đồng bộ dữ liệu · Tự kết nối lại</h2><p class=sync71status></p><p><b>Chỉ cấp quyền kết nối cho tablet quản lý tin cậy.</b> Các tablet quản lý cùng kho nhận dữ liệu nghiệp vụ đã mã hóa. Chỉ dùng dữ liệu mẫu vì chưa có phân quyền máy chủ theo từng nhân viên.</p><p>Tự gửi khi lưu, kiểm tra lại mỗi 30 giây khi có Internet. Đồng bộ hồ sơ, chấm công, khách hàng, hợp đồng, báo cáo, đề xuất, thông báo, lương, cài đặt chung và tệp thư viện đến 4 MB. Nhóm quá lớn hoặc xung đột giữ trên máy và báo cần kiểm tra.</p>'+
+ (gm77Session&&gm77Key?'<button type=button class=primary onclick="gm77Kick(true)">Đồng bộ ngay</button>'+(window.auth59?.role===2?'<button type=button class=soft onclick="gm73SeedExisting()">Gửi dữ liệu cũ chưa có trên máy chủ</button>':''):'<button type=button class=soft onclick="gm80Resume(true)">Thử kết nối lại</button><form id=gm77pair><label>Mã kết nối kho quản lý<input name=code type=password autocomplete=off required placeholder="Nhập một lần"></label><button type=submit class=primary>Kết nối tablet</button><p class=sync71err role=status></p></form>');
  let f=p.querySelector('form');if(f)f.onsubmit=gm77Pair;syncPaint71();
 }
 function gm78IsSup(k){return /^sup\.11(?:\.\d{1,6})?$/.test(k)}
@@ -2169,12 +2169,23 @@ async function gm73Connect(input){
  }
  gm77Info='';gm77StartClock();gm77Kick(true);gm77Render();
 }
-async function gm77Init(){
- if(gm77Ready||gm73Booting)return;gm73Booting=true;
+let gm80RetryAt=0;
+async function gm77Init(force=false){
+ if(gm77Session&&gm77Key||gm73Booting||!navigator.onLine||!db18)return;
+ if(!force&&Date.now()<gm80RetryAt)return;
+ let params,inv,saved;
+ try{params=new URLSearchParams(location.hash.slice(1));inv=params.get('gm73');saved=localStorage.getItem(gm73CodeStorage)}catch(e){gm77Info='Không đọc được bộ nhớ trình duyệt. Mở bằng Safari thông thường.';syncPaint71();return}
+ if(!inv&&!saved){gm77Ready=true;return}
+ gm73Booting=true;gm80RetryAt=Date.now()+30000;
  try{
-  let params=new URLSearchParams(location.hash.slice(1)),inv=params.get('gm73');if(inv){params.delete('gm73');history.replaceState(null,'',location.pathname+location.search+(params.toString()?'#'+params.toString():''));}
-  let saved=localStorage.getItem(gm73CodeStorage);if(inv||saved)await gm73Connect(inv||saved);
+  await gm73Connect(inv||saved);
+  if(inv){params.delete('gm73');history.replaceState(null,'',location.pathname+location.search+(params.toString()?'#'+params.toString():''))}
  }catch(e){gm77Info=e.message||'Chưa khôi phục được kết nối';}finally{gm77Ready=true;gm73Booting=false;syncPaint71()}
+}
+function gm80Resume(force=false){
+ if(!navigator.onLine)return;
+ if(!gm77Session||!gm77Key){gm77Init(force);return}
+ if(force||Date.now()>=gm77Next-25000)gm77Kick(true);
 }
 async function gm77Pair(e){
  e.preventDefault();let f=e.target,b=f.querySelector('button'),err=f.querySelector('.sync71err');b.disabled=true;err.textContent='Đang kết nối…';
@@ -2318,9 +2329,11 @@ async function gm77Run(){
  }catch(e){gm77Info='Chưa hoàn tất đối chiếu: '+(e.message||'lỗi kết nối');}
  finally{gm77Busy=false;syncPaint71();noticePaint70();try{refresh31()}catch{}if(gm73Rerun){gm73Rerun=false;gm77Kick()}}
 }
-window.addEventListener('online',()=>{if(!gm77Session){gm77Ready=false;gm77Init()}else gm77Kick(true);syncPaint71()});
+window.addEventListener('online',()=>{gm80Resume(true);syncPaint71()});
 window.addEventListener('offline',()=>syncPaint71());
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()>=gm77Next-25000)gm77Kick(true)});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')gm80Resume(false)});
+window.addEventListener('pageshow',()=>gm80Resume(false));
+setInterval(()=>{if(document.visibilityState==='visible'&&(!gm77Session||!gm77Key))gm80Resume(false)},30000);
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('./global-manager-sw71.js',{scope:'./v51.html',updateViaCache:'none'}).then(reg=>{let update=()=>{syncOfflineReady71=!!reg.active;syncPaint71()};update();reg.installing?.addEventListener('statechange',update);reg.addEventListener('updatefound',()=>{reg.installing?.addEventListener('statechange',update)});navigator.serviceWorker.addEventListener('controllerchange',update)}).catch(()=>{syncOfflineReady71=false;syncPaint71()})}
 function syncWatch71(){syncPaint71();syncSettings71()}
