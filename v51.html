@@ -1,4 +1,4 @@
-<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Global Manager · V57</title><meta name="theme-color" content="#174c83"><meta name="apple-mobile-web-app-title" content="Global Manager"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./global-blue-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./global-blue-icon-180.png"><link rel="manifest" href="./global-blue-manifest.webmanifest">
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Global Manager · V58</title><meta name="theme-color" content="#174c83"><meta name="apple-mobile-web-app-title" content="Global Manager"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./global-blue-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./global-blue-icon-180.png"><link rel="manifest" href="./global-blue-manifest.webmanifest">
 <script>
 function moneyNum44(v){
  let s=String(v??'').trim();
@@ -1434,7 +1434,7 @@ function menu52Go(r,k){if(role!==r)return;menu52Close();if(typeof matchMedia==='
 function nav13(k){let a=document.querySelector('#saleDesk aside'),p=k,links=links48(role);if(!a)return;a.innerHTML=menu48(role,p);$('desk').querySelector('h2').textContent=links.find(x=>x.page===p)?.label||names13[k-8]||'Điều hành'}
 function desk48(r,k){
 let label=links48(r).find(x=>x.page===k)?.label||(r===1&&k===14?'Lịch và phí NVKD':r===1&&k===11?'Bảng công cá nhân':'Điều hành');
-return '<div id=saleDesk class="mgr11 unified48 menu52'+' sale55'+(r===1?' sup56':r===2?' sup56 mgr57':'')+'">'+roleBar48(r,k)+'<aside aria-label="Menu chức năng">'+menu48(r,k)+'</aside><div id=salemain><div id=desk class="pg8 work11"><h2>'+label+'</h2>'+(r?'<div id=picker11></div><div id=supInner></div>':'<div id=inside></div>')+'</div></div></div>'
+return '<div id=saleDesk data-role58="'+r+'" class="mgr11 unified48 menu52'+' sale55'+(r===1?' sup56':r===2?' sup56 mgr57':'')+'">'+roleBar48(r,k)+'<aside aria-label="Menu chức năng">'+menu48(r,k)+'</aside><div id=salemain><div id=desk class="pg8 work11"><h2>'+label+'</h2>'+(r?'<div id=picker11></div><div id=supInner></div>':'<div id=inside></div>')+'</div></div></div>'
 }
 function view13(k){if(k===13)return salaryHub45();if(k===10)return role===2?reports11():forms13();if(k===11)return personalTime48(role===1?team12:mgr13);group13(k===9?mgr13:'')}
 const shiftkey=t=>t===mgr13?'mgr13':key15(t,'supshift11'),rows13=t=>read11(shiftkey(t),[]),shift13=()=>rows13(who13()).find(s=>!s.end)
@@ -3590,4 +3590,25 @@ dialog:not(#dlg)::before{display:none!important}
 @media(max-width:620px){.mgr57tasks{grid-template-columns:repeat(2,minmax(0,1fr))}.mgr57tasks button:last-child{grid-column:1/-1}}
 </style>
 <style>#dlg[open]:has(#saleDesk){display:grid;grid-template-rows:auto minmax(0,1fr)}#dlg[open]:has(#saleDesk) #content{min-height:0;height:100%}</style>
+<style id="role-theme58">
+/* Shared layout, distinct role palettes. Status colors remain semantic. */
+#saleDesk.unified48[data-role58="0"]{--deep:#123556;--tone:#174c83;--brand:#2468a6;--light:#eaf2fc;--ink:#174c83;--edge:#103759;--ui-bg:#f3f7fc;--ui-border:#dce6f1}
+#saleDesk.unified48[data-role58="1"]{--deep:#123c32;--tone:#17654e;--brand:#24775e;--light:#e7f3ed;--ink:#14563f;--edge:#104535;--ui-bg:#f3f8f5;--ui-border:#d8e8df}
+#saleDesk.unified48[data-role58="2"]{--deep:#352354;--tone:#60438d;--brand:#7956ae;--light:#f0eaf9;--ink:#503477;--edge:#3d2862;--ui-bg:#f7f4fb;--ui-border:#e5dbf1}
+#saleDesk.unified48[data-role58],#saleDesk.unified48[data-role58] #salemain{background:var(--ui-bg)}
+#saleDesk.menu52[data-role58] aside{background:linear-gradient(110deg,var(--deep),var(--tone))}
+#saleDesk.menu52[data-role58] aside button.active{background:var(--brand);color:#fff;box-shadow:inset 0 0 0 1px #ffffff50}
+#saleDesk.unified48[data-role58] .rolebar{border-bottom:3px solid var(--brand)}
+#saleDesk.unified48[data-role58] .work11 .primary,#saleDesk.unified48[data-role58] .rolebar .time14 .primary:not(.green14):not(.finish30){background:var(--tone);color:#fff}
+#saleDesk.unified48[data-role58] .work11 .scroll9 th,#saleDesk.unified48[data-role58] .work11 .sheet th{background:var(--tone);color:#fff}
+#saleDesk.unified48[data-role58] .work11 .table16 th{background:var(--light);color:var(--ink)}
+#saleDesk.unified48[data-role58] .summary16{background:linear-gradient(110deg,var(--deep),var(--brand))}
+#saleDesk.unified48[data-role58] .sale55metric b,#saleDesk.unified48[data-role58] .sup56numbers b,#saleDesk.unified48[data-role58] .mgr57revenue b,#saleDesk.unified48[data-role58] .mgr57more,#saleDesk.unified48[data-role58] .customer55more summary,#saleDesk.unified48[data-role58] .rolebar .time14 strong,#saleDesk.unified48[data-role58] #desk>h2,#saleDesk.unified48[data-role58] .sale55title h2{color:var(--ink)}
+#saleDesk.unified48[data-role58] .sale55metricicon,#saleDesk.unified48[data-role58] .sale55bar .settings55{background:var(--light);color:var(--ink)}
+#saleDesk.unified48[data-role58] .sale55bar .settings55.here11{background:var(--tone);color:white}
+#saleDesk.unified48[data-role58] .sale55metric,#saleDesk.unified48[data-role58] .sup56member,#saleDesk.unified48[data-role58] .customer55more,#saleDesk.unified48[data-role58] .mgr57more{border-color:var(--ui-border)}
+#saleDesk.unified48[data-role58] .sup56numbers,#saleDesk.unified48[data-role58] .customer55more{background:var(--ui-bg)}
+#dlg:has(#saleDesk[data-role58="1"])>button.home53{background:#17654e!important}
+#dlg:has(#saleDesk[data-role58="2"])>button.home53{background:#60438d!important}
+</style>
 </html>
