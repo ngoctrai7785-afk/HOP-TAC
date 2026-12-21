@@ -1020,7 +1020,7 @@ if(k===3)customers()
 if(k===4)planning()
 if(k===5)sales11()
 if(k===6){if(mgr)review27();else reports11()}
-if(k===7){personal11();$('supInner').insertAdjacentHTML('beforeend',qrPanel41());initQR41()}}
+if(k===7){personal11()}}
 function choose11(x,k){if(!active11().includes(x))return;selected11=x;panel11(k,k===4?'sale':'')}
 function snapshot11(x,d=today(),month=false){let obj=read11(dk11(x),{clients:[],plans:[]}),a=read11(sk11(x),[]),s=a.find(t=>!t.end),st=stats(0,d,month,a),period=month?d.slice(0,7):d
 let clients=obj.clients.filter(c=>(c.start||c.date).startsWith(period)),contracts=approved33(x,period)
@@ -3700,11 +3700,11 @@ QRCode.createBytes = function(buffer, rsBlocks) {
 module.exports = QRCode;
 
 }},cache={};function req(n){if(!cache[n]){const m={exports:{}};cache[n]=m;mods[n](m,m.exports,req)}return cache[n].exports}return req('./index')})();
-function qrPanel41(){return `<section class="p15" style="display:block;margin-top:14px"><h3>QR cài đặt / đổi thiết bị</h3><p>Quét bằng camera máy mới để mở app. Không chứa PIN hoặc dữ liệu cá nhân.</p><label>Đường dẫn app HTTPS <input id="qrUrl41" type="url" placeholder="https://..." style="width:100%;box-sizing:border-box"></label><div class="line13"><button type="button" onclick="drawQR41()">Tạo QR</button><button type="button" onclick="copyQR41()">Sao chép link</button></div><p id="qrMsg41" role="status"></p><canvas id="qrCanvas41" hidden style="max-width:100%;image-rendering:pixelated"></canvas><p><small>QR chỉ mở app, không chuyển dữ liệu cục bộ. Máy mới cần mạng để mở link lần đầu. Quản lý có thể dùng chức năng sao lưu / khôi phục cài đặt hiện có.</small></p></section>`}
-function initQR41(){let e=$('qrUrl41');if(!e)return;e.value='https://ngoctrai7785-afk.github.io/HOP-TAC/v51.html?build=global-yellow-02';drawQR41()}
-function validQR41(){let u=new URL($('qrUrl41').value.trim());if(u.href!=='https://ngoctrai7785-afk.github.io/HOP-TAC/v51.html?build=global-yellow-02')throw Error('Chỉ dùng đường dẫn chính thức Global Manager V73.');return u.href}
-function drawQR41(){if(![1,2].includes(role))return;let c=$('qrCanvas41'),m=$('qrMsg41');c.hidden=true;try{let u=validQR41(),q=new QR41(-1,1);q.addData(u);q.make();let n=q.getModuleCount(),k=Math.max(3,Math.floor(300/(n+8)));c.width=c.height=(n+8)*k;let x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';for(let r=0;r<n;r++)for(let j=0;j<n;j++)if(q.isDark(r,j))x.fillRect((j+4)*k,(r+4)*k,k,k);c.hidden=false;try{localStorage.setItem('mekong.test49.qr.url',u)}catch{}m.textContent='QR sẵn sàng: '+u}catch(e){m.textContent=e.message||'Không tạo được QR.'}}
-async function copyQR41(){try{let u=validQR41();await navigator.clipboard.writeText(u);$('qrMsg41').textContent='Đã sao chép link.'}catch{$('qrUrl41').select();$('qrMsg41').textContent='Hãy sao chép đường dẫn đã chọn.'}}
+function qrPanel41(){if(role!==2)return '';return `<section class="p15" style="display:block;margin-top:14px"><h3>QR cài đặt / đổi thiết bị</h3><p>Quét bằng camera máy mới để mở app. Không chứa PIN hoặc dữ liệu cá nhân.</p><label>Đường dẫn app HTTPS <input id="qrUrl41" type="url" readonly placeholder="https://..." style="width:100%;box-sizing:border-box"></label><div class="line13"><button type="button" onclick="drawQR41()">Tạo QR</button><button type="button" onclick="copyQR41()">Sao chép link</button></div><p id="qrMsg41" role="status"></p><canvas id="qrCanvas41" hidden style="max-width:100%;image-rendering:pixelated"></canvas><p><small>QR chỉ mở app, không chuyển dữ liệu cục bộ. Máy mới cần mạng để mở link lần đầu. Quản lý có thể dùng chức năng sao lưu / khôi phục cài đặt hiện có.</small></p></section>`}
+function initQR41(){if(role!==2)return;let e=$('qrUrl41');if(!e)return;e.value='https://ngoctrai7785-afk.github.io/HOP-TAC/v51.html';drawQR41()}
+function validQR41(){let u=new URL($('qrUrl41').value.trim());if(u.href!=='https://ngoctrai7785-afk.github.io/HOP-TAC/v51.html')throw Error('Chỉ dùng đường dẫn chính thức Global Manager V73.');return u.href}
+function drawQR41(){if(role!==2)return;let c=$('qrCanvas41'),m=$('qrMsg41');c.hidden=true;try{let u=validQR41(),q=new QR41(-1,1);q.addData(u);q.make();let n=q.getModuleCount(),k=Math.max(3,Math.floor(300/(n+8)));c.width=c.height=(n+8)*k;let x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';for(let r=0;r<n;r++)for(let j=0;j<n;j++)if(q.isDark(r,j))x.fillRect((j+4)*k,(r+4)*k,k,k);c.hidden=false;try{localStorage.setItem('mekong.test49.qr.url',u)}catch{}m.textContent='QR sẵn sàng: '+u}catch(e){m.textContent=e.message||'Không tạo được QR.'}}
+async function copyQR41(){if(role!==2)return;try{let u=validQR41();await navigator.clipboard.writeText(u);$('qrMsg41').textContent='Đã sao chép link.'}catch{$('qrUrl41').select();$('qrMsg41').textContent='Hãy sao chép đường dẫn đã chọn.'}}
 </script><style>
 #policyForm37 .tier42{overflow-x:auto;max-width:100%;scrollbar-width:thin}
 #policyForm37 .tier42 table{min-width:1090px;table-layout:auto}
