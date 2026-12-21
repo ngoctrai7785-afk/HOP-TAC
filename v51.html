@@ -1701,7 +1701,9 @@ f.onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(moneyData44(f))
 if(fresh&&read11('teams15',teams13).includes(t))return alert('Danh sách Giám sát vừa thay đổi. Mở lại ứng dụng để cập nhật.')
 save.disabled=true
 let new23={...p,...d,image:photo}
-if(!await profiles18([[key15(t,'sup.11'),new23],...(fresh?[['teams15',[...teams13,t]]]:[])])){save.disabled=false;return}
+const gm74Entries=!m&&!fresh?gm74QueueEntry(t,new23):[];
+if(!await profiles18([[key15(t,'sup.11'),new23],...(fresh?[['teams15',[...teams13,t]]]:[]),...gm74Entries])){save.disabled=false;return}
+if(gm74Entries.length){gm74Info='Hồ sơ đang chờ gửi';syncSchedule71()}
 save.disabled=false
 if(!m&&!fresh){search15='';areaTeam15=''}
 if(fresh){teams13.push(t);search15='';areaTeam15=''}
@@ -2071,7 +2073,7 @@ async function syncNow71(mode='manual'){
   meta.known=meta.known||{};meta.known[k]={raw,rev:saved.revision};if(!await record18(syncMetaKey71(uid),meta))throw Error('Máy chủ đã nhận; trạng thái trên máy chưa lưu, sẽ kiểm tra lại.');
   syncRemote71.set(uid+':'+k,saved);
  }
- if(syncLinked71()?.uid===uid){syncLast71=Date.now();if(!syncConflicts71)syncMessage71=''}
+ if(syncLinked71()?.uid===uid){syncLast71=Date.now();if(!syncConflicts71)syncMessage71='';await gm74Cycle(auth)}
  }catch(e){syncMessage71=e.name==='AbortError'?'Máy chủ chưa trả lời, hệ thống sẽ thử lại.':e.message;if(e.status===401)syncMessage71='Phiên xác thực hết hạn. Liên kết lại tài khoản.'}
  finally{syncBusy71=false;syncPaint71();if(syncPanelDialog71?.open&&!syncPanelDialog71.querySelector('form'))syncRender71()}
 }
@@ -2086,7 +2088,7 @@ function syncRender71(){
   h+='<h3>Bảng công đã đồng bộ · 30 ngày gần nhất</h3>';
   let rows=[...syncRemote71.values()].sort((x,y)=>y.start_ms-x.start_ms);h+=rows.length?rows.map(r=>{let p=r.payload;return '<details class=sync71row><summary><b>'+esc(r.account_code)+'</b> · '+esc(new Date(r.start_ms).toLocaleDateString('vi-VN'))+' · '+esc(dur(Math.max(0,(p.end||Date.now())-p.start)))+' · '+(p.visits||[]).length+' lượt</summary><p>'+esc(tm(p.start))+' → '+(p.end?esc(tm(p.end)):'Đang làm')+'</p>'+(p.visits||[]).map(v=>'<div class=entry><b>'+esc(v.name||v.purpose||'Khách hàng')+'</b><p>'+esc(tm(v.start))+' → '+(v.end?esc(tm(v.end)):'Đang gặp')+'</p>'+(v.inGPS?'Khi đến: '+visitMapLink68(v.inGPS):'')+(v.outGPS?' · Khi rời: '+visitMapLink68(v.outGPS):'')+'</div>').join('')+'</details>'}).join(''):'<p>Chưa có dữ liệu trên máy chủ.</p>'
  }
- if(a)h+='<h3>Hàng chờ văn bản</h3>'+dispatchList73(a.id);pane.innerHTML=h;let f=pane.querySelector('#sync71form');if(f){f.onsubmit=syncConnect71;f.querySelector('#syncSignup72').onclick=()=>syncSignup72(f)}syncPaint71()
+ if(a)h+='<h3>Hàng chờ văn bản</h3>'+dispatchList73(a.id);h+=gm74Panel();pane.innerHTML=h;let f=pane.querySelector('#sync71form');if(f){f.onsubmit=syncConnect71;f.querySelector('#syncSignup72').onclick=()=>syncSignup72(f)}syncPaint71()
 }
 
 /* V73 – durable outbox per message ID, separate from attendance batch. */
@@ -2135,9 +2137,125 @@ async function dispatchCycle73(auth,force=false){
   if(complete&&(changed||last!==old.cursor))await record18(key,{items:[...map.values()],cursor:last});
  }finally{dispatchBusy73=false;dispatchPaint73()}
 }
-async function dispatchOnly73(){if(!navigator.onLine||!syncLinked71()||dispatchBusy73||dispatchStarting73||syncBusy71)return;dispatchStarting73=true;try{let auth=await syncToken71(syncLinked71());await dispatchCycle73(auth)}catch(e){syncMessage71=e.message;syncPaint71()}finally{dispatchStarting73=false}}
+async function dispatchOnly73(){if(!navigator.onLine||!syncLinked71()||dispatchBusy73||dispatchStarting73||syncBusy71)return;dispatchStarting73=true;try{let auth=await syncToken71(syncLinked71());await dispatchCycle73(auth);await gm74Cycle(auth)}catch(e){syncMessage71=e.message;syncPaint71()}finally{dispatchStarting73=false}}
 function boundaryRow73(row,known){if(!known)return true;try{return Number(JSON.parse(known.raw).end||0)!==Number(row.end||0)}catch{return true}}
 function dispatchBoundary73(){let a=syncLinked71(),meta=a&&syncMeta71(a.uid);return !!meta&&workRows50(a.code).some(r=>!meta.excluded?.includes(String(r.start))&&boundaryRow73(r,meta.known?.[r.start]))}
+
+
+// GM74: opt-in staging pilot. No PINs, photos, CCCD, pay or other personal fields sent.
+const gm74Enabled = new URLSearchParams(location.search).get('profile-pilot')==='1';
+let gm74Busy=false, gm74Info='Chưa kiểm tra hồ sơ', gm74Conflict=[];
+const gm74Code = x => /^SUP[0-9]{2,8}$/.test(x);
+const gm74Fields = p => ({name:String(p?.name||'').trim(),area:String(p?.area||'').trim()});
+const gm74Valid = p => p.name.length>0 && p.name.length<=160 && p.area.length>0 && p.area.length<=200;
+const gm74Equal = (a,b) => !!a && !!b && a.name===b.name && a.area===b.area;
+const gm74Q = (u,c) => 'gm74.queue.'+u+'.'+c;
+const gm74K = (u,c) => 'gm74.known.'+u+'.'+c;
+function gm74Manager(){
+ const a=syncLinked71();return gm74Enabled && db18 && role===2 && syncAccount71()?.role===2 && a ? a:null;
+}
+function gm74QueueEntry(code,p){
+ const a=gm74Manager(),payload=gm74Fields(p);
+ if(!a || !gm74Code(code) || !gm74Valid(payload))return [];
+ const prior=read11(gm74Q(a.uid,code),null),known=read11(gm74K(a.uid,code),null);
+ return [[gm74Q(a.uid,code),{id:crypto.randomUUID(),base:prior?prior.base:(known?.rev??0),payload}]];
+}
+function gm74Decision(pending,known,remote,local){
+ if(pending){
+  if(remote&&gm74Equal(pending.payload,remote))return 'ack';
+  if(!remote&&pending.base===0)return 'insert';
+  if(remote&&pending.base===Number(remote.revision))return 'update';
+  return 'conflict';
+ }
+ if(!remote)return 'none';
+ if(known&&known.rev>Number(remote.revision))return 'conflict';
+ if(known&&!gm74Equal(known.payload,local))return 'conflict';
+ if(known&&known.rev===Number(remote.revision))return gm74Equal(local,remote)?'none':'conflict';
+ return 'pull';
+}
+// Guard against changes during requests and preserve original local fields on pull.
+function gm74Local(uid,code,expected,remote,kind){
+ return new Promise((resolve,reject)=>{
+  if(!db18 || syncLinked71()?.uid!==uid)return resolve(false);
+  const tx=db18.transaction('app','readwrite'),st=tx.objectStore('app');
+  const qk=gm74Q(uid,code),kk=gm74K(uid,code),pk=key15(code,'sup.11');
+  const keys=[qk,kk,pk],values={},writes=[];let applied=false,left=keys.length;
+  const decode=v=>{try{return JSON.parse(v)||null}catch{return null}};
+  const save=(k,v)=>{const raw=JSON.stringify(v);st.put(raw,k);writes.push([k,raw])};
+  tx.onabort=()=>reject(tx.error||Error('Không lưu được hồ sơ'));
+  tx.oncomplete=()=>{for(const [k,v] of writes)cache18.set(k,v);if(applied&&kind==='pull')channel31?.postMessage([pk]);resolve(applied)};
+  for(const k of keys){const req=st.get(k);req.onsuccess=()=>{
+   values[k]=decode(req.result);
+   if(--left)return;
+   try{
+    if(syncLinked71()?.uid!==uid)return;
+    const pending=values[qk],known=values[kk],current=values[pk]||{},local=gm74Fields({...pro15(code),...current});
+    if(kind==='ack'){
+     if(!pending||pending.id!==expected?.id||!gm74Equal(local,pending.payload))return;
+     save(qk,null);
+    }else{
+     if(pending||gm74Decision(null,known,remote,local)!=='pull')return;
+     if(!gm74Equal(local,remote)){
+      save('gm74.backup.'+uid+'.'+code+'.'+remote.revision, {before:local,receivedAt:Date.now()});
+      save(pk,{...current,name:remote.name,area:remote.area});
+     }
+    }
+    save(kk,{rev:Number(remote.revision),payload:gm74Fields(remote)});applied=true;
+   }catch(e){tx.abort()}
+  }}
+ });
+}
+async function gm74Cycle(auth){
+ if(!gm74Enabled || !db18 || gm74Busy || !navigator.onLine || syncLinked71()?.uid!==auth?.uid || ![1,2].includes(syncAccount71()?.role))return;
+ gm74Busy=true;gm74Conflict=[];gm74Info='Đang kiểm tra hồ sơ…';
+ try{
+  const member=(await syncRequest71('/rest/v1/gm71_members?select=org,account_code,account_role&limit=1',{},auth))?.[0];
+  if(!member||!['manager','supervisor'].includes(member.account_role)||member.account_code!==auth.code)throw Error('Chưa được cấp quyền hồ sơ.');
+  const base='/rest/v1/gm74_supervisor_profiles',org=encodeURIComponent(member.org);
+  const rows=await syncRequest71(base+'?org=eq.'+org+'&select=account_code,name,area,revision&limit=101',{},auth);
+  if(!Array.isArray(rows)||rows.length>100)throw Error('Vượt phạm vi thử nghiệm 100 giám sát.');
+  const by=new Map(rows.map(r=>[r.account_code,r]));
+  const codes=member.account_role==='manager'?[...teams13]:[member.account_code];
+  let changed=false;
+  for(const code of codes){
+   if(syncLinked71()?.uid!==auth.uid)return;
+   if(!gm74Code(code))continue;
+   const q=member.account_role==='manager'?read11(gm74Q(auth.uid,code),null):null;
+   const known=read11(gm74K(auth.uid,code),null),remote=by.get(code),local=gm74Fields(pro15(code));
+   const action=gm74Decision(q,known,remote,local);
+   if(action==='conflict'){gm74Conflict.push(code);continue}
+   if(action==='none')continue;
+   if(action==='pull'){if(!await gm74Local(auth.uid,code,null,remote,'pull'))gm74Conflict.push(code);else changed=true;continue}
+   if(!q||!gm74Valid(q.payload)||!gm74Equal(q.payload,local)){gm74Conflict.push(code);continue}
+   let saved=remote;
+   if(action!=='ack'){
+    const path=action==='insert'?base:base+'?org=eq.'+org+'&account_code=eq.'+encodeURIComponent(code)+'&revision=eq.'+q.base;
+    const body=action==='insert'?{org:member.org,account_code:code,...q.payload,revision:1}:{...q.payload,revision:q.base+1};
+    try{saved=(await syncRequest71(path,{method:action==='insert'?'POST':'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify(body)},auth))?.[0]}
+    catch(e){if(e.status===409||e.status===412){gm74Conflict.push(code);continue}throw e}
+   }
+   if(!saved||!gm74Equal(q.payload,saved)||!await gm74Local(auth.uid,code,q,saved,'ack'))gm74Conflict.push(code);
+  }
+  gm74Info=gm74Conflict.length?'Cần đối chiếu: '+gm74Conflict.join(', ')+' · giữ bản trên máy':'Đã kiểm tra hồ sơ · '+new Date().toLocaleTimeString('vi-VN');
+  // Only refresh a plain list, never interrupt an edit form.
+  if(changed && role===2 && !$('edit15') && !$('desk')?.querySelector('details[open]') && !['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName) && $('desk')?.querySelector('h2')?.textContent==='Quản lý giám sát')teamsPage15();
+ }catch(e){gm74Info='Hồ sơ chờ đồng bộ · '+e.message}
+ finally{gm74Busy=false}
+}
+function gm74Panel(){
+ if(!gm74Enabled)return '';
+ const a=gm74Manager();
+ const count=a?teams13.filter(c=>read11(gm74Q(a.uid,c),null)).length:0;
+ return '<h3>Đồng bộ hồ sơ giám sát (thử nghiệm)</h3><p>'+esc(gm74Info)+(count?' · '+count+' hồ sơ chờ':'')+'</p>'+
+ (a?'<label>Chọn đúng hồ sơ nguồn để gửi lần đầu<select id=gm74source>'+teams13.filter(gm74Code).map(c=>'<option value="'+esc(c)+'">'+esc(c+' · '+pro15(c).name)+'</option>').join('')+'</select></label>'+bt('Gửi tên và địa bàn','gm74Publish()','primary')+' '+bt('Kiểm tra hồ sơ','syncNow71()'):'<p>Cần liên kết tài khoản được cấp quyền; không gửi PIN hoặc dữ liệu nhạy cảm.</p>');
+}
+async function gm74Publish(){
+ const a=gm74Manager(),code=$('gm74source')?.value;
+ if(!a||!gm74Code(code)||!teams13.includes(code))return;
+ if(!confirm('Xác nhận máy này đang có tên và địa bàn đúng của '+pro15(code).name+'?'))return;
+ const entries=gm74QueueEntry(code,pro15(code));if(!entries.length||!await profiles18(entries))return;
+ gm74Info='Hồ sơ đang chờ gửi';syncSchedule71();syncRender71();
+}
 
 let syncAccountLast71='';
 function syncWatch71(){let a=syncAccount71(),id=a?.id||'';if(id!==syncAccountLast71){syncAccountLast71=id;syncRemote71.clear();syncCursor71='';syncOwner71='';syncLast71=0;syncMessage71='';syncConflicts71=0;if(syncLinked71())syncSchedule71()}syncPaint71();syncSettings71()}
