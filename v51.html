@@ -316,7 +316,7 @@ if(s){$('elapsed').innerHTML=fmtDate(today())+'<b>'+dur(Math.max(0,n-s.start))+'
 document.querySelectorAll('[data-since]').forEach(x=>x.textContent=dur(Math.max(0,n-Number(x.dataset.since))))}
 window.addEventListener('storage',e=>{if(e.key===key){shifts=JSON.parse(e.newValue||'[]');refresh()}})
 refresh();setInterval(refresh,1000);document.addEventListener('visibilitychange',refresh)
-async function startShift(){if(window.support59)return supportBlocked59();if(role!==0||!index11().includes(sid)||staff11(sid).pending)return;let t=sid;selectWork50(t);let a=await attendance51(t,rows=>{if(rows.some(s=>!s.end))return false;rows.push({start:Date.now(),visits:[]});return true});if(!a)return paint14();if(clockAccount50()===t){if(sid===t)shifts=a;refresh();modal.close();paint14();window.scrollTo(0,0)}}
+async function startShift(){if(window.support59)return supportBlocked59();if(role!==0||!index11().includes(sid)||staff11(sid).pending)return;let t=sid;selectWork50(t);if(!await gm79BeforeStart(t))return paint14();if(active14(t)){paint14();return}let a=await attendance51(t,rows=>{if(rows.some(s=>!s.end))return false;rows.push({start:Date.now(),visits:[]});return true});if(!a)return paint14();if(clockAccount50()===t){if(sid===t)shifts=a;refresh();modal.close();paint14();window.scrollTo(0,0)}}
 async function toggleVisit(t=clockAccount50(),expected){if(!index11().includes(t)||staff11(t).pending||busyPunch51.has(t))return;busyPunch51.add(t);let v,out;
 try{let a=await attendance51(t,rows=>{let s=rows.find(s=>!s.end);if(!s)return false;let live=s.visits.find(v=>!v.end);if(expected!==undefined&&!!live!==expected)return false;out=!!live;if(live){live.end=Math.max(live.start,Date.now());v=live}else{v={start:Date.now(),name:'Khách '+(s.visits.length+1),result:''};s.visits.push(v)}return true});if(!a)return; if(clockAccount50()===t){role=0;context11(t);shifts=a;refresh();editVisit({...v},out)}paint14()}finally{busyPunch51.delete(t)}}
 function visitMap68(value){let m=String(value||'').match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);if(!m)return '';let lat=Number(m[1]),lng=Number(m[2]);if(!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180)return '';return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(lat+','+lng)}
@@ -962,7 +962,7 @@ if(i===2)team12='SUP01';if(i===1&&sup11().paused)return $('err').textContent='T�
 if(i===3)return showcase(false)
 history15=[];route15=null;reset27();group27=0;role=i
 let account=i===2?'Mekong':i===1?team12:x
-window.auth59={role:i,id:account};scope61();selectWork50(account)
+window.auth59={role:i,id:account};scope61();selectWork50(account);gm77Kick(true)
 if(!i&&p.first){home11=x;context11(x);return personal11(true)}
 if(page===-14){if(active14(account)){modal.close();paint14();return}if(!i){home11=x;write11('home.11',x);context11(x);startShift()}else toggle13();paint14();return}
 if(!i){home11=x;write11('home.11',x);context11(x);if(p.first)return personal11(true);salePanel(page)}
@@ -1481,13 +1481,14 @@ const busyPunch51=new Set()
 async function attendance51(t,change){
 if(window.support59){supportBlocked59();return null}
 if(!validWork50(t))return null;let k=t.startsWith('SL')?sk11(t):shiftkey(t)
+const actor=gm76Actor();if(!actor||actor.id!==t){alert('Hãy đăng nhập đúng tài khoản để chấm công.');return null}
 if(!db18){let rows=read11(k,[]);if(change(rows)&&write11(k,rows)){syncSchedule71(t);return rows}return null}
-try{return await new Promise((resolve,reject)=>{let tx=db18.transaction('app','readwrite'),obj=tx.objectStore('app'),req=obj.get(k),rows=null,raw=null;
-tx.oncomplete=()=>{if(raw!==null){cache18.set(k,raw);channel31?.postMessage([k]);syncSchedule71(t)}resolve(rows)};tx.onabort=()=>reject(tx.error);req.onsuccess=()=>{try{let a=JSON.parse(req.result??disk17.getItem(k)??'[]');if(change(a)){rows=a;raw=JSON.stringify(a);gm76Mark(obj,[[k,raw]]);obj.put(raw,k)}}catch(e){tx.abort();reject(e)}}})}catch(e){alert('Chưa lưu được chấm công. Vui lòng thử lại.');return null}}
+try{return await new Promise((resolve,reject)=>{let tx=db18.transaction('app','readwrite'),obj=tx.objectStore('app'),req=obj.get(k),rows=null,raw=null,marker=null;
+tx.oncomplete=()=>{if(raw!==null){cache18.set(k,raw);if(marker)cache18.set(marker[0],marker[1]);channel31?.postMessage([k]);gm77Kick(true)}resolve(rows)};tx.onabort=()=>reject(tx.error);req.onsuccess=()=>{try{let previous=req.result??disk17.getItem(k)??'[]',a=JSON.parse(previous);if(change(a)){rows=a;raw=JSON.stringify(a);let m=gm76Marker(actor,k,previous,raw,Date.now(),crypto.randomUUID());if(m){marker=[m[0],JSON.stringify(m[1])];obj.put(marker[1],marker[0])}obj.put(raw,k)}}catch(e){tx.abort();reject(e)}}})}catch(e){alert('Chưa lưu được chấm công. Vui lòng thử lại.');return null}}
 async function toggle13(visit=false,t=clockAccount50(),purpose='Gặp khách',expected){
 if(window.support59)return supportBlocked59();
 if(!validWork50(t)||t.startsWith('SL')||busyPunch51.has(t))return;busyPunch51.add(t);
-try{let ended=false,rows=await attendance51(t,a=>{let s=a.find(s=>!s.end),v=s?.visits.find(v=>!v.end),n=Date.now();
+try{if(!visit&&!active14(t)){if(!await gm79BeforeStart(t)||active14(t)){paint14();return}}let ended=false,rows=await attendance51(t,a=>{let s=a.find(s=>!s.end),v=s?.visits.find(v=>!v.end),n=Date.now();
 if(!s){if(visit)return false;if(t!==mgr13&&pro15(t).paused){alert('Tài khoản đang tạm ngưng.');return false}a.push({start:n,visits:[]})}
 else if(visit){if(expected!==undefined&&!!v!==expected)return false;if(v)v.end=Math.max(v.start,n);else s.visits.push({start:n,name:purpose||'Gặp khách'})}
 else{if(v){alert('Hãy kết thúc lượt gặp trước.');return false}s.end=Math.max(s.start,n);ended=true}return true});if(!rows)return;
@@ -2201,6 +2202,28 @@ function gm77Rows(mode,fn){
  });
 }
 function gm77Dirty(rows,k){return [...rows].filter(([key,v])=>key.startsWith(gm77Prefix)&&v&&gm77Parse(v)?.key===k).map(([key,v])=>[key,gm77Parse(v)]).sort((a,b)=>a[1].at-b[1].at||a[1].id.localeCompare(b[1].id))}
+function gm79AttendanceKey(k){return typeof k==='string'&&/^(?:mekong\.ca\.v4\.001|5s\.shifts\.SL\d{1,9}|supshift11(?:\.\d{1,6})?|mgr13)$/.test(k)}
+function gm79SeedAttendance(rows,put,remote){
+ for(let [k,v] of rows){
+  if(!gm79AttendanceKey(k)||remote.has(k)||gm77Dirty(rows,k).length||gm77Parse(rows.get(gm77Known(k)))?.rev)continue;
+  let a=gm77Parse(v);if(!Array.isArray(a)||!a.length||!a.every(x=>Number.isFinite(x?.start)&&Array.isArray(x.visits)))continue;
+  let id=crypto.randomUUID();put('gm76.dirty.gm73seed.'+encodeURIComponent(k),JSON.stringify({key:k,at:Date.now(),id,kind:'attendance',actor:'local-attendance',role:2}));
+ }
+}
+async function gm79BeforeStart(t){
+ if(!gm77Session||!gm77Key||!navigator.onLine||!db18)return true;
+ let k=t.startsWith('SL')?sk11(t):shiftkey(t);
+ try{
+  let r=await gm73Call('get',{key:k});
+  if(r.row){let result=await gm77Apply(r.row);if(result==='conflict'){alert('Ca làm trên máy khác đang khác dữ liệu máy này. Chưa mở ca mới; kiểm tra Đồng bộ.');return false}}
+  return true;
+ }catch(e){if(e.status===404)return true;notice17('Chưa kiểm tra được ca online. Nếu tiếp tục offline, ca có thể cần đối chiếu.',true);return true}
+}
+function gm79RefreshAttendance(k){
+ if(!gm79AttendanceKey(k))return;
+ if(k===sk11(sid)){shifts=read11(k,[]);refresh()}
+ paint14();clock13();
+}
 function gm77Profile(k){return /^(sup\.11(?:\.\d+)?|manager15|5s\.demo\.profile\.SL\d+)$/.test(k)}
 function gm77Projection(k,raw){
  if(raw==null)throw Error('Có thao tác xóa cần kiểm tra, không tự xóa trên máy khác.');
@@ -2241,6 +2264,15 @@ async function gm77Apply(row){
   let known=gm77Parse(rows.get(gm77Known(k)))||{rev:0};if(known.rev>=+row.revision)return 'old';
   let pending=gm77Dirty(rows,k),nameRecord=gm78IsSup(k)&&gm77Parse(raw)?.gm78NameOnly===true;
   if(nameRecord){let incoming=gm77Parse(raw),name=String(incoming.name||'').trim();if(!name||name.length>100)throw Error('Tên giám sát không hợp lệ.');let previous=rows.get(k),local=gm77Parse(previous)||{};let own=pending.find(x=>x[1].id===row.event_id);if(pending.some(x=>x[1].nameOnly&&!own))return 'conflict';if(previous!=null)put('gm77.backup.'+encodeURIComponent(k),previous);put(k,JSON.stringify({...local,name}));if(own)put(own[0],null);put(gm77Known(k),JSON.stringify({rev:+row.revision,event:row.event_id}));return 'applied';}
+  // A fresh device may have initialized an empty attendance array. It must not block an existing server shift.
+  if(gm79AttendanceKey(k)&&!known.rev){
+   let local=gm77Parse(rows.get(k)),incoming=gm77Parse(raw);
+   if(Array.isArray(incoming)&&incoming.length&&Array.isArray(local)&&local.length===0&&pending.length&&pending.every(x=>!x[1].tombstone)){
+    for(let [id] of pending)put(id,null);
+    put(k,raw);put(gm77Known(k),JSON.stringify({rev:+row.revision,event:row.event_id}));return 'applied';
+   }
+   if(!pending.length&&Array.isArray(local)&&local.length&&JSON.stringify(local)!==JSON.stringify(incoming))return 'conflict';
+  }
   if(pending.length){
    let match=pending.find(x=>x[1].id===row.event_id);
    if(!match)return 'conflict';
@@ -2253,7 +2285,8 @@ async function gm77Apply(row){
   put(k,raw);put(gm77Known(k),JSON.stringify({rev:+row.revision,event:row.event_id}));return 'applied';
  });
  if(out==='conflict')gm77Conflicts++;
- if(out==='applied'){if(k.startsWith('gm73.file.')){try{await gm73RestoreFile(raw)}catch(e){await gm77Rows('readwrite',(rows,put)=>put(gm77Known(k),null));throw e}}gm77Received++;if(k==='teams15')teams13.splice(0,teams13.length,...read11('teams15',[]));channel31?.postMessage([k]);if(!document.activeElement?.matches('input,textarea,select,[contenteditable=true]')){try{readQueue31([k])}catch{}}}
+ if(out==='applied'){try{gm79RefreshAttendance(k)}catch{}if(k.startsWith('gm73.file.')){try{await gm73RestoreFile(raw)}catch(e){await gm77Rows('readwrite',(rows,put)=>put(gm77Known(k),null));throw e}}gm77Received++;if(k==='teams15')teams13.splice(0,teams13.length,...read11('teams15',[]));channel31?.postMessage([k]);if(!document.activeElement?.matches('input,textarea,select,[contenteditable=true]')){try{readQueue31([k])}catch{}}}
+ return out;
 }
 async function gm77Run(){
  if(gm77Busy||!navigator.onLine||!gm77Session||!gm77Key||!db18)return;
@@ -2268,6 +2301,7 @@ async function gm77Run(){
    if(r.rows.length<250)break;if(offset===10000)throw Error('Danh sách quá lớn, cần kiểm tra.');
   }
   gm77ServerCount=count;
+  await gm77Rows('readwrite',(rows,put)=>gm79SeedAttendance(rows,put,remote));
   let rows=await gm77Rows('readonly',r=>r),keys=new Set([...rows].filter(([k,v])=>k.startsWith(gm77Prefix)&&v).map(([k,v])=>gm77Parse(v)?.key).filter(gm73Directory));
   for(let k of keys){
    if(!navigator.onLine)break;
@@ -2286,7 +2320,7 @@ async function gm77Run(){
 }
 window.addEventListener('online',()=>{if(!gm77Session){gm77Ready=false;gm77Init()}else gm77Kick(true);syncPaint71()});
 window.addEventListener('offline',()=>syncPaint71());
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()>=gm77Next)gm77Kick(true)});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()>=gm77Next-25000)gm77Kick(true)});
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('./global-manager-sw71.js',{scope:'./v51.html',updateViaCache:'none'}).then(reg=>{let update=()=>{syncOfflineReady71=!!reg.active;syncPaint71()};update();reg.installing?.addEventListener('statechange',update);reg.addEventListener('updatefound',()=>{reg.installing?.addEventListener('statechange',update)});navigator.serviceWorker.addEventListener('controllerchange',update)}).catch(()=>{syncOfflineReady71=false;syncPaint71()})}
 function syncWatch71(){syncPaint71();syncSettings71()}
@@ -3896,7 +3930,7 @@ module.exports = QRCode;
 
 }},cache={};function req(n){if(!cache[n]){const m={exports:{}};cache[n]=m;mods[n](m,m.exports,req)}return cache[n].exports}return req('./index')})();
 function qrPanel41(){if(role!==2)return '';return `<section class="p15" style="display:block;margin-top:14px"><h3>QR cài đặt / đổi thiết bị</h3><p>Quét bằng camera máy mới để mở app. Không chứa PIN hoặc dữ liệu cá nhân.</p><label>Đường dẫn app HTTPS <input id="qrUrl41" type="url" placeholder="https://..." style="width:100%;box-sizing:border-box"></label><div class="line13"><button type="button" onclick="drawQR41()">Tạo QR</button><button type="button" onclick="copyQR41()">Sao chép link</button></div><p id="qrMsg41" role="status"></p><canvas id="qrCanvas41" hidden style="max-width:100%;image-rendering:pixelated"></canvas><p><small>QR riêng chứa quyền truy cập kho tài khoản quản lý. Chỉ quét trên tablet quản lý tin cậy; không gửi QR cho NVKD hoặc công khai. Nếu chưa kết nối kho, QR chỉ mở app.</small></p></section>`}
-function currentQR41(){if(location.protocol!=='https:')throw Error('QR chỉ tạo khi mở đúng bản online.');let u=new URL('./v51.html',location.href);u.searchParams.set('build','global-notice-70');u.searchParams.set('verify','data-r3');if(gm73Code&&role===2&&window.auth59?.role===2)u.hash='gm73='+gm73Code;return u.href}
+function currentQR41(){if(location.protocol!=='https:')throw Error('QR chỉ tạo khi mở đúng bản online.');let u=new URL('./v51.html',location.href);u.searchParams.set('build','global-notice-70');u.searchParams.set('verify','attendance-r4');if(gm73Code&&role===2&&window.auth59?.role===2)u.hash='gm73='+gm73Code;return u.href}
 function initQR41(){if(role!==2)return;let e=$('qrUrl41');if(!e)return;e.readOnly=true;try{e.value=currentQR41();drawQR41()}catch(ex){e.value='';$('qrMsg41').textContent=ex.message}}
 function validQR41(){return currentQR41()}
 function drawQR41(){if(role!==2)return;let c=$('qrCanvas41'),m=$('qrMsg41');c.hidden=true;try{let u=validQR41(),q=new QR41(-1,1);q.addData(u);q.make();let n=q.getModuleCount(),k=Math.max(3,Math.floor(300/(n+8)));c.width=c.height=(n+8)*k;let x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';for(let r=0;r<n;r++)for(let j=0;j<n;j++)if(q.isDark(r,j))x.fillRect((j+4)*k,(r+4)*k,k,k);c.hidden=false;m.textContent='QR sẵn sàng. Không chia sẻ QR quản lý công khai.'}catch(e){m.textContent=e.message||'Không tạo được QR.'}}
