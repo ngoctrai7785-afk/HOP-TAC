@@ -1,4 +1,4 @@
-<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Global Manager · V61</title><meta name="theme-color" content="#174c83"><meta name="apple-mobile-web-app-title" content="Global Manager"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./global-blue-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./global-blue-icon-180.png"><link rel="manifest" href="./global-blue-manifest.webmanifest">
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Global Manager · V62</title><meta name="theme-color" content="#174c83"><meta name="apple-mobile-web-app-title" content="Global Manager"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./global-blue-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./global-blue-icon-180.png"><link rel="manifest" href="./global-blue-manifest.webmanifest">
 <script>
 function moneyNum44(v){
  let s=String(v??'').trim();
@@ -3676,5 +3676,28 @@ body[data-scope61="1"]>nav,body[data-scope61="2"]>nav,body[data-scope61="4"]>nav
 body[data-scope61="1"]>header>[aria-label="Thông báo"],body[data-scope61="2"]>header>[aria-label="Thông báo"],body[data-scope61="4"]>header>[aria-label="Thông báo"],
 #logout61[hidden]{display:none!important}
 #logout61{font-size:13px;font-weight:600;min-height:40px;background:#fff;color:#526881;border:1px solid #d6dfea}
+</style>
+<style id="header62css">
+/* Header must wrap; never compress identity into the horizontal toolbar. */
+body>header,#saleDesk.sale55 .sale55bar{flex-wrap:wrap!important;overflow:visible!important;min-width:0;max-width:100%;box-sizing:border-box;align-items:center}
+body>header>.gmBrand49{flex:0 0 auto}
+body>header>.id14,#saleDesk.sale55 .sale55bar>.id14{flex:1 1 290px;min-width:min(245px,100%);max-width:100%;width:auto}
+body>header>.time14,#saleDesk.sale55 .sale55bar>.time14{flex:0 1 auto;min-width:0;max-width:100%;display:flex;flex-wrap:wrap!important;gap:8px}
+body>header>button:not(.home53),#saleDesk.sale55 .sale55bar>.settings55{flex:0 0 auto}
+body>header>button.push{margin-left:0}
+.id14 .identity60{width:100%;min-width:0}
+.id14 .name60,.id14 .role60,.id14 .meta60,.id14 .meta60>span{word-break:normal;overflow-wrap:break-word}
+.id14 .meta60{display:flex;flex-wrap:wrap;max-width:100%;align-items:baseline}
+body:not([data-scope61])>header>.id14,body:not([data-scope61])>header>.time14{display:none!important}
+@media(max-width:1000px){
+body>header>.id14{flex:1 0 calc(100% - 55px);min-width:0;max-width:calc(100% - 45px)}
+body>header>.time14{flex:1 0 100%;justify-content:flex-start;margin:0;padding:5px 0}
+#saleDesk.sale55 .sale55bar{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-auto-rows:auto;gap:8px}
+#saleDesk.sale55 .sale55bar>.id14{grid-column:1;grid-row:1;min-width:0;max-width:100%;width:100%;margin:0}
+#saleDesk.sale55 .sale55bar>.settings55{grid-column:2;grid-row:1;justify-self:end}
+#saleDesk.sale55 .sale55bar>.time14{grid-column:1/-1;grid-row:2;min-width:0;max-width:100%;width:100%;justify-content:flex-start;margin:0;border-top:1px solid var(--ui-border,#dce5f0);padding:7px 0 0;order:0}
+#saleDesk.sale55 .sale55bar>.support59pick,#saleDesk.sale55 .sale55bar>.support59notice{grid-column:1/-1;justify-self:start;max-width:100%}
+#saleDesk.sale55 .sale55bar>.support59pick[open]>div{left:0;right:auto}
+}
 </style>
 </html>
