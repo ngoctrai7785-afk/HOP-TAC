@@ -1,4 +1,4 @@
-<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Global Manager · V66</title><meta name="theme-color" content="#174c83"><meta name="apple-mobile-web-app-title" content="Global Manager"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./global-blue-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./global-blue-icon-180.png"><link rel="manifest" href="./global-blue-manifest.webmanifest">
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Global Manager · V67</title><meta name="theme-color" content="#174c83"><meta name="apple-mobile-web-app-title" content="Global Manager"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./global-blue-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./global-blue-icon-180.png"><link rel="manifest" href="./global-blue-manifest.webmanifest">
 <script>
 function moneyNum44(v){
  let s=String(v??'').trim();
@@ -391,7 +391,7 @@ el.innerHTML=`<section class=sheet><div class="row topline"><button type=button 
 <table><thead><tr><th>Kết quả</th><th>F&B</th><th>NPP</th></tr></thead><tbody>${['Đã ký hợp đồng','Dùng thử','Đã xem / Demo','Khác','Tổng khách'].map((l,i)=>'<tr><td>'+l+'</td>'+peopleCount.map(arr=>'<td>'+(i===4?arr.reduce((x,y)=>x+y):arr[i])+'</td>').join('')+'</tr>').join('')}</tbody></table>
 <div class=quiet>${unknown?unknown+' lượt cũ chưa phân loại sản phẩm. ':''}${demo?'Dữ liệu minh họa riêng, không cộng vào bảng công trên máy.':'Cùng tên trong một nhóm được tính một lần mỗi ngày theo kết quả cao nhất. Hợp đồng chỉ tính khi đã ký.'}</div>
 ${!demo&&!id&&!role&&day<=today()&&!a.list.length?'<button id=dayoff class=soft>'+(a.state==='off'?'Gỡ đánh dấu nghỉ':'Đánh dấu ngày nghỉ')+'</button>':''}
-${!demo&&a.visits.length?'<details><summary>Chi tiết '+a.visits.length+' lượt gặp</summary>'+a.visits.map(v=>'<div class=entry><b>'+esc(v.name)+'</b> · '+esc(v.result||'Chưa có kết quả')+'<p>'+tm(v.start)+' → '+(v.end?tm(v.end):'đang gặp')+'</p>'+['in','out'].map(k=>(v[k+'GPS']?'<p>'+esc(v[k+'GPS'])+'</p>':'')+(v[k+'Pic']?'<img class=proof src="'+esc(v[k+'Pic'])+'">':'')).join('')+'</div>').join('')+'</details>':''}
+${!demo&&a.visits.length?'<details class=proof67><summary>Ảnh & vị trí · '+a.visits.length+' lượt gặp</summary>'+a.visits.map(v=>'<div class=entry><b>'+esc(v.name)+'</b> · '+esc(v.result||'Chưa có kết quả')+'<p>'+tm(v.start)+' → '+(v.end?tm(v.end):'đang gặp')+'</p><div class=proof67grid>'+['in','out'].map(k=>'<section class=proof67point><b>'+(k==='in'?'Khi đến':'Khi rời')+'</b><p>'+(v[k+'GPS']?'GPS: '+esc(v[k+'GPS']):'Chưa ghi vị trí')+'</p>'+(v[k+'Pic']?'<img class=proof loading=lazy alt="Ảnh '+(k==='in'?'khi đến':'khi rời')+'" src="'+esc(v[k+'Pic'])+'">':'<small>Chưa có ảnh</small>')+'</section>').join('')+'</div></div>').join('')+'</details>':''}
 </div></div></section>`
 const go=x=>calendarView(x,demo,id),move=(y,m)=>{let d=new Date(y,m-1,1);d.setDate(Math.min(num,new Date(y,m,0).getDate()));go(ymd(d))}
 $('selMonth').onchange=e=>move(year,+e.target.value);$('selYear').onchange=e=>move(+e.target.value,month);$('prevMo').onclick=()=>move(year,month-1);$('nextMo').onclick=()=>move(year,month+1)
@@ -1585,7 +1585,7 @@ let desk=!!el.closest('#saleDesk'),id=desk?who13():workAccount50(),a=active14(id
 let manager=supervisor59(id),key=JSON.stringify([id,name,p.area,p.image||'',manager])
 if(el.dataset.k!==key){el.dataset.k=key;el.innerHTML=avatar10(p.image,name)+'<div class=identity60><b class=name60>'+esc(name)+'</b><small class=role60>'+(sl?'NV Kinh doanh · '+esc(id):id===mgr13?'Quản lý kinh doanh vùng':'Giám sát KD · '+esc(id))+'</small><div class=meta60>'+(p.area?'<span class=area60>'+esc(p.area)+'</span>':'')+(manager?'<span class=boss60>Giám sát bởi: <strong>'+esc(manager)+'</strong></span>':'')+'</div></div>'}
 let bar=el.closest('#homeHeader64')?document.querySelector('#homeHeader64 .time14'):el.nextElementSibling,v=a?.s.visits.find(x=>!x.end),mode=[id,a?.s.start,!!v,today(),!!window.support59].join()
-if(!bar)return;bar.dataset.active66=a?'1':'0';if(bar.dataset.k!==mode){bar.dataset.k=mode;bar.innerHTML='<div><small>'+fmtDate(today())+'</small><strong></strong></div>'+(!window.support59?(a?bt(v?'Kết thúc gặp khách <small></small>':'Bắt đầu gặp khách',"punch14('"+id+"')",v?'green14':'primary'):bt('Vào việc hôm nay',desk?(role?'toggle13()':'startShift()'):'begin14()','green14')):'');if(a&&!window.support59)bar.insertAdjacentHTML('beforeend',bt('Hết việc hôm nay',"finish30('"+id+"')",'finish30'))}
+if(!bar)return;bar.dataset.active66=a?'1':'0';if(bar.dataset.k!==mode){bar.dataset.k=mode;bar.innerHTML='<div class=clock67 aria-label="Thời gian làm việc"><small>'+fmtDate(today())+'</small><strong></strong></div>'+(!window.support59?(a?bt(v?'Kết thúc gặp khách <small></small>':'Bắt đầu gặp khách',"punch14('"+id+"')",v?'green14':'primary'):bt('Vào việc hôm nay',desk?(role?'toggle13()':'startShift()'):'begin14()','green14 begin67')):'');if(a&&!window.support59)bar.insertAdjacentHTML('beforeend',bt('Hết việc hôm nay',"finish30('"+id+"')",'finish30'))}
 bar.querySelector('strong').textContent=a?dur(Math.max(0,Date.now()-a.s.start)):'00:00:00'
 if(v&&bar.querySelector('button small'))bar.querySelector('button small').textContent=dur(Math.max(0,Date.now()-v.start))
 if(desk){
@@ -3780,5 +3780,26 @@ body[data-scope61="1"] #homeHeader64 .homeSession66>[aria-label="Thông báo"],b
 #homeHeader64>.homeSession66{flex:0 0 auto;justify-content:flex-start}
 #homeHeader64 .time14>button,#saleDesk.sale55 .rolebar .time14>button{font-size:12px;min-height:44px}
 }
+</style>
+<style id="timer67css">
+/* Clock has a reserved column; the inactive action is compact, not full-width. */
+#homeHeader64 .homeToolbar66>.time14,#saleDesk.sale55 .sale55bar>.time14{grid-template-columns:100px minmax(0,1fr) minmax(0,1fr)}
+#homeHeader64 .homeToolbar66>.time14[data-active66="0"],#saleDesk.sale55 .sale55bar>.time14[data-active66="0"]{grid-template-columns:100px minmax(0,142px);justify-content:start}
+#homeHeader64 .time14>.clock67,#saleDesk.sale55 .sale55bar>.time14>.clock67{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;max-width:100%;padding:3px 4px;box-sizing:border-box;overflow:visible;gap:2px;white-space:nowrap}
+#homeHeader64 .time14>.clock67 strong,#saleDesk.sale55 .sale55bar>.time14>.clock67 strong{display:block;max-width:100%;font-size:18px;line-height:1.15;letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+#homeHeader64 .time14>.begin67,#saleDesk.sale55 .sale55bar>.time14>.begin67{width:100%;max-width:142px;justify-self:start;min-height:44px;padding:6px 8px;font-size:12px;white-space:normal;line-height:1.2}
+#content .proof67{margin-top:12px;border:1px solid #dce5f0;border-radius:10px;padding:10px;background:white}
+#content .proof67 summary{cursor:pointer;font-weight:700;color:var(--ink,#174c83)}
+#content .proof67grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#content .proof67point{padding:8px;border:1px solid #e0e7ef;border-radius:8px;min-width:0;overflow-wrap:break-word}
+#content .proof67point p{font-size:12px;margin:4px 0}
+#content .proof67point img.proof{display:block;max-width:100%;height:auto;max-height:180px;object-fit:contain;border-radius:6px}
+@media(max-width:750px){
+#homeHeader64 .homeToolbar66>.time14,#saleDesk.sale55 .sale55bar>.time14{grid-template-columns:88px minmax(0,1fr) minmax(0,1fr)}
+#homeHeader64 .homeToolbar66>.time14[data-active66="0"],#saleDesk.sale55 .sale55bar>.time14[data-active66="0"]{grid-template-columns:88px minmax(0,125px)}
+#homeHeader64 .time14>.clock67 strong,#saleDesk.sale55 .sale55bar>.time14>.clock67 strong{font-size:16px}
+#homeHeader64 .time14>.begin67,#saleDesk.sale55 .sale55bar>.time14>.begin67{max-width:125px}
+}
+@media(max-width:360px){#content .proof67grid{grid-template-columns:1fr}}
 </style>
 </html>
