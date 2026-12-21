@@ -1,4 +1,4 @@
-<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Global Manager · V71</title><meta name="theme-color" content="#174c83"><meta name="apple-mobile-web-app-title" content="Global Manager"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./global-blue-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./global-blue-icon-180.png"><link rel="manifest" href="./global-blue-manifest.webmanifest">
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Global Manager · V72</title><meta name="theme-color" content="#174c83"><meta name="apple-mobile-web-app-title" content="Global Manager"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./global-blue-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./global-blue-icon-180.png"><link rel="manifest" href="./global-blue-manifest.webmanifest">
 <script>
 function moneyNum44(v){
  let s=String(v??'').trim();
@@ -2008,18 +2008,32 @@ function syncSettings71(){let d=$('saleDesk'),p=Number(d?.dataset.page70);if(!d|
 async function syncRequest71(path,options={},auth=syncLinked71()){
  let heads={'apikey':syncKey71,'Content-Type':'application/json',...options.headers};if(auth?.access_token)heads.Authorization='Bearer '+auth.access_token;
  let ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),12000);
- try{let res=await fetch(syncURL71+path,{...options,headers:heads,signal:ctl.signal,cache:'no-store'});let raw=await res.text(),data;try{data=raw?JSON.parse(raw):null}catch{data=null}if(!res.ok){let e=Error(res.status===401?'Phiên xác thực hết hạn.':res.status===403?'Tài khoản chưa được cấp quyền.':res.status===409?'Dữ liệu trùng hoặc xung đột.':'Máy chủ chưa nhận được dữ liệu ('+res.status+').');e.status=res.status;throw e}return data}finally{clearTimeout(timeout)}
+ try{let res=await fetch(syncURL71+path,{...options,headers:heads,signal:ctl.signal,cache:'no-store'});let raw=await res.text(),data;try{data=raw?JSON.parse(raw):null}catch{data=null}if(!res.ok){let e=Error(data?.code==='email_not_confirmed'?'Email chưa được xác nhận. Hãy mở thư xác minh trước.':data?.code==='invalid_credentials'?'Email hoặc mật khẩu chưa đúng.':data?.code==='over_email_send_rate_limit'?'Gửi email quá nhanh. Vui lòng thử lại sau.':data?.code==='signup_disabled'?'Đăng ký email đang bị tắt trong Supabase.':res.status===401?'Phiên xác thực hết hạn.':res.status===403?'Tài khoản chưa được cấp quyền.':res.status===409?'Dữ liệu trùng hoặc xung đột.':'Máy chủ chưa nhận được dữ liệu ('+res.status+').');e.status=res.status;throw e}return data}finally{clearTimeout(timeout)}
 }
 async function syncToken71(a){if(!a||a!==syncLinked71())throw Error('Tài khoản chưa liên kết.');if(Number(a.expires_at)>Date.now()/1000+90)return a;
  let token=await syncRequest71('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:a.refresh_token})},null);
  if(a!==syncLinked71())throw Error('Tài khoản đã thay đổi.');let fresh={...a,access_token:token.access_token,refresh_token:token.refresh_token,expires_at:token.expires_at||Math.floor(Date.now()/1000)+token.expires_in};syncSaveSession71(fresh);return fresh
 }
+async function syncSignup72(f){
+ let a=syncAccount71(),err=f.querySelector('.sync71err'),btn=f.querySelector('#syncSignup72'),submit=f.querySelector('button[type=submit]');
+ if(!a||!f.reportValidity())return;
+ let email=String(f.elements.email.value).trim(),password=f.elements.password.value;
+ if(password.length<10){err.textContent='Tạo mật khẩu mới ít nhất 10 ký tự. Không dùng PIN của app.';return}
+ if(!navigator.onLine){err.textContent='Cần kết nối Wi-Fi để tạo tài khoản.';return}
+ btn.disabled=submit.disabled=true;err.textContent='Đang gửi yêu cầu xác nhận email…';
+ try{
+  let redirect=new URL(location.pathname,location.origin);redirect.searchParams.set('build','global-activate-72');
+  let response=await syncRequest71('/auth/v1/signup?redirect_to='+encodeURIComponent(redirect.href),{method:'POST',body:JSON.stringify({email,password})},null);
+  f.elements.password.value='';
+  err.textContent=response?.access_token?'Chưa kích hoạt quyền Quản lý. Cần kiểm tra cấu hình xác minh email trước khi sử dụng.':'Kiểm tra hộp thư Gmail (kể cả thư rác), bấm xác nhận email. Sau đó quay lại đây, nhập email và mật khẩu vừa tạo rồi bấm Liên kết tài khoản. Nếu đã có tài khoản, hãy dùng nút Liên kết.';
+ }catch(e){err.textContent=e.message+' Nếu đã có tài khoản, hãy thử Liên kết tài khoản.'}finally{btn.disabled=submit.disabled=false}
+}
 async function syncConnect71(e){e.preventDefault();let f=e.target,a=syncAccount71();if(!a)return;let data=new FormData(f),err=f.querySelector('.sync71err'),b=f.querySelector('button[type=submit]');b.disabled=true;err.textContent='Đang xác thực…';try{
  if(!navigator.onLine)throw Error('Cần Internet trong lần liên kết đầu tiên.');
  let token=await syncRequest71('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:String(data.get('email')).trim(),password:String(data.get('password'))})},null);
  let auth={uid:token.user?.id,code:a.id,access_token:token.access_token,refresh_token:token.refresh_token,expires_at:token.expires_at||Math.floor(Date.now()/1000)+token.expires_in};
- let members=await syncRequest71('/rest/v1/gm71_members?select=account_code,account_role&limit=1',{},auth),m=members?.[0];
- if(!m||m.account_code!==a.id||m.account_role!==['sale','supervisor','manager'][a.role])throw Error('Email này chưa được cấp quyền cho mã '+a.id+'. Liên hệ Quản lý.');
+ let members=await syncRequest71('/rest/v1/gm71_members?select=account_code,account_role&limit=1',{},auth);if(!members?.length){await syncRequest71('/rest/v1/rpc/gm72_activate',{method:'POST',body:'{}'},auth);members=await syncRequest71('/rest/v1/gm71_members?select=account_code,account_role&limit=1',{},auth)}let m=members?.[0];
+ if(!m||m.account_code!==a.id||m.account_role!==['sale','supervisor','manager'][a.role])throw Error('Email chưa xác minh hoặc chưa được cấp quyền cho mã '+a.id+'. Liên hệ Quản lý.');
  if(syncAccount71()?.id!==a.id)throw Error('Tài khoản đã thay đổi.');
  if(!syncMeta71(auth.uid)){let meta={excluded:workRows50(a.id).map(r=>String(r.start)),known:{}};if(!await record18(syncMetaKey71(auth.uid),meta))throw Error('Chưa lưu được cấu hình trên máy.')}
  syncSaveSession71(auth);syncRemote71.clear();syncCursor71='';syncOwner71='';syncMessage71='';syncLast71=0;syncConflicts71=0;f.reset();syncRender71();syncNow71();
@@ -2065,13 +2079,13 @@ function syncRender71(){
  let d=syncPanelDialog71;if(!d?.open)return;let pane=d.querySelector('.sync71content'),a=syncAccount71(),linked=syncLinked71(),st=syncStatus71();
  let h='<h2>Cài đặt đồng bộ</h2><p class=sync71status data-state="'+st.color+'">'+esc(st.title+' · '+st.detail)+'</p><p class=sync71offline></p><p>Thử nghiệm đồng bộ chấm công, giờ gặp khách và tọa độ GPS. Ảnh, hồ sơ, lương và thông báo vẫn lưu trên máy.</p>';
  if(!a)h+='<p>Đăng nhập tài khoản nhân viên hoặc quản lý trước khi liên kết.</p>';
- else if(!linked)h+='<form id=sync71form><label>Email đã được cấp quyền<input type=email name=email autocomplete=username required></label><label>Mật khẩu tài khoản đồng bộ<input type=password name=password autocomplete=current-password required></label><p>Chỉ gửi ca mới phát sinh sau khi liên kết. Các ca cũ trên máy không tự tải lên.</p><button type=submit class=primary>Liên kết tài khoản</button><p class=sync71err role=status></p></form>';
+ else if(!linked)h+='<form id=sync71form><label>Email đã được cấp quyền<input type=email name=email autocomplete=username required></label><label>Mật khẩu tài khoản đồng bộ<input type=password name=password autocomplete=current-password required></label><p>Chỉ gửi ca mới phát sinh sau khi liên kết. Các ca cũ trên máy không tự tải lên.</p><button type=submit class=primary>Liên kết tài khoản</button> <button type=button class=soft id=syncSignup72>Đăng ký lần đầu</button><p>Đăng ký bằng email đã được cấp quyền; tạo mật khẩu riêng tối thiểu 10 ký tự và xác nhận email.</p><p class=sync71err role=status aria-live=polite></p></form>';
  else{
   h+='<p><b>'+esc(a.id)+'</b> · Tài khoản đã liên kết</p>'+bt('Đồng bộ ngay','syncNow71()','primary')+' '+bt('Ngắt liên kết','if(confirm(\'Ngắt liên kết trên máy này? Dữ liệu đã gửi vẫn được giữ.\')){cloudLogout71();syncRender71()}');
   h+='<h3>Bảng công đã đồng bộ · 30 ngày gần nhất</h3>';
   let rows=[...syncRemote71.values()].sort((x,y)=>y.start_ms-x.start_ms);h+=rows.length?rows.map(r=>{let p=r.payload;return '<details class=sync71row><summary><b>'+esc(r.account_code)+'</b> · '+esc(new Date(r.start_ms).toLocaleDateString('vi-VN'))+' · '+esc(dur(Math.max(0,(p.end||Date.now())-p.start)))+' · '+(p.visits||[]).length+' lượt</summary><p>'+esc(tm(p.start))+' → '+(p.end?esc(tm(p.end)):'Đang làm')+'</p>'+(p.visits||[]).map(v=>'<div class=entry><b>'+esc(v.name||v.purpose||'Khách hàng')+'</b><p>'+esc(tm(v.start))+' → '+(v.end?esc(tm(v.end)):'Đang gặp')+'</p>'+(v.inGPS?'Khi đến: '+visitMapLink68(v.inGPS):'')+(v.outGPS?' · Khi rời: '+visitMapLink68(v.outGPS):'')+'</div>').join('')+'</details>'}).join(''):'<p>Chưa có dữ liệu trên máy chủ.</p>'
  }
- pane.innerHTML=h;let f=pane.querySelector('#sync71form');if(f)f.onsubmit=syncConnect71;syncPaint71()
+ pane.innerHTML=h;let f=pane.querySelector('#sync71form');if(f){f.onsubmit=syncConnect71;f.querySelector('#syncSignup72').onclick=()=>syncSignup72(f)}syncPaint71()
 }
 let syncAccountLast71='';
 function syncWatch71(){let a=syncAccount71(),id=a?.id||'';if(id!==syncAccountLast71){syncAccountLast71=id;syncRemote71.clear();syncCursor71='';syncOwner71='';syncLast71=0;syncMessage71='';syncConflicts71=0;if(syncLinked71())syncSchedule71()}syncPaint71();syncSettings71()}
