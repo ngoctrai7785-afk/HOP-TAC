@@ -1,4 +1,4 @@
-<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Global Manager · V52</title><meta name="theme-color" content="#174c83"><meta name="apple-mobile-web-app-title" content="Global Manager"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./global-blue-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./global-blue-icon-180.png"><link rel="manifest" href="./global-blue-manifest.webmanifest">
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Global Manager · V53</title><meta name="theme-color" content="#174c83"><meta name="apple-mobile-web-app-title" content="Global Manager"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./global-blue-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./global-blue-icon-180.png"><link rel="manifest" href="./global-blue-manifest.webmanifest">
 <script>
 function moneyNum44(v){
  let s=String(v??'').trim();
@@ -249,6 +249,23 @@ function tick(){let d=new Date();$('date').textContent=d.toLocaleDateString('vi-
 tick();setInterval(tick,10000)
 function openBox(t,h){if(dest){dest.innerHTML=h;return}$('titlebar').textContent=t;box.innerHTML=h;if(!modal.open)modal.showModal()}
 modal.onclose=()=>{if(!modal.open)box.replaceChildren()}
+
+function home53Attach(parent){
+if(!parent||parent.querySelector(':scope > .home53'))return;
+let b=document.createElement('button');b.type='button';b.className='home53';b.title='Trang chủ';b.setAttribute('aria-label','Trang chủ');b.innerHTML=icon('home');b.onclick=home53Go;parent.append(b)
+}
+function home53Go(){
+if(document.querySelector('#dlg[open] #login'))return;
+let dialogs=[...document.querySelectorAll('dialog[open]')];
+if(dialogs.some(d=>d.querySelector('form[data-home53-dirty="1"]'))&&!confirm('Về trang chủ? Nội dung chưa lưu có thể bị mất.'))return;
+for(let d of dialogs.reverse())if(d!==modal&&d.open)d.close();
+if(document.body.classList.contains('present')){pin(3);return}
+if(modal.open)modal.close();window.scrollTo(0,0);paint14()
+}
+document.addEventListener('input',e=>{let f=e.target.closest?.('dialog[open] form');if(f&&!['signin','login','visitForm'].includes(f.id))f.dataset.home53Dirty='1'},true);
+document.addEventListener('change',e=>{let f=e.target.closest?.('dialog[open] form');if(f&&!['signin','login','visitForm'].includes(f.id))f.dataset.home53Dirty='1'},true);
+home53Attach(document.body);home53Attach(modal);
+
 function showcase(v){document.body.classList.toggle('present',v);$('heading').textContent=v?'Giải pháp 5S':'Bộ công cụ bán hàng';$('subtitle').textContent=v?'Khám phá sản phẩm và trải nghiệm trực tiếp.':'Chọn giải pháp để giới thiệu đến khách hàng.';modal.close()}
 function pin(i,page=0){login11(i,page)}
 function entries(rows){return rows.map(([x,y])=>`<div class=entry><div class=row><span>${x}</span><b>${y}</b></div></div>`).join('')}
@@ -411,7 +428,7 @@ return '<div class=btn38>'+(!role&&c.stage===0?b('Dùng thử','trial38('+id+')'
 function trial38(id){if(role)return;clientForm(id);let a=$('cf8').elements;a.stage.value=1;a.stage.onchange()}
 function popup38(html){
 let d=document.createElement('dialog');d.className='popup38';document.body.append(d)
-d.innerHTML=html;d.onclose=()=>d.remove();d.showModal();return d}
+d.innerHTML=html;d.onclose=()=>d.remove();home53Attach(d);d.showModal();return d}
 function get38(x,id){return read11(dk11(x),{}).clients?.find(c=>c.id===id)}
 function pad38(canvas){
 let ctx=canvas.getContext('2d'),last
@@ -1190,7 +1207,7 @@ if(get35(emp,d.sign35.slice(0,7)).stage)return alert('Kỳ ngày ký đã khóa.
 Object.assign(z,d)
 let rec=get35(emp,month);log35(rec,z.code+' · '+money8(z.paid33)+' · '+z.proof35+(z.cancel35?' · Hủy/hoàn':''))
 if(await profiles18([[dk11(emp),db],[key35(emp,month),rec]])){dlg.close();if(sid===emp)data8=read8();sales11(month,team,emp)}}
-dlg.showModal()}
+home53Attach(dlg);dlg.showModal()}
 function status35(x,m){
 let r=get35(x,m)
 return ['Chưa chốt','Chờ GS','Chờ QLKD','Đã chốt'][r.stage||0]}
@@ -1309,7 +1326,7 @@ function links48(r){
 let common=[['Tổng quan','home',0,0,0],['Quản lý SUP','team',null,null,8],['Quản lý NVKD','user',null,1,1],['Bảng công','time',1,2,2],['Khách hàng','user',2,3,3],['Lịch công tác và phí','cal',3,4,4],['Doanh số và HĐ','chart',4,5,5],['Duyệt hồ sơ','doc',null,12,6],['Báo cáo và đề xuất','doc',6,6,10],['Lương và thanh toán','chart',7,13,13],['Cài đặt','gear',5,7,7]]
 return common.filter(x=>x[r+2]!=null).map(x=>({label:x[0],icon:x[1],page:x[r+2],pay:x[0]==='Lương và thanh toán',review:x[0]==='Duyệt hồ sơ'}))
 }
-function roleBar48(r){return '<div class=rolebar><div class=id14></div><div class=time14></div>'+roles.slice(0,3).map((x,j)=>bt(icon(['user','team','shield'][j])+x,j===r?(r?'panel11(0)':'salePanel(0)'):'pin('+j+')',(j===0?'push ':'')+(r===j?'here11':''))).join('')+bt(icon('home')+'<span>Trang chủ</span>','modal.close()','goHome')+'</div>'}
+function roleBar48(r){return '<div class=rolebar><div class=id14></div><div class=time14></div>'+roles.slice(0,3).map((x,j)=>bt(icon(['user','team','shield'][j])+x,j===r?(r?'panel11(0)':'salePanel(0)'):'pin('+j+')',(j===0?'push ':'')+(r===j?'here11':''))).join('')+'</div>'}
 
 const menu52Groups=[
 {label:'Nhân sự',icon:'team',items:['Quản lý SUP','Quản lý NVKD','Bảng công']},
@@ -3413,5 +3430,15 @@ License: GPL-2+
 #saleDesk.menu52 aside button:focus-visible{outline:2px solid #b7d7ff;outline-offset:2px}
 @media(max-width:900px){#saleDesk.menu52 aside{padding:6px 8px}#saleDesk.menu52 .menu52bar{align-items:flex-start;gap:5px}#saleDesk.menu52 aside button:not([hidden]){padding:8px 9px;font-size:13px;gap:5px}}
 @media(max-width:620px){#saleDesk.menu52 .menu52bar{flex-direction:column;align-items:stretch}#saleDesk.menu52 aside button.toggle52{align-self:flex-start}#saleDesk.menu52 .options52{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#saleDesk.menu52 .options52 button:not([hidden]),#saleDesk.menu52 .panel52 button:not([hidden]){width:100%;min-height:44px}#saleDesk.menu52 .panel52:not([hidden]){display:grid;grid-template-columns:1fr}}
+</style>
+
+<style>
+button.home53{position:fixed!important;top:max(9px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:10000;display:grid!important;place-items:center;width:44px!important;height:44px!important;min-width:44px;min-height:44px;max-width:44px;margin:0!important;padding:0!important;border-radius:12px;border:1px solid #ffffff75;background:#174c83!important;color:white!important;box-shadow:0 3px 12px #142e504d;cursor:pointer;touch-action:manipulation}
+button.home53 svg{width:23px!important;height:23px!important;display:block!important;flex:none;stroke-width:2}
+button.home53:focus-visible{outline:3px solid #92c7ff;outline-offset:3px}
+body:has(dialog[open])>button.home53,dialog:has(~ dialog[open])>button.home53,#dlg:has(#login)>button.home53{visibility:hidden!important;pointer-events:none!important}
+body header,#saleDesk .rolebar{padding-right:max(64px,calc(env(safe-area-inset-right) + 58px))!important}
+body::before,#dlg:has(#saleDesk)::before{padding-right:62px!important}
+@media print{button.home53{display:none!important}}
 </style>
 </html>
