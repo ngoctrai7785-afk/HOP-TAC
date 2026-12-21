@@ -1,4 +1,4 @@
-<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Global Manager · V60</title><meta name="theme-color" content="#174c83"><meta name="apple-mobile-web-app-title" content="Global Manager"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./global-blue-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./global-blue-icon-180.png"><link rel="manifest" href="./global-blue-manifest.webmanifest">
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Global Manager · V61</title><meta name="theme-color" content="#174c83"><meta name="apple-mobile-web-app-title" content="Global Manager"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./global-blue-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./global-blue-icon-180.png"><link rel="manifest" href="./global-blue-manifest.webmanifest">
 <script>
 function moneyNum44(v){
  let s=String(v??'').trim();
@@ -197,7 +197,7 @@ article{display:grid;grid-template-columns:51% 49%;border-radius:19px}.hero,.pre
 @keyframes gmBarIn49{from{transform:scaleX(.1)}to{transform:scaleX(1)}}@keyframes gmIntroOut49{to{opacity:0;visibility:hidden;pointer-events:none}}
 @media(prefers-reduced-motion:reduce){#gmIntro49{animation-duration:.01s}#gmIntro49 .gmBar49,#gmIntro49 .gmLogoWrap49,#gmIntro49 .gmBy49{animation:none}#gmIntro49 .gmLogoWrap49::after{display:none}}
 </style><div id="gmIntro49" role="status" aria-label="Global Manager, Developed by Mr. Trai"><div class="gmCenter49"><div class="gmLogoWrap49"><img class="gmLogo49" src="./global-blue-icon-512.png" width="512" height="512" alt=""></div><strong>GLOBAL MANAGER</strong><div class="gmSub49">Smart Business Management</div><div class="gmBar49" aria-hidden="true"></div></div><div class="gmBy49">Developed by Mr. Trai</div></div>
-<style>.gmBrand49{display:flex;align-items:center;gap:7px;flex-shrink:0;color:#08172e;font-weight:800;font-size:12px;letter-spacing:.025em}.gmBrand49 img{width:32px;height:32px;border-radius:8px;display:block}@media(max-width:720px){.gmBrand49 b{display:none}}</style><header><div class="gmBrand49"><img src="./global-blue-icon-32.png" width="32" height="32" alt="Global Manager"><b>GLOBAL MANAGER</b></div><div class=id14></div><div class=time14></div><button class="staff push primary" onclick="pin(0)" data-i=user>NV Kinh doanh</button><button class=staff onclick="pin(1)" data-i=team>Giám sát</button><button class=staff onclick="pin(2)" data-i=shield>Quản lý KD</button><button class=staff onclick="director27()">Giám đốc</button><button class=staff data-i=bell aria-label="Thông báo" onclick="pin(0,3)"></button><button class=staff onclick="lockApp()" aria-label="Khóa" data-i="shield">Khóa</button><button id=leave class=push onclick="pin(3)">Thoát trình chiếu</button><div class="staff" id="shiftBar"><button id="elapsed" onclick="pin(0)"></button><button id="visitBtn" onclick="toggleVisit()"></button></div></header>
+<style>.gmBrand49{display:flex;align-items:center;gap:7px;flex-shrink:0;color:#08172e;font-weight:800;font-size:12px;letter-spacing:.025em}.gmBrand49 img{width:32px;height:32px;border-radius:8px;display:block}@media(max-width:720px){.gmBrand49 b{display:none}}</style><header><div class="gmBrand49"><img src="./global-blue-icon-32.png" width="32" height="32" alt="Global Manager"><b>GLOBAL MANAGER</b></div><div class=id14></div><div class=time14></div><button class="staff push primary" data-role-entry61="0" onclick="pin(0)" data-i=user>NV Kinh doanh</button><button class=staff data-role-entry61="1" onclick="pin(1)" data-i=team>Giám sát</button><button class=staff data-role-entry61="2" onclick="pin(2)" data-i=shield>Quản lý KD</button><button class=staff data-role-entry61="4" onclick="director27()">Giám đốc</button><button class=staff data-i=bell aria-label="Thông báo" onclick="pin(0,3)"></button><button class=staff id=logout61 hidden onclick="signOut61()">Đăng xuất</button><button class=staff onclick="lockApp()" aria-label="Khóa" data-i="shield">Khóa</button><button id=leave class=push onclick="pin(3)">Thoát trình chiếu</button><div class="staff" id="shiftBar"><button id="elapsed" onclick="pin(0)"></button><button id="visitBtn" onclick="toggleVisit()"></button></div></header>
 <main><div class="row intro"><div><h1 id=heading>Bộ công cụ bán hàng</h1><p id=subtitle>Chọn giải pháp để giới thiệu đến khách hàng.</p></div><button class="push staff primary" onclick="showcase(true)" data-i=screen>Trình chiếu</button></div>
 <div class=grid id=cards></div><div class=bottom><span id=date></span><span class="push staff" id=clock></span></div></main>
 <nav><button data-i=user onclick="pin(0,2)">Khách hàng</button><button data-i=pen onclick="pin(0,10)">Đăng ký dùng thử</button><button data-i=doc onclick="pin(0,11)">Hồ sơ hợp đồng</button><button data-i=cal onclick="pin(0,3)">Lịch hẹn</button></nav>
@@ -272,7 +272,7 @@ home53Attach(document.body);home53Attach(modal);
 function showcase(v){document.body.classList.toggle('present',v);$('heading').textContent=v?'Giải pháp 5S':'Bộ công cụ bán hàng';$('subtitle').textContent=v?'Khám phá sản phẩm và trải nghiệm trực tiếp.':'Chọn giải pháp để giới thiệu đến khách hàng.';modal.close()}
 function pin(i,page=0){login11(i,page)}
 function entries(rows){return rows.map(([x,y])=>`<div class=entry><div class=row><span>${x}</span><b>${y}</b></div></div>`).join('')}
-function oldDashboard(i){openBox(roles[i],'<p>Số liệu minh họa · Tháng này</p>'+entries([[[esc(profile.name)+' · SL001','Đội 01'],['Doanh số cá nhân','36.000.000 đ'],['Hoa hồng tạm tính','3.600.000 đ'],['Công tác phí','850.000 đ'],['Ngày công','16 ngày']],[['Doanh số đội 01','90.000.000 đ'],['SL001 · '+esc(profile.name),'36.000.000 đ'],['SL002 · Lê Minh','54.000.000 đ'],['Thưởng Giám sát tạm tính','1.800.000 đ'],['Lịch tháng sau','Chờ quản lý duyệt']],[['Trần Đình Ngọc Trai','Mekong'],['Giám sát 01 · 2 NVKD','90.000.000 đ'],['Giám sát 02 · 3 NVKD','120.000.000 đ'],['NVKD trực thuộc','30.000.000 đ'],['Tổng doanh số','240.000.000 đ'],['Đề xuất chờ duyệt','4 hồ sơ']]][i])+'<button class=soft onclick="pin(0,3)">Lịch công tác</button>')}
+function oldDashboard(i){if(window.auth59&&i>(window.support59?role:window.auth59.role))return;openBox(roles[i],'<p>Số liệu minh họa · Tháng này</p>'+entries([[[esc(profile.name)+' · SL001','Đội 01'],['Doanh số cá nhân','36.000.000 đ'],['Hoa hồng tạm tính','3.600.000 đ'],['Công tác phí','850.000 đ'],['Ngày công','16 ngày']],[['Doanh số đội 01','90.000.000 đ'],['SL001 · '+esc(profile.name),'36.000.000 đ'],['SL002 · Lê Minh','54.000.000 đ'],['Thưởng Giám sát tạm tính','1.800.000 đ'],['Lịch tháng sau','Chờ quản lý duyệt']],[['Trần Đình Ngọc Trai','Mekong'],['Giám sát 01 · 2 NVKD','90.000.000 đ'],['Giám sát 02 · 3 NVKD','120.000.000 đ'],['NVKD trực thuộc','30.000.000 đ'],['Tổng doanh số','240.000.000 đ'],['Đề xuất chờ duyệt','4 hồ sơ']]][i])+'<button class=soft onclick="pin(0,3)">Lịch công tác</button>')}
 function schedule(){openBox('Lịch công tác','<p>Lịch minh họa · Hôm nay</p>'+entries([['08:00','Demo Đặt Nhanh · NPP An Phú'],['10:30','Bàn giao F&B · Cà phê Mộc'],['15:00','Chăm sóc khách thử ngày 7']])+'<p>Tháng sau</p>'+entries([['Ngày 03','Khảo sát tuyến Long Xuyên'],['Ngày 06','Họp đội với Giám sát']]))}
 function quick(k){if(k==="Báo cáo")return pin(0);let lines=logs.filter(o=>o.k===k);openBox(k,'<p>Dữ liệu thử chỉ giữ trong lần mở này.</p><form id=qform>'+(k==='Chấm công'?'<select><option>IN · Bắt đầu ca</option><option>OUT · Kết thúc ca</option></select>':'<input required maxlength=140 placeholder="'+(k==='Khách hàng'?'Tên cơ sở':k==='Đề xuất'?'Nội dung trình Giám sát':'Kết quả làm việc')+'"><input placeholder="Ghi chú" maxlength=100>')+'<button class=primary>Lưu thử</button></form>');lines.forEach(l=>{let a=document.createElement('div');a.className='entry';a.textContent=l.t;(dest||box).append(a)});let f=$('qform');f.onsubmit=e=>{e.preventDefault();logs.unshift({k,t:new Date().toLocaleTimeString('vi-VN')+' · '+Array.from(f.elements).map(u=>u.value).filter(Boolean).join(' · ')});if($('saleDesk'))salePanel(k==='Khách hàng'?2:7);else quick(k)}}
 function tool(i,j){if(j===1)return openBox(products[i],(i?['Chọn bàn và gọi món','Gửi món đến quầy pha chế','Theo dõi trạng thái và tính tiền']:['Đại lý quét QR mở danh mục','Hiển thị giá theo nhóm khách hàng','Gửi đơn trực tiếp về NPP']).map((x,n)=>'<div class=entry><b>0'+(n+1)+'</b>　'+x+'</div>').join('')+'<button class=primary onclick="order('+i+')">Thử ngay</button>');library(i,j)}
@@ -304,7 +304,7 @@ for(let file of picker.files){let ext=file.name.split('.').pop().toLowerCase();i
 let o={file,ext,group,key:Date.now()+'-'+Math.random()};o.temp=!await save(o);if(o.temp)temp++;arr.push(o)}
 if(picker.isConnected&&modal.open)library(i,j,(fail?fail+' tệp sai định dạng. ':'')+(temp?temp+' tệp chỉ dùng được trong phiên này.':''))}
 }
-function lockApp(){openBox('Quản lý kinh doanh','<form id=login><p>Mật khẩu chung · Demo 5555</p><input type=password inputmode=numeric required placeholder="Mật khẩu vào app"><button class=primary>Vào trang chủ</button></form>');modal.querySelector('button').hidden=true;modal.querySelector('button').style.display='none';modal.oncancel=e=>e.preventDefault();$('login').onsubmit=e=>{e.preventDefault();if(e.target.elements[0].value==='5555'){modal.querySelector('button').hidden=false;modal.querySelector('button').style.display='';modal.oncancel=null;modal.close()}else e.target.querySelector('p').textContent='Nhập 5555 để vào bản demo'}} 
+function lockApp(){if(window.support59)return supportReturn59();if(window.auth59){window.auth59=null;role=0;context11(home11);scope61()}openBox('Quản lý kinh doanh','<form id=login><p>Mật khẩu chung · Demo 5555</p><input type=password inputmode=numeric required placeholder="Mật khẩu vào app"><button class=primary>Vào trang chủ</button></form>');modal.querySelector('button').hidden=true;modal.querySelector('button').style.display='none';modal.oncancel=e=>e.preventDefault();$('login').onsubmit=e=>{e.preventDefault();if(e.target.elements[0].value==='5555'){modal.querySelector('button').hidden=false;modal.querySelector('button').style.display='';modal.oncancel=null;modal.close()}else e.target.querySelector('p').textContent='Nhập 5555 để vào bản demo'}} 
 let key='mekong.ca.v4.001',people=['Nguyễn Văn An','Lê Minh','Mai Lan','Hoàng Vũ','Ngọc Hân','Thanh Tâm'],teams=[[0,1],[2,3,4],[5]],teamNames=['Giám sát 01','Giám sát 02','NVKD trực thuộc Quản lý KD vùng']
 let shifts=[],volatile=false,role=0,team=0
 try{shifts=JSON.parse(disk17.getItem(key)||'[]')}catch{volatile=true}
@@ -332,7 +332,7 @@ for(let s of source){let x=Math.max(from,s.start),y=Math.min(until,s.end||n);if(
 for(let t=new Date(x);+t<y;t.setDate(t.getDate()+1)){t.setHours(0,0,0,0);let noon=+t+43200000;if(x<=noon&&y>=noon+3600000)a.rest+=3600000}
 for(let v of s.visits){let z=Math.min(y,v.end||n)-Math.max(x,v.start);if(z>=0&&v.start<until&&(!v.end||v.end>from)){a.meet+=z;a.visits.push(v)}}}a.net=a.raw-a.rest;return a}
 function endShift(){if(window.support59)return supportBlocked59();let s=current();if(!s||ongoing())return;s.end=Math.max(s.start,Date.now());persist();let a=stats(0,today());openBox('Đã kết thúc việc hôm nay',`<p>Hôm nay bạn đã làm việc</p><h1>${dur(a.net)}</h1>`+entries([['Ca vừa kết thúc',tm(s.start)+' – '+tm(s.end)],['Tổng thời gian hôm nay',dur(a.raw)],['Trừ nghỉ trưa',dur(a.rest)],['Lượt gặp',a.visits.length],['Thời gian gặp khách',dur(a.meet)]])+'<button class=primary onclick="report(0)">Xem bảng công</button>')}
-function dashboard(i){role=i;if(i)panel11(0);else salePanel(0)}
+function dashboard(i){if(window.support59&&role!==i||window.auth59&&!window.support59&&window.auth59.role!==i)return;role=i;if(i)panel11(0);else salePanel(0)}
 function manager(){panel11(0)}
 function report(id,day=today()){if(!role){salePanel(1);calendarView(day,false)}else{openBox(id?people[id]:profile.name,'<div id=inside></div>');calendarView(day,false,id)}}
 function roster(j){team=j;openBox(teamNames[j],(role===2&&j===0?profileButton10():'')+(role===1?adminButtons():'')+(role===2?'<button class=soft onclick="manager()">← Quản lý KD vùng</button>':'<button class=soft onclick="oldDashboard(1)">Doanh số đội mẫu</button>')+'<p>Chấm công hôm nay · '+fmtDate(today())+'</p>'+teams[j].map(id=>{let a=stats(id,today()),s=id?null:current();return `<button class=wide onclick="report(${id})">${id?"":avatar10(profile.image,profile.name)}<div>SL00${id+1} · ${esc(people[id])}<p>${s?(ongoing()?'Đang gặp khách':'Trong ca'):a.list.length?'Đã kết thúc công việc':'Chưa bắt đầu'}${id?' · Mẫu':''}</p></div><span>${s?'<b data-since="'+s.start+'">'+dur(Date.now()-s.start)+'</b>':dur(a.raw)}<br>${a.visits.length} lượt gặp ›</span></button>`}).join('')+'<small>Demo cục bộ · SL001 dùng dữ liệu trên máy. Các NVKD khác có ca mẫu hôm qua.</small>')}
@@ -342,6 +342,7 @@ $('daypick').onchange=e=>{if(e.target.value)report(id,e.target.value)}}
 let dest=null
 const tabs=['Tổng quan','Bảng công','Khách hàng','Lịch công tác và phí','Doanh số và thưởng','Cài đặt'],sym=['home','time','user','cal','chart','gear']
 function salePanel(k){
+if((window.auth59||window.support59)&&role!==0)return;
 if(k===14){salePanel(3);inbox();return}
 if(k===15){salePanel(3);cost9();return}
 if(k===16){salePanel(3);forms13();return}
@@ -916,9 +917,9 @@ const title12=()=>esc(pro15(team12).name),key12=k=>key15(team12,k)
 const sup11=()=>pro15(team12),outbox11=()=>read11(key12('reports.11'),[])
 function context11(x){sid=x;key=sk11(x);db8=dk11(x);key10=pk11(x);profile=staff11(x);people[0]=profile.name;codes[0]=codes[3]=profile.pin;shifts=read11(key,[]);data8=read8();window.displaySale=sid;tick();refresh()}
 context11(home11)
-modal.addEventListener('close',()=>{if(!modal.open){role=0;context11(home11)}})
+modal.addEventListener('close',()=>{if(!modal.open){let a=window.auth59;role=a?.role??0;if(a?.role===1)team12=a.id;context11(a?.role===0?a.id:home11)}})
 function login11(i,page){
-if(window.support59)return;window.auth59=null;
+if(window.support59)return;let signed=window.auth59;if(signed&&i!==3){if(i===signed.role)return resume61(page);if(i<signed.role&&[1,2].includes(signed.role))return openLower61(i);return;}scope61();
 let options=index11().map(x=>'<option value="'+x+'" '+(x===home11?'selected':'')+'>'+x+' · '+esc(staff11(x).name)+'</option>').join('')
 openBox(roles[i],'<form id=signin autocomplete=off>'+(i===1?'<label>Tài khoản giám sát<select id=team12><option value="">Tự nhận diện theo PIN</option>'+options15()+'</select></label>':i===0?'<label>Tài khoản NVKD<select id=who11>'+options+'</select></label>':'')+'<p>Nhập PIN 6 số</p><input type=password inputmode=numeric required maxlength=6 autocomplete=off><small></small><p id=err style="color:#ba3326"></p><button class=primary>Mở</button></form>')
 let f=$('signin'),inp=f.querySelector('input');inp.focus()
@@ -952,11 +953,11 @@ if(i===1){
  if(!teams13.includes(selected)||pro15(selected).pin!==pass)return $('err').textContent='PIN không khớp với Giám sát đã chọn. Hãy kiểm tra tên và mã.'
  team12=selected
 }
-if(i===2)team12='SUP01';if(i===1&&sup11().paused)return $('err').textContent='Tài khoản đang tạm ngưng.';if(inp.value!==(i===1?sup11().pin:i===2?pro15('Mekong').pin:p.pin))return $('err').textContent='PIN chưa đúng'
+if(i===2)team12='SUP01';if(i===1&&sup11().paused)return $('err').textContent='Tài khoản đang tạm ngưng.';if(inp.value!==(i===3&&window.auth59?(window.auth59.role===0?staff11(window.auth59.id).pin:window.auth59.role===4?'888888':pro15(window.auth59.id).pin):i===1?sup11().pin:i===2?pro15('Mekong').pin:p.pin))return $('err').textContent='PIN chưa đúng'
 if(i===3)return showcase(false)
 history15=[];route15=null;reset27();group27=0;role=i
 let account=i===2?'Mekong':i===1?team12:x
-window.auth59={role:i,id:account};selectWork50(account)
+window.auth59={role:i,id:account};scope61();selectWork50(account)
 if(!i&&p.first){home11=x;context11(x);return personal11(true)}
 if(page===-14){if(active14(account)){modal.close();paint14();return}if(!i){home11=x;write11('home.11',x);context11(x);startShift()}else toggle13();paint14();return}
 if(!i){home11=x;write11('home.11',x);context11(x);if(p.first)return personal11(true);salePanel(page)}
@@ -1389,6 +1390,13 @@ function links48(r){
 let common=[['Tổng quan','home',0,0,0],['Quản lý SUP','team',null,null,8],['Quản lý NVKD','user',null,1,1],['Bảng công','time',1,2,2],['Khách hàng','user',2,3,3],['Lịch công tác và phí','cal',3,4,4],['Doanh số và HĐ','chart',4,5,5],['Duyệt hồ sơ','doc',null,12,6],['Báo cáo và đề xuất','doc',6,6,10],['Lương và thanh toán','chart',7,13,13],['Cài đặt','gear',5,7,7]]
 return common.filter(x=>x[r+2]!=null).map(x=>({label:x[0],icon:x[1],page:x[r+2],pay:x[0]==='Lương và thanh toán',review:x[0]==='Duyệt hồ sơ'}))
 }
+function scope61(){let a=window.auth59,r=window.support59?role:a?.role;let val=r===undefined?'guest':String(r);if(document.body.dataset.scope61!==val)document.body.dataset.scope61=val;let b=$('logout61');if(b)b.hidden=!a}
+function resume61(page=0){let a=window.auth59;if(!a||window.support59)return;if(a.role===4){role=4;return deskGD27()}if(a.role===0&&(!index11().includes(a.id)||staff11(a.id).pending)||a.role===1&&(!teams13.includes(a.id)||pro15(a.id).paused)){signOut61(false);return alert('Tài khoản hiện không hoạt động.')}
+role=a.role;if(role===1)team12=a.id;if(role===0){context11(a.id);if(staff11(a.id).first)return personal11(true)}
+if(page===-14){if(active14(a.id))return paint14();return role===0?startShift():toggle13(false,a.id)}
+return role===0?salePanel(page):panel11(0)}
+function openLower61(r){let a=window.auth59;if(!a||window.support59||![1,2].includes(a.role)||r>=a.role)return;resume61(0);let d=document.querySelector('#saleDesk .support59pick');if(!d)return;let sel=$('support59target');if(sel){for(let o of sel.options){if(o.value)o.hidden=r===0?!o.value.startsWith('SL'):!o.value.startsWith('SUP')}sel.value=''}d.open=true}
+function signOut61(ask=true){if(window.support59)return supportReturn59();if(ask&&!confirm('Đăng xuất tài khoản? Ca đang làm vẫn tiếp tục chạy.'))return;window.auth59=null;role=0;context11(home11);scope61();for(let d of [...document.querySelectorAll('dialog[open]')].reverse())d.close();paint14()}
 function supervisor59(id){if(id===mgr13)return '';let t=id.startsWith('SL')?staff11(id).boss:mgr13;return t&&(t===mgr13||teams13.includes(t))?(pro15(t).name||t):'Chưa phân công'}
 function supportTargets59(a){if(!a||![1,2].includes(a.role))return [];if(a.role===1&&(!teams13.includes(a.id)||pro15(a.id).paused))return [];let ss=a.role===2?teams13.filter(t=>!pro15(t).paused):[];let ns=index11().filter(t=>!staff11(t).pending&&(a.role===2||staff11(t).boss===a.id));return [...ss,...ns]}
 function supportControls59(r){let a=window.auth59;if(window.support59){return '<div class=support59notice><span>Đang xem tài khoản · Chỉ xem</span>'+bt('Trở về '+(window.support59.role===2?'Quản lý':'Giám sát'),'supportReturn59()','support59return')+'</div>'}if(!a||a.role!==r||a.id!==who13()||![1,2].includes(r))return '';let targets=supportTargets59(a);return '<details class=support59pick><summary>Truy cập tài khoản</summary><div><label>Chọn tài khoản<select id=support59target><option value="">Chọn nhân sự</option>'+targets.map(t=>'<option value="'+esc(t)+'">'+esc(person13(t))+' · '+(t.startsWith('SL')?'NVKD':'Giám sát')+' · '+esc(t)+'</option>').join('')+'</select></label>'+bt('Mở tài khoản',"supportEnter59($('support59target').value)",'primary')+'</div></details>'}
@@ -1399,7 +1407,7 @@ try{if(t.startsWith('SL')){role=0;context11(t);salePanel(0)}else{role=1;team12=t
 function supportReturn59(){let a=window.support59;if(!a)return;for(let d of [...document.querySelectorAll('dialog[open]')].reverse())if(d!==modal)d.close();window.support59=null;role=a.role;team12=a.team;selected11=a.selected;history15=[];route15=null;reset27();group27=0;context11(a.sale);if(modal.open)panel11(0);paint14()}
 function supportBlocked59(){if(!window.support59)return false;notice17('Chế độ chỉ xem. Trở về tài khoản của anh để thực hiện thay đổi.',true);return true}
 function supportButton59(t){if(!window.support59&&window.auth59&&supportTargets59(window.auth59).includes(t))return bt('Truy cập tài khoản',"supportEnter59('"+t+"')");return ''}
-modal.addEventListener('cancel',e=>{if(window.support59){e.preventDefault();supportReturn59()}});modal.addEventListener('close',()=>{if(!modal.open){window.support59=null;window.auth59=null}});
+modal.addEventListener('cancel',e=>{if(window.support59){e.preventDefault();supportReturn59()}});modal.addEventListener('close',()=>{if(!modal.open){window.support59=null;scope61();paint14()}});
 document.addEventListener('submit',e=>{if(window.support59){e.preventDefault();e.stopImmediatePropagation();supportBlocked59()}},true);
 document.addEventListener('click',e=>{if(!window.support59)return;let b=e.target.closest?.('button');if(!b||b.closest('aside')||b.classList.contains('support59return')||b.classList.contains('home53'))return;let l=(b.textContent||'').trim();if(/^(?:[＋+]\s*)?(?:Lưu|Xóa|Xoá|Gỡ|Chốt|Thanh toán|Xác nhận|Kích hoạt|Tạm ngưng|Gửi|Từ chối|Phê duyệt|Đổi PIN|Vào việc|Hết việc|Bắt đầu gặp|Kết thúc gặp|Chụp ảnh|Chọn ảnh|Nhập dữ liệu|Khôi phục)/i.test(l)){e.preventDefault();e.stopImmediatePropagation();supportBlocked59()}},true);
 function roleBar48(r,k){return '<div class="rolebar sale55bar"><div class=id14></div><div class=time14></div><button type=button class="settings55'+(k===(r?7:5)?' here11':'')+'" aria-label="Cài đặt" title="Cài đặt" onclick="'+(r?'panel11(7)':'salePanel(5)')+'">'+icon('gear')+'</button>'+supportControls59(r)+'</div>'}
@@ -1460,9 +1468,9 @@ const shiftkey=t=>t===mgr13?'mgr13':key15(t,'supshift11'),rows13=t=>read11(shift
 // Ca làm được nhận diện theo mã tài khoản; user14 chỉ là tài khoản chọn xem, không phải khóa ca chung.
 let selectedWork50=null
 function validWork50(t){return t===mgr13||teams13.includes(t)||index11().includes(t)}
-function workAccount50(){if(validWork50(selectedWork50))return selectedWork50;let t=disk17.getItem('user14');selectedWork50=validWork50(t)?t:home11;return selectedWork50}
+function workAccount50(){if(window.auth59&&[0,1,2].includes(window.auth59.role))return window.auth59.id;if(validWork50(selectedWork50))return selectedWork50;let t=disk17.getItem('user14');selectedWork50=validWork50(t)?t:home11;return selectedWork50}
 function selectWork50(t){if(!validWork50(t))return false;selectedWork50=t;try{disk17.setItem('user14',t)}catch{}return true}
-function clockAccount50(){return modal.open&&$('saleDesk')&&[0,1,2].includes(role)?who13():workAccount50()}
+function clockAccount50(){return modal.open&&$('saleDesk')&&[0,1,2].includes(role)?who13():window.auth59&&[0,1,2].includes(window.auth59.role)?window.auth59.id:workAccount50()}
 function workRows50(t){return validWork50(t)?read11(t.startsWith('SL')?sk11(t):shiftkey(t),[]):[]}
 const busyPunch51=new Set()
 async function attendance51(t,change){
@@ -1565,12 +1573,13 @@ refresh();paint14()
 openBox('Đã hết việc hôm nay','<p>'+esc(person13(t))+' · '+fmtDate(today())+'</p><h1>'+dur(st.net)+'</h1>'+entries([['Công hôm nay',st.net>=policy37(today().slice(0,7)).common.hours*3600000?'1 công · đủ giờ':'Chưa đủ giờ'],['Giờ làm',tm(start)+' – '+tm(s.end)],['Tổng thời gian',dur(st.raw)],['Nghỉ trưa',dur(st.rest)],['Lượt gặp',st.visits.length],['Thời gian gặp khách',dur(st.meet)]])+bt('Về trang chủ','modal.close()','primary'))}
 
 function begin14(){
+if(window.auth59)return resume61(-14);
 openBox('Vào việc hôm nay','<p>Chọn vai trò để xác nhận PIN</p><div class=line13>'+roles.slice(0,3).map((r,i)=>bt(r,'login11('+i+',-14)','primary')).join('')+'</div>')}
 function punch14(id=clockAccount50()){
-if(id!==clockAccount50())return;let a=active14(id);if(!a)return;let expected=!!a.s.visits.find(v=>!v.end);
+if(!window.auth59)return login11(id.startsWith('SL')?0:id===mgr13?2:1,0);if(window.auth59.role===4||id!==clockAccount50())return;let a=active14(id);if(!a)return;let expected=!!a.s.visits.find(v=>!v.end);
 if(id.startsWith('SL'))toggleVisit(id,expected);else toggle13(true,id,$('purpose11')?.value,expected)}
 function paint14(){
-document.querySelectorAll('.id14').forEach(el=>{
+scope61();document.querySelectorAll('.id14').forEach(el=>{
 let desk=!!el.closest('#saleDesk'),id=desk?who13():workAccount50(),a=active14(id),sl=id.startsWith('SL'),p=sl?staff11(id):pro15(id),name=p.name||id
 let manager=supervisor59(id),key=JSON.stringify([id,name,p.area,p.image||'',manager])
 if(el.dataset.k!==key){el.dataset.k=key;el.innerHTML=avatar10(p.image,name)+'<div class=identity60><b class=name60>'+esc(name)+'</b><small class=role60>'+(sl?'NV Kinh doanh · '+esc(id):id===mgr13?'Quản lý kinh doanh vùng':'Giám sát KD · '+esc(id))+'</small><div class=meta60>'+(p.area?'<span class=area60>'+esc(p.area)+'</span>':'')+(manager?'<span class=boss60>Giám sát bởi: <strong>'+esc(manager)+'</strong></span>':'')+'</div></div>'}
@@ -1804,7 +1813,7 @@ $('decision27').onsubmit=async e=>{e.preventDefault();if(role!==(gd?4:2)||p.gd!=
 p.state=v;p.reply=d.reply;p.updated=now13();if(gd&&v===2)p.approved=+d.amount
 p.log.push(p.updated+' · '+(gd?'Giám đốc':person13(mgr13))+' · '+states27[v]+' '+d.reply)
 if(await record18('work27',rows)){if(gd)deskGD27(p.id);else result27(p.id);notice17(states27[v]+' · '+p.title)}}}
-function director27(){openBox('Giám đốc','<form id=gd27><label>PIN Giám đốc<input type=password inputmode=numeric maxlength=6 required></label><p id=error27></p><button class=primary>Mở</button></form>');$('gd27').onsubmit=e=>{e.preventDefault();if(e.target.querySelector('input').value!=='888888')return $('error27').textContent='PIN chưa đúng';role=4;deskGD27()}}
+function director27(){if(window.support59)return;if(window.auth59){if(window.auth59.role===4)return resume61();return}openBox('Giám đốc','<form id=gd27><label>PIN Giám đốc<input type=password inputmode=numeric maxlength=6 required></label><p id=error27></p><button class=primary>Mở</button></form>');$('gd27').onsubmit=e=>{e.preventDefault();if(e.target.querySelector('input').value!=='888888')return $('error27').textContent='PIN chưa đúng';role=4;window.auth59={role:4,id:'GD'};scope61();deskGD27()}}
 function deskGD27(id){
 if(role!==4)return
 let rows=plans27(),a=rows.filter(p=>p.gd),p=a.find(x=>x.id===id)
@@ -3655,5 +3664,17 @@ dialog:not(#dlg)::before{display:none!important}
 .id14 .meta60 .area60+.boss60{border-left:1px solid #cbd5e1;padding-left:7px}
 .id14 .meta60 strong{font-weight:700;display:inline;white-space:normal}
 @media(max-width:620px){#saleDesk.sale55 .sale55bar .id14{flex:1 1 170px;max-width:none}.id14 .meta60{font-size:11px;column-gap:6px}.id14 .meta60 .area60+.boss60{padding-left:6px}}
+</style>
+<style id="scope61css">
+body[data-scope61="0"] [data-role-entry61="1"],body[data-scope61="0"] [data-role-entry61="2"],body[data-scope61="0"] [data-role-entry61="4"],
+body[data-scope61="1"] [data-role-entry61="2"],body[data-scope61="1"] [data-role-entry61="4"],
+body[data-scope61="2"] [data-role-entry61="4"],
+body[data-scope61="4"] [data-role-entry61="0"],body[data-scope61="4"] [data-role-entry61="1"],body[data-scope61="4"] [data-role-entry61="2"],
+body[data-scope61="guest"]>header>.id14,body[data-scope61="guest"]>header>.time14,
+body[data-scope61="4"]>header>.id14,body[data-scope61="4"]>header>.time14,
+body[data-scope61="1"]>nav,body[data-scope61="2"]>nav,body[data-scope61="4"]>nav,
+body[data-scope61="1"]>header>[aria-label="Thông báo"],body[data-scope61="2"]>header>[aria-label="Thông báo"],body[data-scope61="4"]>header>[aria-label="Thông báo"],
+#logout61[hidden]{display:none!important}
+#logout61{font-size:13px;font-weight:600;min-height:40px;background:#fff;color:#526881;border:1px solid #d6dfea}
 </style>
 </html>
