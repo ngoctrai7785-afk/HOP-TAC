@@ -1,4 +1,4 @@
-<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Global Manager · V64</title><meta name="theme-color" content="#174c83"><meta name="apple-mobile-web-app-title" content="Global Manager"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./global-blue-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./global-blue-icon-180.png"><link rel="manifest" href="./global-blue-manifest.webmanifest">
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Global Manager · V65</title><meta name="theme-color" content="#174c83"><meta name="apple-mobile-web-app-title" content="Global Manager"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/png" sizes="32x32" href="./global-blue-icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="./global-blue-icon-180.png"><link rel="manifest" href="./global-blue-manifest.webmanifest">
 <script>
 function moneyNum44(v){
  let s=String(v??'').trim();
@@ -198,9 +198,10 @@ article{display:grid;grid-template-columns:51% 49%;border-radius:19px}.hero,.pre
 @media(prefers-reduced-motion:reduce){#gmIntro49{animation-duration:.01s}#gmIntro49 .gmBar49,#gmIntro49 .gmLogoWrap49,#gmIntro49 .gmBy49{animation:none}#gmIntro49 .gmLogoWrap49::after{display:none}}
 </style><div id="gmIntro49" role="status" aria-label="Global Manager, Developed by Mr. Trai"><div class="gmCenter49"><div class="gmLogoWrap49"><img class="gmLogo49" src="./global-blue-icon-512.png" width="512" height="512" alt=""></div><strong>GLOBAL MANAGER</strong><div class="gmSub49">Smart Business Management</div><div class="gmBar49" aria-hidden="true"></div></div><div class="gmBy49">Developed by Mr. Trai</div></div>
 <style>.gmBrand49{display:flex;align-items:center;gap:7px;flex-shrink:0;color:#08172e;font-weight:800;font-size:12px;letter-spacing:.025em}.gmBrand49 img{width:32px;height:32px;border-radius:8px;display:block}@media(max-width:720px){.gmBrand49 b{display:none}}</style><header id=homeHeader64><div class=homeIdentity64><div class="gmBrand49"><img src="./global-blue-icon-32.png" width="32" height="32" alt="Global Manager"><b>GLOBAL MANAGER</b></div><div class=id14></div></div><div class=time14></div><div class=homeActions63 aria-label="Tài khoản"><button class="staff push primary" data-role-entry61="0" onclick="pin(0)" data-i=user>NV Kinh doanh</button><button class=staff data-role-entry61="1" onclick="pin(1)" data-i=team>Giám sát</button><button class=staff data-role-entry61="2" onclick="pin(2)" data-i=shield>Quản lý KD</button><button class=staff data-role-entry61="4" onclick="director27()">Giám đốc</button><button class=staff data-i=bell aria-label="Thông báo" onclick="pin(0,3)"></button><button class=staff id=logout61 hidden onclick="signOut61()">Đăng xuất</button><button class=staff onclick="lockApp()" aria-label="Khóa" data-i="shield">Khóa</button></div><button id=leave class=push onclick="pin(3)">Thoát trình chiếu</button><div class="staff" id="shiftBar"><button id="elapsed" onclick="pin(0)"></button><button id="visitBtn" onclick="toggleVisit()"></button></div></header>
+<nav id=quick65 aria-label="Chức năng nhanh"><button data-i=user onclick="pin(0,2)">Khách hàng</button><button data-i=pen onclick="pin(0,10)">Đăng ký dùng thử</button><button data-i=doc onclick="pin(0,11)">Hồ sơ hợp đồng</button><button data-i=cal onclick="pin(0,3)">Lịch hẹn</button></nav>
 <main><div class="row intro"><div><h1 id=heading>Bộ công cụ bán hàng</h1><p id=subtitle>Chọn giải pháp để giới thiệu đến khách hàng.</p></div><button class="push staff primary" onclick="showcase(true)" data-i=screen>Trình chiếu</button></div>
 <div class=grid id=cards></div><div class=bottom><span id=date></span><span class="push staff" id=clock></span></div></main>
-<nav><button data-i=user onclick="pin(0,2)">Khách hàng</button><button data-i=pen onclick="pin(0,10)">Đăng ký dùng thử</button><button data-i=doc onclick="pin(0,11)">Hồ sơ hợp đồng</button><button data-i=cal onclick="pin(0,3)">Lịch hẹn</button></nav>
+
 <dialog id=dlg><div class=row><h2 id=titlebar></h2><button class="push soft" onclick="dlg.close()" aria-label="Đóng">✕</button></div><div id=content></div></dialog>
 <script type="text/mekong">
 let blocked17=!db18&&!legacy18
@@ -1429,7 +1430,7 @@ let hidden=menu52Compact(0),buttons='',panels='',groups=[
 ['Thu nhập','chart',[[4,'Doanh số và HĐ','chart'],[7,'Bảng lương','doc'],[17,'Lịch sử nhận lương','time']]]
 ];
 for(let [i,g] of groups.entries()){let [label,ic,items]=g;buttons+='<button type=button class="group52'+(items.some(x=>x[0]===k)?' selected52':'')+'" data-group52="'+i+'" aria-expanded="false" aria-controls="menu52Panel'+i+'" onclick="menu52Open('+i+')">'+icon(ic)+'<span>'+label+'</span><span class=chevron52 aria-hidden=true></span></button>';panels+='<div id="menu52Panel'+i+'" class=panel52 hidden>'+items.map(([page,label,icon])=>menu52Item(0,k,{page,label,icon,pay:page===7})).join('')+'</div>'}
-return '<div class=menu52bar><button type=button class=toggle52 aria-expanded="'+!hidden+'" aria-controls="menu52Options" onclick="menu52Toggle(0)"><span class=hamb52 aria-hidden=true>☰</span><span>Menu</span><span class=chevron52 aria-hidden=true></span></button><div id=menu52Options class="options52'+(hidden?' compact52':'')+'">'+buttons+'</div></div><div class=panels52>'+panels+'</div>'
+return '<div class=menu52bar><div id=menu52Options class=options52 aria-label="Nhóm chức năng">'+buttons+'</div></div><div class=panels52>'+panels+'</div>'
 }
 
 function supMenu56(k){
@@ -1440,7 +1441,7 @@ let hidden=menu52Compact(1),buttons='',panels='',groups=[
 ['Doanh số & lương','chart',[[5,'Doanh số và hợp đồng','chart'],[13,'Bảng lương của đội','doc'],[15,'Lương cá nhân','user'],[16,'Lịch sử nhận lương','time']]]
 ];
 for(let [i,g] of groups.entries()){let [label,ic,items]=g;buttons+='<button type=button class="group52'+(items.some(x=>x[0]===k)?' selected52':'')+'" data-group52="'+i+'" aria-expanded="false" aria-controls="menu52Panel'+i+'" onclick="menu52Open('+i+')">'+icon(ic)+'<span>'+esc(label)+(i===2?'<span id=supPending56 class=sup56badge>'+pending27()+'</span>':'')+'</span><span class=chevron52 aria-hidden=true></span></button>';panels+='<div id="menu52Panel'+i+'" class=panel52 hidden>'+items.map(([page,label,icon])=>menu52Item(1,k,{page,label,icon,pay:page===13,review:page===12})).join('')+'</div>'}
-return '<div class=menu52bar><button type=button class=toggle52 aria-expanded="'+!hidden+'" aria-controls="menu52Options" onclick="menu52Toggle(1)"><span class=hamb52 aria-hidden=true>☰</span><span>Menu</span><span class=chevron52 aria-hidden=true></span></button><div id=menu52Options class="options52'+(hidden?' compact52':'')+'">'+buttons+'</div></div><div class=panels52>'+panels+'</div>'
+return '<div class=menu52bar><div id=menu52Options class=options52 aria-label="Nhóm chức năng">'+buttons+'</div></div><div class=panels52>'+panels+'</div>'
 }
 
 function mgrMenu57(k){
@@ -1451,13 +1452,13 @@ let hidden=menu52Compact(2),buttons='',panels='',groups=[
 ['Kinh doanh & lương','chart',[[3,'Khách hàng','user'],[5,'Doanh số và hợp đồng','chart'],[13,'Bảng lương và thanh toán','doc'],[17,'Lương cá nhân','user']]]
 ];
 for(let [i,g] of groups.entries()){let [label,ic,items]=g;buttons+='<button type=button class="group52'+(items.some(x=>x[0]===k)?' selected52':'')+'" data-group52="'+i+'" aria-expanded="false" aria-controls="menu52Panel'+i+'" onclick="menu52Open('+i+')">'+icon(ic)+'<span>'+esc(label)+(i===2?'<span id=mgrPending57 class=sup56badge>'+pending27()+'</span>':'')+'</span><span class=chevron52 aria-hidden=true></span></button>';panels+='<div id="menu52Panel'+i+'" class=panel52 hidden>'+items.map(([page,label,icon])=>menu52Item(2,k,{page,label,icon,pay:page===13,review:page===6})).join('')+'</div>'}
-return '<div class=menu52bar><button type=button class=toggle52 aria-expanded="'+!hidden+'" aria-controls="menu52Options" onclick="menu52Toggle(2)"><span class=hamb52 aria-hidden=true>☰</span><span>Menu</span><span class=chevron52 aria-hidden=true></span></button><div id=menu52Options class="options52'+(hidden?' compact52':'')+'">'+buttons+'</div></div><div class=panels52>'+panels+'</div>'
+return '<div class=menu52bar><div id=menu52Options class=options52 aria-label="Nhóm chức năng">'+buttons+'</div></div><div class=panels52>'+panels+'</div>'
 }
 function menu48(r,k){return r===0?saleMenu55(k):r===1?supMenu56(k):mgrMenu57(k)}
 function menu52Close(){document.querySelectorAll('#saleDesk .group52').forEach(b=>b.setAttribute('aria-expanded','false'));document.querySelectorAll('#saleDesk .panel52').forEach(p=>p.hidden=true)}
 function menu52Open(i){let b=document.querySelector('#saleDesk [data-group52="'+i+'"]'),p=$('menu52Panel'+i);if(!b||!p)return;let open=p.hidden;menu52Close();if(open){p.hidden=false;b.setAttribute('aria-expanded','true')}}
 function menu52Toggle(r){let o=$('menu52Options'),b=document.querySelector('#saleDesk .toggle52');if(!o||!b)return;let hidden=!o.classList.contains('compact52');menu52Hidden[r]=hidden;o.classList.toggle('compact52',hidden);b.setAttribute('aria-expanded',String(!hidden));if(hidden)menu52Close()}
-function menu52Go(r,k){if(role!==r)return;menu52Close();if(typeof matchMedia==='function'&&matchMedia('(max-width:620px)').matches)menu52Hidden[r]=true;(r?panel11:salePanel)(k)}
+function menu52Go(r,k){if(role!==r)return;menu52Close();(r?panel11:salePanel)(k)}
 function nav13(k){let a=document.querySelector('#saleDesk aside'),p=k,links=links48(role);if(!a)return;a.innerHTML=menu48(role,p);$('desk').querySelector('h2').textContent=links.find(x=>x.page===p)?.label||names13[k-8]||'Điều hành'}
 function desk48(r,k){
 let label=links48(r).find(x=>x.page===k)?.label||(r===1&&k===14?'Lịch và phí NVKD':r===1&&k===11?'Bảng công cá nhân':'Điều hành');
@@ -1944,7 +1945,7 @@ boot18()
 .tot25{padding:0 7px;font-size:12px;gap:6px}.tot25 span{padding-left:6px}}
 </style>
 <style>
-#saleDesk :is(.bar,.sg9,.filter9,.row9,.line13,.filters,.act10,.wrap,.t15,.act16,.counts,.tiles,.strip25,.numbers15),nav{
+#saleDesk :is(.bar,.sg9,.filter9,.row9,.line13,.filters,.act10,.wrap,.t15,.act16,.counts,.tiles,.strip25,.numbers15){
 flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain;min-width:0;max-width:100%;-webkit-overflow-scrolling:touch}
 #saleDesk :is(.bar,.sg9,.filter9,.row9,.line13,.filters,.act10,.wrap,.t15,.act16,.counts,.tiles,.numbers15){display:flex;align-items:center;gap:7px;padding-block:5px;margin-block:6px}
 #saleDesk :is(.bar,.sg9,.filter9,.row9,.line13,.filters,.act10,.wrap,.t15,.act16,.strip25,.numbers15)>*{flex-shrink:0;white-space:nowrap;margin-block:0}
@@ -3711,5 +3712,33 @@ body[data-scope61="guest"] #homeHeader64>.homeIdentity64,body[data-scope61="4"] 
 body[data-scope61="guest"] #homeHeader64>.homeActions63,body[data-scope61="4"] #homeHeader64>.homeActions63{flex:1 1 200px;width:auto}
 }
 @media(max-width:480px){#homeHeader64 .homeActions63>button{font-size:12px;padding:7px 8px}#saleDesk.sale55 .sale55bar>.id14 .av10{width:34px;height:34px}.id14 .meta60{font-size:11px}}
+</style>
+<style id="portrait65css">
+/* Four primary groups remain visible; a tap reveals only the chosen group. */
+#saleDesk.menu52 aside{padding:7px 9px;overflow:visible!important}
+#saleDesk.menu52 .menu52bar{display:block;width:100%;min-width:0}
+#saleDesk.menu52 .options52{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:stretch;width:100%}
+#saleDesk.menu52 .options52 .group52{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-width:0;min-height:64px;padding:7px 16px 7px 7px;font-size:13px;line-height:1.2;text-align:center;background:#ffffff0d;border:1px solid #ffffff22;border-radius:9px;white-space:normal;word-break:normal;overflow-wrap:normal}
+#saleDesk.menu52 .options52 .group52>span:not(.chevron52){display:block;max-width:100%;white-space:normal;word-break:normal;overflow-wrap:normal}
+#saleDesk.menu52 .options52 .group52 svg{width:19px;height:19px}
+#saleDesk.menu52 .options52 .group52>.chevron52{position:absolute;top:12px;right:8px}
+#saleDesk.menu52 .options52 .group52.selected52{background:#ffffff26;border-color:#ffffff62}
+#saleDesk.menu52 .options52 .group52[aria-expanded=true]{background:var(--brand,#2468a6);border-color:#ffffff70}
+#saleDesk.menu52 .panel52:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding-top:7px;margin-top:6px}
+#saleDesk.menu52 .panel52 .navitem52{width:100%;min-width:0;min-height:44px;padding:8px 10px;white-space:normal;word-break:normal;overflow-wrap:normal;background:#ffffff12}
+#saleDesk.menu52 .panel52 .navitem52.active{background:var(--brand,#2468a6)}
+#saleDesk.menu52 .panel52 .navitem52>span{white-space:normal;word-break:normal;overflow-wrap:normal;min-width:0}
+@media(min-width:1050px){#saleDesk.menu52 .options52 .group52{flex-direction:row;min-height:48px;gap:8px}#saleDesk.menu52 .panel52:not([hidden]){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:479px){#saleDesk.menu52 .options52{grid-template-columns:repeat(2,minmax(0,1fr))}#saleDesk.menu52 .options52 .group52{flex-direction:row;justify-content:flex-start;min-height:47px;padding:8px 19px 8px 9px;text-align:left}#saleDesk.menu52 .panel52 .navitem52{padding:8px;font-size:12px}}
+/* Main screen quick-access actions move to the top; no bottom overlay. */
+body>#quick65{position:static;top:auto;bottom:auto;z-index:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:5px;padding:6px 3vw;box-sizing:border-box;width:100%;max-width:100%;overflow:visible!important;border-top:0;border-bottom:1px solid #dfe8f5;box-shadow:none;background:#fff}
+body>#quick65>button{display:flex;align-items:center;justify-content:center;flex-direction:row;gap:6px;min-width:0;min-height:44px;width:100%;padding:6px 5px;border:1px solid #e1e8f1;border-radius:9px;background:#f6f8fc;color:#174c83;font-size:13px;line-height:1.25;text-align:center;white-space:normal;word-break:normal;overflow-wrap:normal}
+body>#quick65>button svg{width:19px;height:19px;flex:0 0 auto}
+body.present>#quick65,body[data-scope61="1"]>#quick65,body[data-scope61="2"]>#quick65,body[data-scope61="4"]>#quick65{display:none!important}
+body>main{padding-bottom:32px}
+#cards .tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:5px;padding:6px}
+#cards .tools button{min-width:0;width:100%;min-height:64px;white-space:normal;word-break:normal;overflow-wrap:normal;text-align:center}
+@media(max-width:700px){body>#quick65>button{flex-direction:column;font-size:12px;min-height:54px}}
+@media(max-width:479px){body>#quick65{grid-template-columns:repeat(2,minmax(0,1fr))}body>#quick65>button{flex-direction:row;min-height:42px}#cards .tools{grid-template-columns:repeat(2,minmax(0,1fr))}#cards .tools button{min-height:53px}}
 </style>
 </html>
