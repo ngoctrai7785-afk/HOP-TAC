@@ -1,0 +1,31 @@
+{
+  "id": "./global-manager-v73-clean.html",
+  "name": "Global Manager V73",
+  "short_name": "Global Manager V73",
+  "lang": "vi",
+  "start_url": "./global-manager-v73-clean.html?build=v73-clean-30s",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#174c83",
+  "theme_color": "#174c83",
+  "icons": [
+    {
+      "src": "./global-blue-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./global-blue-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./global-blue-icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
