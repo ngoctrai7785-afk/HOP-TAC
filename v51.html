@@ -458,9 +458,45 @@ function render8(html){if(role&&$('supInner')){$('supInner').innerHTML='<div cla
 function adminButtons(){return '<div class=pg8>'+profileButton10()+bt('Giao việc cho SL001','planForm()','wide')+bt('Đề xuất lịch · '+data8.plans.filter(r=>r.state==='wait'||r.state==='budget').length+' đang chờ','inbox()','wide')+bt('Lịch công tác · SL001','planning()','wide')+bt('Khách hàng · SL001 · '+data8.alerts.length+' cảnh báo','customers()','wide')+'</div>'}
 const visits8=()=>shifts.flatMap(s=>s.visits).sort((a,b)=>b.start-a.start)
 const normal=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]/g,''),phone8=x=>x.replace(/\D/g,'').replace(/^84(?=\d{9}$)/,'0')
+function visitScope86(){
+let a=window.auth59;if(!a&&!window.support59)return [];
+if(role===0){let t=window.support59?sid:a?.id;return t===sid&&index11().includes(t)?[t]:[]}
+if(![1,2].includes(role))return [];
+return active11().filter(x=>role===2||staff11(x).boss===team12)
+}
+function visitRows86(ids,reader,ymdFn){
+let out=[];for(let x of ids){let rows=reader(x);if(!Array.isArray(rows))continue;
+for(let sh of rows){for(let v of (Array.isArray(sh?.visits)?sh.visits:[])){if(!v||!Number.isFinite(v.start)||!v.name)continue;out.push({x,v,day:ymdFn(v.start)})}}}
+return out.sort((a,b)=>b.v.start-a.v.start)
+}
+function visitPhoto86(v,side){
+let pic=v[side+'Pic'];return typeof pic==='string'&&/^data:image\/(?:jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(pic)?'<img class=visit86photo loading=lazy alt="Ảnh '+(side==='in'?'khi đến':'khi rời')+'" src="'+esc(pic)+'">':''
+}
+function visitCard86(r){
+let {x,v,day}=r,product=Number.isInteger(v.product)&&[0,1].includes(v.product)?prods[v.product]:'Chưa chọn sản phẩm';
+let proof=['in','out'].map(side=>{let pic=visitPhoto86(v,side),gps=visitMapLink68(v[side+'GPS']);return pic||gps?'<div class=visit86proof><span>'+ (side==='in'?'Khi đến':'Khi rời')+'</span>'+pic+(gps||'')+'</div>':''}).join('');
+return '<article class=visit86card><div class=visit86head><div><b>'+esc(v.name)+'</b><small>'+esc(staff11(x).name)+' · '+esc(x)+'</small></div><span class="pill '+(!v.end?'ok':'')+'">'+(v.end?'Đã kết thúc':'Đang gặp')+'</span></div><div class=visit86info>'+esc(product)+' · '+pretty(day)+'<br>'+tm(v.start)+' – '+(v.end?tm(v.end):'Đang gặp')+'<br><strong>'+esc(v.result||(v.end?'Chưa ghi nhận kết quả':'Đang tiếp xúc'))+'</strong></div>'+(proof?'<div class=visit86proofs>'+proof+'</div>':'')+'</article>'
+}
+function visitTabs86(tab){
+return '<div class=sg9>'+bt('Khách đã gặp','customerVisits86()',tab===0?'sel9':'')+bt('Hồ sơ khách hàng',role?"panel11(3,'profiles86')":'customers()',tab===1?'sel9':'')+'</div>'
+}
+function customerVisits86(filter=''){
+let ids=visitScope86();if(!ids.includes(filter))filter='';
+render8(visitTabs86(0)+'<div class=visit86filters>'+(role?'<label>Nhân viên<select id=visitWho86><option value="">Tất cả NVKD</option>'+ids.map(x=>'<option value="'+esc(x)+'" '+(x===filter?'selected':'')+'>'+esc(staff11(x).name)+' · '+esc(x)+'</option>').join('')+'</select></label>':'')+'<label>Tên khách<input id=visitQuery86 placeholder="Tìm tên khách"></label><label>Ngày gặp<input type=date id=visitDay86></label></div><div class=visit86summary><b id=visitTotal86></b>'+bt('Cập nhật','gm77Kick(true);drawVisits86()','soft')+'</div><div id=visitList86 class=visit86list></div><button type=button class=soft id=visitMore86 hidden>Xem thêm</button>');
+let list=$('visitList86');list.visitLimit86=40;for(let id of ['visitWho86','visitQuery86','visitDay86'])if($(id))$(id).oninput=()=>{list.visitLimit86=40;drawVisits86()};$('visitMore86').onclick=()=>{list.visitLimit86+=40;drawVisits86()};drawVisits86()
+}
+function drawVisits86(){
+let list=$('visitList86');if(!list)return;let ids=visitScope86(),who=$('visitWho86')?.value||'',q=normal($('visitQuery86')?.value||''),day=$('visitDay86')?.value||'';
+if(who)ids=ids.filter(x=>x===who);
+let rows=visitRows86(ids,x=>read11(sk11(x),[]),ymd).filter(r=>(!day||r.day===day)&&(!q||normal(String(r.v.name)).includes(q))),limit=list.visitLimit86||40;
+$('visitTotal86').textContent=rows.length+' lượt gặp';
+list.innerHTML=rows.slice(0,limit).map(visitCard86).join('')||'<div class=box13>Chưa có lượt gặp phù hợp.</div>';
+$('visitMore86').hidden=rows.length<=limit
+}
+
 function customers(){
 let counts=['Tất cả','Đã đăng ký','Dùng thử','Đã liên hệ'],chosen=0
-render8(top32('Khách hàng')+`${!role?bt('＋ Thêm khách hàng','clientForm()','primary'):''}${role?'<span id=who32></span>':''}<input placeholder="Tên, điện thoại, địa chỉ" id=q8><select id=prod8><option value="">Tất cả sản phẩm</option>${opt8(-1,prods)}</select><select id=period8><option>Tất cả thời gian</option><option>Ngày</option><option>Tháng</option><option>Năm</option><option>Khoảng ngày</option></select><span id=dates8></span></div><div id=warn8></div><div id=counts8 class=counts></div><div style="overflow:auto;border-radius:12px"><table><thead><tr><th>Khách hàng</th><th>Sản phẩm</th><th>Trạng thái</th><th>Từ ngày</th><th>Đến ngày</th><th>Còn lại</th><th>Hợp đồng</th></tr></thead><tbody id=rows8></tbody></table></div><p id=empty8></p><small>Lọc theo ngày liên hệ đầu tiên. Bấm tên để xem hồ sơ.</small>`)
+render8(visitTabs86(1)+top32('Khách hàng')+`${!role?bt('＋ Thêm khách hàng','clientForm()','primary'):''}${role?'<span id=who32></span>':''}<input placeholder="Tên, điện thoại, địa chỉ" id=q8><select id=prod8><option value="">Tất cả sản phẩm</option>${opt8(-1,prods)}</select><select id=period8><option>Tất cả thời gian</option><option>Ngày</option><option>Tháng</option><option>Năm</option><option>Khoảng ngày</option></select><span id=dates8></span></div><div id=warn8></div><div id=counts8 class=counts></div><div style="overflow:auto;border-radius:12px"><table><thead><tr><th>Khách hàng</th><th>Sản phẩm</th><th>Trạng thái</th><th>Từ ngày</th><th>Đến ngày</th><th>Còn lại</th><th>Hợp đồng</th></tr></thead><tbody id=rows8></tbody></table></div><p id=empty8></p><small>Lọc theo ngày liên hệ đầu tiên. Bấm tên để xem hồ sơ.</small>`)
 if(role&&$('person11')){let sel=$('person11');$('who32').append(sel);$('picker11').replaceChildren();for(let o of sel.options)o.textContent=staff11(o.value).name+' · '+o.value}
 if(data8.alerts.length)$('warn8').innerHTML='<details class=hint><summary>Cảnh báo trùng · '+data8.alerts.length+'</summary>'+data8.alerts.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>'
 function draw(){let q=normal($('q8').value),pr=$('prod8').value,u=$('from8')?.value||'',z=$('to8')?.value||u
@@ -1050,9 +1086,9 @@ from31=false;let mgr=role===2,items=nav11.slice(0,8);if(mgr){items[1]='Quản l�
 if(!active11().includes(selected11))selected11=active11()[0]||'SL000'
 context11(selected11)
 openBox('Điều hành',desk48(role,navPage));
-if(k===4){$('picker11').insertAdjacentHTML('beforebegin',tabs27());if(!msg)return hub27()}if(mgr&&k===7){settings15();$('supInner').insertAdjacentHTML('beforeend',qrPanel41());initQR41();return;}if(!mgr&&[2,3,4].includes(k)&&!active11().length){$('supInner').innerHTML=(k===2?bt('Bảng công cá nhân','supTime11()'):'')+'<div class=box13>Chưa có NVKD đã kích hoạt.</div>';return}if(k===12){reset27();return review27()}if(k>=8)return view13(k);if([2,3,4].includes(k)){
+if(k===4){$('picker11').insertAdjacentHTML('beforebegin',tabs27());if(!msg)return hub27()}if(mgr&&k===7){settings15();$('supInner').insertAdjacentHTML('beforeend',qrPanel41());initQR41();return;}if(!mgr&&[2,3,4].includes(k)&&!active11().length){$('supInner').innerHTML=(k===2?bt('Bảng công cá nhân','supTime11()'):'')+'<div class=box13>Chưa có NVKD đã kích hoạt.</div>';return}if(k===12){reset27();return review27()}if(k>=8)return view13(k);if(k===3&&msg!=='profiles86')return customerVisits86(msg==='one86'?selected11:'');if([2,3,4].includes(k)){
 $('picker11').innerHTML='<div class=bar><b>Xem theo nhân viên</b><select class=choice11 id=person11>'+(k===2?(mgr?[mgr13,...teams13]:[team12]).map(t=>'<option value="'+t+'">'+esc(pro15(t).name)+' · Bảng công cá nhân</option>').join(''):'')+active11().map(x=>'<option value="'+x+'" '+(x===selected11?'selected':'')+'>'+boss11(x)+' / '+x+' · '+esc(staff11(x).name)+'</option>').join('')+'</select></div>'
-$('person11').onchange=e=>{if(e.target.value===mgr13)return view13(11);if(e.target.value.startsWith('SUP'))return personalTime48(e.target.value);selected11=e.target.value;panel11(k,k===4?"sale":"")}}
+$('person11').onchange=e=>{if(e.target.value===mgr13)return view13(11);if(e.target.value.startsWith('SUP'))return personalTime48(e.target.value);selected11=e.target.value;panel11(k,k===4?"sale":k===3?'profiles86':'')}}
 if(k===0){if(mgr)mgrOverview57();else supOverview56();return}
 if(k===1)staffList11(msg)
 if(k===2){if(mgr&&!active11().length)return view13(11);$('supInner').innerHTML='<div id=inside></div>';calendarView(today(),false)}
@@ -1061,7 +1097,7 @@ if(k===4)planning()
 if(k===5)sales11()
 if(k===6){if(mgr)review27();else reports11()}
 if(k===7){personal11();$('supInner').insertAdjacentHTML('beforeend',qrPanel41());initQR41()}}
-function choose11(x,k){if(!active11().includes(x))return;selected11=x;panel11(k,k===4?'sale':'')}
+function choose11(x,k){if(!active11().includes(x))return;selected11=x;panel11(k,k===4?'sale':k===3?'one86':'')}
 function snapshot11(x,d=today(),month=false){let obj=read11(dk11(x),{clients:[],plans:[]}),a=read11(sk11(x),[]),s=a.find(t=>!t.end),st=stats(0,d,month,a),period=month?d.slice(0,7):d
 let clients=obj.clients.filter(c=>(c.start||c.date).startsWith(period)),contracts=approved33(x,period)
 return {x,name:staff11(x).name,hours:st.net,visits:st.visits.length,active:s?1:0,meeting:s?.visits.some(v=>!v.end)?1:0,trial:clients.filter(c=>c.stage===1).length,signed:contracts.length,ds:contracts.reduce((a,c)=>a+(+c.value||0),0),pending:obj.plans.filter(r=>r.state===(role===1?'wait':'budget')||(role===2&&staff11(x).boss==='Mekong'&&r.state==='wait')).length,plans:obj.plans.filter(r=>r.state!=='draft')}}
@@ -1073,11 +1109,11 @@ let ids=active11(),month=today().slice(0,7),a=ids.map(x=>snapshot11(x)),m=ids.ma
 let status=r=>r.meeting?'Đang gặp khách':r.active?'Đang làm việc':r.hours?'Đã kết thúc':'Chưa vào việc';
 let metrics=[
 ['NVKD đang làm việc',sum(a,'active')+' / '+ids.length,'panel11(1)','team'],
-['Lượt gặp của đội hôm nay',sum(a,'visits')+' lượt','panel11(1)','user'],
+['Lượt gặp của đội hôm nay',sum(a,'visits')+' lượt','panel11(3)','user'],
 ['Doanh số đội tháng này',money8(sum(m,'ds')),'panel11(5)','chart'],
 [rec.snap?'Thu nhập cá nhân đã chốt':'Thu nhập cá nhân tạm tính',money8(pay.total),'open36(team12)','doc']
 ];
-$('supInner').innerHTML='<div class="sale55dash sup56dash"><div class=sale55title><h2>Công việc hôm nay</h2><span>'+pretty(today())+'</span></div><div class=sale55metrics>'+metrics.map(([l,v,fn,ic])=>bt('<span class=sale55metricicon>'+icon(ic)+'</span><span>'+l+'<b>'+v+'</b></span>',fn,'sale55metric')).join('')+'</div><div class=sup56tasks>'+bt('Chờ duyệt <b>'+waiting+'</b>','panel11(12)',waiting?'primary':'soft')+bt('Kế hoạch được giao <b>'+assigned+'</b>','panel11(4)','soft')+'</div><div class=sup56heading><h3>Hoạt động của đội</h3>'+bt('Xem NVKD','panel11(1)')+'</div><div class=sup56members>'+a.map(r=>{let p=staff11(r.x);return '<article class=sup56member><div class=sup56person>'+avatar10(p.image,r.name)+'<div><b>'+esc(r.name)+'</b><small>'+esc(r.x)+' · '+esc(p.area||'')+'</small></div><span class="sup56state '+(r.active?'live56':'')+'">'+status(r)+'</span></div><div class=sup56numbers><span>Giờ công <b>'+dur(r.hours)+'</b></span><span>Lượt gặp <b>'+r.visits+'</b></span></div>'+bt('Bảng công', "choose11('"+r.x+"',2)",'soft')+'</article>'}).join('')+(a.length?'':'<div class=box13>Chưa có NVKD đã kích hoạt.</div>')+'</div></div>'
+$('supInner').innerHTML='<div class="sale55dash sup56dash"><div class=sale55title><h2>Công việc hôm nay</h2><span>'+pretty(today())+'</span></div><div class=sale55metrics>'+metrics.map(([l,v,fn,ic])=>bt('<span class=sale55metricicon>'+icon(ic)+'</span><span>'+l+'<b>'+v+'</b></span>',fn,'sale55metric')).join('')+'</div><div class=sup56tasks>'+bt('Chờ duyệt <b>'+waiting+'</b>','panel11(12)',waiting?'primary':'soft')+bt('Kế hoạch được giao <b>'+assigned+'</b>','panel11(4)','soft')+'</div><div class=sup56heading><h3>Hoạt động của đội</h3>'+bt('Xem NVKD','panel11(1)')+'</div><div class=sup56members>'+a.map(r=>{let p=staff11(r.x);return '<article class=sup56member><div class=sup56person>'+avatar10(p.image,r.name)+'<div><b>'+esc(r.name)+'</b><small>'+esc(r.x)+' · '+esc(p.area||'')+'</small></div><span class="sup56state '+(r.active?'live56':'')+'">'+status(r)+'</span></div><div class=sup56numbers><span>Giờ công <b>'+dur(r.hours)+'</b></span><span>Lượt gặp <b>'+r.visits+'</b></span></div>'+'<div class=sup56actions>'+bt('Khách đã gặp',"choose11('"+r.x+"',3)",'primary')+bt('Bảng công', "choose11('"+r.x+"',2)",'soft')+'</div></article>'}).join('')+(a.length?'':'<div class=box13>Chưa có NVKD đã kích hoạt.</div>')+'</div></div>'
 }
 
 function mgrOverview57(){
@@ -1391,7 +1427,7 @@ let query33='',area33=''
 function staffList11(msg='',m=today().slice(0,7)){
 let ids=role===2?list11().filter(x=>staff11(x).boss===mgr13):list11(),areas=[...new Set(ids.map(x=>staff11(x).area).filter(Boolean))],li=ids.filter(x=>(!area33||staff11(x).area===area33)&&normal(x+' '+staff11(x).name).includes(normal(query33)))
 let h=top32(role===2?'NVKD trực thuộc Quản lý':'Quản lý NVKD')+'<input id=q33 placeholder="Tìm tên hoặc mã" style="width:145px"><select id=a33><option value="">Tất cả khu vực</option>'+areas.map(a=>'<option>'+esc(a)+'</option>').join('')+'</select><input type=month id=m33 value="'+m+'">'+bt('＋ Thêm NVKD','settings10(true)','primary')+(role===2?bt('Chuyển đội NVKD',"move15('Mekong')"):'')+'</div>'
-if([1,2].includes(role)){$('supInner').innerHTML=h+(msg?'<p>'+esc(msg)+'</p>':'')+'<div class=summary16>'+li.length+' NVKD · Giá trị HĐ đã duyệt '+money8(sum(li.filter(x=>!staff11(x).pending).flatMap(x=>approved33(x,m)),'v'))+'</div><div class=sup56members>'+li.map(x=>{let p=staff11(x),a=p.pending?[]:approved33(x,m),on=read11(sk11(x),[]).some(s=>!s.end);return '<article class=sup56member><div class=sup56person>'+avatar10(p.image,p.name)+'<div><b>'+esc(p.name)+'</b><small>'+esc(x)+' · '+esc(p.area||'')+'</small></div><span class="sup56state '+(on?'live56':'')+'">'+(p.pending?'Chờ duyệt':on?'Đang làm việc':'Không hoạt động')+'</span></div><div class=sup56numbers><span>HĐ đã duyệt <b>'+a.length+'</b></span><span>Doanh số <b>'+money8(sum(a,'v'))+'</b></span></div><div class=sup56actions>'+bt('Hồ sơ',"edit11('"+x+"')")+bt('PIN',"pinHelp11('"+x+"')")+(p.pending?(role===2?bt('Kích hoạt',"approve11('"+x+"')",'primary'):''):bt('Chi tiết',"detail13('"+x+"')",'primary'))+'</div></article>'}).join('')+(li.length?'':'<div class=box13>Chưa có NVKD phù hợp.</div>')+'</div>'}
+if([1,2].includes(role)){$('supInner').innerHTML=h+(msg?'<p>'+esc(msg)+'</p>':'')+'<div class=summary16>'+li.length+' NVKD · Giá trị HĐ đã duyệt '+money8(sum(li.filter(x=>!staff11(x).pending).flatMap(x=>approved33(x,m)),'v'))+'</div><div class=sup56members>'+li.map(x=>{let p=staff11(x),a=p.pending?[]:approved33(x,m),on=read11(sk11(x),[]).some(s=>!s.end);return '<article class=sup56member><div class=sup56person>'+avatar10(p.image,p.name)+'<div><b>'+esc(p.name)+'</b><small>'+esc(x)+' · '+esc(p.area||'')+'</small></div><span class="sup56state '+(on?'live56':'')+'">'+(p.pending?'Chờ duyệt':on?'Đang làm việc':'Không hoạt động')+'</span></div><div class=sup56numbers><span>HĐ đã duyệt <b>'+a.length+'</b></span><span>Doanh số <b>'+money8(sum(a,'v'))+'</b></span></div><div class=sup56actions>'+bt('Hồ sơ',"edit11('"+x+"')")+bt('PIN',"pinHelp11('"+x+"')")+(p.pending?(role===2?bt('Kích hoạt',"approve11('"+x+"')",'primary'):''):bt('Khách đã gặp',"choose11('"+x+"',3)",'primary')+bt('Chi tiết',"detail13('"+x+"')",'soft'))+'</div></article>'}).join('')+(li.length?'':'<div class=box13>Chưa có NVKD phù hợp.</div>')+'</div>'}
 else $('supInner').innerHTML=h+(msg?'<p>'+esc(msg)+'</p>':'')+'<div class=summary16>'+li.length+' NVKD · Giá trị HĐ đã duyệt '+money8(sum(li.filter(x=>!staff11(x).pending).flatMap(x=>approved33(x,m)),'v'))+'</div><div class=table16>'+table11(['NVKD','Khu vực','HĐ','Doanh số','Trạng thái','Thao tác'],li.map(x=>{
 let p=staff11(x),a=p.pending?[]:approved33(x,m),on=read11(sk11(x),[]).some(s=>!s.end)
 return ['<div class=who16>'+avatar10(p.image,p.name)+'<div><b>'+esc(p.name)+'</b><small>'+x+' · '+boss11(x)+'</small></div></div>',esc(p.area),a.length,money8(sum(a,'v')),'<span class="'+(on?'ok16':'off16')+'">'+(p.pending?'Chờ duyệt':on?'Hoạt động':'Không hoạt động')+'</span>','<div class=act16>'+bt('Hồ sơ',"edit11('"+x+"')")+bt('PIN',"pinHelp11('"+x+"')")+(p.pending?(role===2?bt('Kích hoạt',"approve11('"+x+"')"):''):bt('Khách hàng',"choose11('"+x+"',3)")+bt('Bảng công',"choose11('"+x+"',2)")+bt('Lịch / phí',"choose11('"+x+"',4);inbox()")+bt('Doanh số',"panel11(5);sales11('"+m+"','','"+x+"')",'primary'))+'</div>']}))+'</div>'+(role===2?'<p>Danh sách chỉ gồm NVKD do Quản lý trực tiếp phụ trách. Nhân viên thuộc SUP: mở Quản lý SUP → Xem đội.</p>':'')+(!li.length?'<div class=box13>Chưa có NVKD phù hợp.</div>':'')
@@ -2280,7 +2316,7 @@ async function gm79BeforeStart(t){
 function gm79RefreshAttendance(k){
  if(!gm79AttendanceKey(k))return;
  if(k===sk11(sid)){shifts=read11(k,[]);refresh()}
- paint14();clock13();
+ paint14();clock13();if($('visitList86'))drawVisits86();
 }
 function gm77Profile(k){return /^(sup\.11(?:\.\d+)?|manager15|5s\.demo\.profile\.SL\d+)$/.test(k)}
 function gm77Projection(k,raw){
@@ -2408,6 +2444,8 @@ tx.oncomplete=()=>{
 if(typeof refresh31!=='function')return
 if(keys.includes(sk11(sid))){shifts=read11(sk11(sid),[]);refresh()}
 paint14();if(!modal.open)return
+if($('visitList86')&&keys.some(k=>gm79AttendanceKey(k))){drawVisits86();return}
+if($('rows8')&&keys.includes(db8)&&!$('cf8')){data8=read8();$('q8')?.dispatchEvent(new Event('input'));return}
 teams13.splice(0,teams13.length,...read11('teams15',teams13))
 if(role===4&&$('director27')&&!$('decision27')&&!$('director27').querySelector('details'))return deskGD27()
 if(role===0&&$('salaryMonth45')&&keys.some(k=>k.startsWith('salaryPaid45.')||k.startsWith('close35.'))){let tab=[...$('inside').querySelectorAll('.sg9 button')].findIndex(x=>x.classList.contains('sel9'));return salaryHub45($('salaryMonth45').value,Math.max(0,tab))}
@@ -4483,4 +4521,15 @@ body.present #homeHeader64>.homeSession66,body.present #homeHeader64>.homeToolba
 #visitForm details{border:1px solid #e1e8f1;border-radius:10px;padding:10px}
 #visitForm details[open] summary{margin-bottom:10px}
 #visitForm #loc svg{width:16px;height:16px;vertical-align:middle}
+</style><style id=visit86css>
+.visit86filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.visit86filters label{display:grid;gap:5px;margin:0;font-size:13px}.visit86filters input,.visit86filters select{min-width:0;width:100%;box-sizing:border-box}
+.visit86summary,.visit86head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.visit86summary{margin:10px 0}.visit86list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+.visit86card{background:#fff;border:1px solid #dce5ed;border-radius:13px;padding:13px;min-width:0}
+.visit86head b{font-size:16px;overflow-wrap:anywhere}.visit86head small{display:block;color:#62748b;margin-top:3px}
+.visit86head .pill{flex-shrink:0}.visit86info{margin-top:9px;line-height:1.6;font-size:13px;color:#39516a}
+.visit86proofs{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}.visit86proof{min-width:0;flex:1 1 115px;display:grid;gap:5px;font-size:12px;align-content:start}
+.visit86photo{width:100%;max-height:210px;border-radius:8px;object-fit:contain;background:#edf1f6}.visit86proof a{font-size:13px;overflow-wrap:anywhere}
+#visitMore86{margin:12px auto;display:block}#visitMore86[hidden]{display:none!important}
 </style></html>
