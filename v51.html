@@ -340,10 +340,11 @@ function editVisit(v,out,owner,shiftStart,fromDesk){
 let side=out?'out':'in',draft={},legacy=out&&(!v.name||/^Khách \d+$/.test(v.name)),clientNames=[...new Set((data8.clients||[]).map(c=>c.name).filter(Boolean))];
 let evidence='<div class="visit85evidence"><label class="visit85camera">Ảnh '+(out?'khi rời khách':'tại điểm gặp')+(out?'':' *')+'<input id=camera type=file accept="image/*" capture=environment></label><div id=photo85 aria-live=polite></div><button type=button id=loc class=soft> Lấy vị trí GPS'+(out?'':' *')+'</button><div id=geo aria-live=polite></div></div>';
 let outcome=['Chưa gặp chủ','Đã giới thiệu','Đã Demo','Đã xem','Hẹn gặp lại','Đồng ý trải nghiệm','Đồng ý ký hợp đồng','Đã ký hợp đồng','Từ chối'];
-openBox(out?'Kết thúc gặp khách':'Bắt đầu gặp khách','<form id=visitForm class="visit85" autocomplete="off">'+
+openBox(out?'Kết thúc gặp khách':'Bắt đầu gặp khách','<div class=visit87sync>'+syncButton71()+'<div id=visitSync87 role=status aria-live=polite></div></div><form id=visitForm class="visit85" autocomplete="off">'+
 (out?'<div class=visit85who><b>'+esc(v.name||'Khách hàng')+'</b><small>Bắt đầu lúc '+tm(v.start)+'</small></div>':'')+
 (!out||legacy?'<label>Tên quán / khách hàng *<input id=cname maxlength=100 required list=known85 placeholder="Nhập hoặc chọn tên" value="'+esc(legacy?'':'')+'"><datalist id=known85>'+clientNames.map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist></label>':'')+
 (!out||![0,1].includes(v.product)?'<label>Sản phẩm *<select id=productChoice required><option value="">Chọn sản phẩm</option><option value="0">5S Smart F&B</option><option value="1">5S Đặt Nhanh · NPP</option></select></label>':'')+
+'<label>Nội dung / ghi chú<textarea id=visitNote87 maxlength=1000 rows=3 placeholder="Nhập nội dung trao đổi, yêu cầu của khách…">'+esc(v?.note||'')+'</textarea></label>'+
 (out?'<label>Kết quả gặp khách *<select id=outcome required><option value="">Chọn kết quả</option>'+outcome.map(x=>'<option '+(x===v.result?'selected':'')+'>'+x+'</option>').join('')+'</select></label><details><summary>Ảnh và vị trí khi rời (nếu cần)</summary>'+evidence+'</details>':evidence)+
 '<p id=visitErr85 role=alert></p><button class=primary id=okvisit type=submit>'+(out?'Lưu và kết thúc':'Xác nhận gặp khách')+'</button>'+
 (out?'<button type=button class=soft id=visitClient55>Lưu và mở hồ sơ khách hàng</button>':'')+'</form>');
@@ -357,15 +358,17 @@ $('camera').onchange=async e=>{let f=e.target.files[0];if(!f)return;photoBusy=tr
 async function submitVisit85(openClient){if(busy||photoBusy||!form.reportValidity())return;err.textContent='';let name=$('cname'),prod=$('productChoice'),result=$('outcome'),patch={...draft};
 if(name){patch.name=name.value.trim();if(!patch.name)return fail('Nhập tên khách hàng.')}
 if(prod){if(prod.value==='')return fail('Chọn sản phẩm.');patch.product=Number(prod.value)}
+let note=$('visitNote87').value.trim();if(!out||note!==String(v?.note||''))patch.note=note;
 if(out){patch.result=result.value;if(!patch.result)return fail('Chọn kết quả gặp khách.')}
 else{if(!patch.inPic)return fail('Chụp ảnh tại điểm gặp.');if(!patch.inGPS)return fail('Bấm Lấy vị trí GPS.')}
 busy=true;lock();let now=Date.now();try{let rows=await attendance51(owner,rows=>commitVisit85(rows,shiftStart,v?.start,patch,out,now));if(!rows){if(form.isConnected)fail('Ca hoặc lượt gặp đã thay đổi. Trở về và kiểm tra lại.');return}
 if(sid===owner){shifts=rows;refresh()}paint14();
 if(!form.isConnected||window.auth59?.id!==owner)return;
 if(openClient&&out){salePanel(2);clientForm('',v.start)}else if(fromDesk)salePanel(0);else modal.close()
-notice17(out?'Đã lưu kết quả gặp khách':'Đã bắt đầu gặp khách')
+if(!gm77Session||!gm77Key)gm80Resume(true);syncPaint71();
+notice17((out?'Đã lưu kết quả gặp khách':'Đã bắt đầu gặp khách')+(!navigator.onLine?' · Chờ Internet để gửi':!gm77Session||!gm77Key?' · Lưu trên máy, chờ kết nối kho':' · Tự đồng bộ'))
 }finally{busy=false;lock()}}
-form.onsubmit=e=>{e.preventDefault();submitVisit85(false)};if(client)client.onclick=()=>submitVisit85(true);if(!out)loc.onclick()
+form.onsubmit=e=>{e.preventDefault();submitVisit85(false)};if(client)client.onclick=()=>submitVisit85(true);syncPaint71();gm80Resume(false);if(!out)loc.onclick()
 }
 function records(id){if(!id)return shifts;let d=new Date();d.setHours(7+id%2,30,0,0);let t=d.getTime()-86400000;return [{start:t,end:t+32400000,visits:[{start:t+1200000,end:t+2400000+id*600000,name:'Điểm mẫu '+id,result:'Đã Demo'}]}]}
 function stats(id,day,month=false,source=records(id)){let d=new Date((month?day.slice(0,7)+'-01':day)+'T00:00:00'),from=+d;if(month)d.setMonth(d.getMonth()+1);else d.setDate(d.getDate()+1);let until=+d,n=Date.now(),a={raw:0,rest:0,net:0,meet:0,visits:[],list:[]}
@@ -431,7 +434,7 @@ el.innerHTML=`<section class=sheet><div class="row topline"><button type=button 
 <table><thead><tr><th>Kết quả</th><th>F&B</th><th>NPP</th></tr></thead><tbody>${['Đã ký hợp đồng','Dùng thử','Đã xem / Demo','Khác','Tổng khách'].map((l,i)=>'<tr><td>'+l+'</td>'+peopleCount.map(arr=>'<td>'+(i===4?arr.reduce((x,y)=>x+y):arr[i])+'</td>').join('')+'</tr>').join('')}</tbody></table>
 <div class=quiet>${unknown?unknown+' lượt cũ chưa phân loại sản phẩm. ':''}${demo?'Dữ liệu minh họa riêng, không cộng vào bảng công trên máy.':'Cùng tên trong một nhóm được tính một lần mỗi ngày theo kết quả cao nhất. Hợp đồng chỉ tính khi đã ký.'}</div>
 ${!demo&&!id&&!role&&day<=today()&&!a.list.length?'<button id=dayoff class=soft>'+(a.state==='off'?'Gỡ đánh dấu nghỉ':'Đánh dấu ngày nghỉ')+'</button>':''}
-${!demo&&a.visits.length?'<details class=proof67><summary>Ảnh & vị trí · '+a.visits.length+' lượt gặp</summary>'+a.visits.map(v=>'<div class=entry><b>'+esc(v.name)+'</b> · '+esc(v.result||'Chưa có kết quả')+'<p>'+tm(v.start)+' → '+(v.end?tm(v.end):'đang gặp')+'</p><div class=proof67grid>'+['in','out'].map(k=>'<section class=proof67point><b>'+(k==='in'?'Khi đến':'Khi rời')+'</b><p>'+(v[k+'GPS']?(visitMapLink68(v[k+'GPS'])||'GPS: '+esc(v[k+'GPS'])):'Chưa ghi vị trí')+'</p>'+(v[k+'Pic']?'<img class=proof loading=lazy alt="Ảnh '+(k==='in'?'khi đến':'khi rời')+'" src="'+esc(v[k+'Pic'])+'">':'<small>Chưa có ảnh</small>')+'</section>').join('')+'</div></div>').join('')+'</details>':''}
+${!demo&&a.visits.length?'<details class=proof67><summary>Ảnh & vị trí · '+a.visits.length+' lượt gặp</summary>'+a.visits.map(v=>'<div class=entry><b>'+esc(v.name)+'</b> · '+esc(v.result||'Chưa có kết quả')+'<p>'+tm(v.start)+' → '+(v.end?tm(v.end):'đang gặp')+'</p>'+visitNote87(v)+'<div class=proof67grid>'+['in','out'].map(k=>'<section class=proof67point><b>'+(k==='in'?'Khi đến':'Khi rời')+'</b><p>'+(v[k+'GPS']?(visitMapLink68(v[k+'GPS'])||'GPS: '+esc(v[k+'GPS'])):'Chưa ghi vị trí')+'</p>'+(v[k+'Pic']?'<img class=proof loading=lazy alt="Ảnh '+(k==='in'?'khi đến':'khi rời')+'" src="'+esc(v[k+'Pic'])+'">':'<small>Chưa có ảnh</small>')+'</section>').join('')+'</div></div>').join('')+'</details>':''}
 </div></div></section>`
 const go=x=>calendarView(x,demo,id),move=(y,m)=>{let d=new Date(y,m-1,1);d.setDate(Math.min(num,new Date(y,m,0).getDate()));go(ymd(d))}
 $('selMonth').onchange=e=>move(year,+e.target.value);$('selYear').onchange=e=>move(+e.target.value,month);$('prevMo').onclick=()=>move(year,month-1);$('nextMo').onclick=()=>move(year,month+1)
@@ -472,10 +475,11 @@ return out.sort((a,b)=>b.v.start-a.v.start)
 function visitPhoto86(v,side){
 let pic=v[side+'Pic'];return typeof pic==='string'&&/^data:image\/(?:jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(pic)?'<img class=visit86photo loading=lazy alt="Ảnh '+(side==='in'?'khi đến':'khi rời')+'" src="'+esc(pic)+'">':''
 }
+function visitNote87(v){return typeof v?.note==='string'&&v.note.trim()?'<div class=visit87note><b>Nội dung / ghi chú</b><div>'+esc(v.note)+'</div></div>':''}
 function visitCard86(r){
 let {x,v,day}=r,product=Number.isInteger(v.product)&&[0,1].includes(v.product)?prods[v.product]:'Chưa chọn sản phẩm';
 let proof=['in','out'].map(side=>{let pic=visitPhoto86(v,side),gps=visitMapLink68(v[side+'GPS']);return pic||gps?'<div class=visit86proof><span>'+ (side==='in'?'Khi đến':'Khi rời')+'</span>'+pic+(gps||'')+'</div>':''}).join('');
-return '<article class=visit86card><div class=visit86head><div><b>'+esc(v.name)+'</b><small>'+esc(staff11(x).name)+' · '+esc(x)+'</small></div><span class="pill '+(!v.end?'ok':'')+'">'+(v.end?'Đã kết thúc':'Đang gặp')+'</span></div><div class=visit86info>'+esc(product)+' · '+pretty(day)+'<br>'+tm(v.start)+' – '+(v.end?tm(v.end):'Đang gặp')+'<br><strong>'+esc(v.result||(v.end?'Chưa ghi nhận kết quả':'Đang tiếp xúc'))+'</strong></div>'+(proof?'<div class=visit86proofs>'+proof+'</div>':'')+'</article>'
+return '<article class=visit86card><div class=visit86head><div><b>'+esc(v.name)+'</b><small>'+esc(staff11(x).name)+' · '+esc(x)+'</small></div><span class="pill '+(!v.end?'ok':'')+'">'+(v.end?'Đã kết thúc':'Đang gặp')+'</span></div><div class=visit86info>'+esc(product)+' · '+pretty(day)+'<br>'+tm(v.start)+' – '+(v.end?tm(v.end):'Đang gặp')+'<br><strong>'+esc(v.result||(v.end?'Chưa ghi nhận kết quả':'Đang tiếp xúc'))+'</strong></div>'+visitNote87(v)+(proof?'<div class=visit86proofs>'+proof+'</div>':'')+'</article>'
 }
 function visitTabs86(tab){
 return '<div class=sg9>'+bt('Khách đã gặp','customerVisits86()',tab===0?'sel9':'')+bt('Hồ sơ khách hàng',role?"panel11(3,'profiles86')":'customers()',tab===1?'sel9':'')+'</div>'
@@ -651,7 +655,7 @@ function preview(){let v=src();$('vs8').innerHTML=v?'<div class=entry>'+esc(v.re
 function fields49(){let stage=+a.stage.value;for(let k of ['value','renew','code','start','end'])a[k].closest('label').hidden=stage===0||stage===1&&['value','renew','code'].includes(k);if(typeof prices49==='function')prices49(stage)}
 function prices49(stage){let p=$('packs34')?.closest('details');if(p)p.hidden=stage!==2}
 fields49();
-preview();$('vi8').onchange=()=>{let v=src();if(v){a.namedItem('name').value=v.name;a.prod.value=v.product||0;if(!role)packages34();a.date.value=ymd(v.start)}preview()}
+preview();$('vi8').onchange=()=>{let v=src();if(v){a.namedItem('name').value=v.name;a.prod.value=v.product||0;if(!role)packages34();a.date.value=ymd(v.start);if(!id&&a.note&&!a.note.value&&v.note)a.note.value=v.note}preview()}
 if(!role){f.querySelector('button.primary').textContent='Lưu khách hàng';if(id&&!c.step)f.insertAdjacentHTML('beforebegin',bt('Ký HĐ từ hồ sơ đã lưu',"sign38('"+id+"')",'primary'))}
 if(c.stage===2)f.insertAdjacentHTML('afterbegin','<p class=hint>'+labels33[c.step||0]+' · '+esc(c.audit33||'Lưu hồ sơ có giá trị và mã hợp đồng để gửi duyệt.')+'</p>')
 if(role){for(let i of a)i.disabled=true;return}
@@ -2092,7 +2096,7 @@ function syncPayload71(row){
 function syncRaw71(row){return JSON.stringify(syncPayload71(row))}
 function syncPending71(){let a=syncLinked71(),m=a&&syncMeta71(a.uid);if(!m)return 0;return workRows50(a.code).filter(r=>!m.excluded?.includes(String(r.start))&&m.known?.[r.start]?.raw!==syncRaw71(r)).length}
 function syncStatus71(){return gm77Status()}
-function syncPaint71(){let st=syncStatus71();document.querySelectorAll('.sync71btn').forEach(b=>{b.dataset.state=st.color;b.setAttribute('aria-label','Đồng bộ');b.title=st.detail;let l=b.querySelector('.sync71label');if(l&&l.textContent!=='Đồng bộ')l.textContent='Đồng bộ'});let d=syncPanelDialog71?.querySelector('.sync71status');if(d){d.textContent=st.title+' · '+st.detail;d.dataset.state=st.color}let o=syncPanelDialog71?.querySelector('.sync71offline');if(o)o.textContent='Giữ app mở khi mất mạng; hàng chờ được lưu trên máy.'}
+function syncPaint71(){let st=syncStatus71();document.querySelectorAll('.sync71btn').forEach(b=>{b.dataset.state=st.color;b.setAttribute('aria-label','Đồng bộ');b.title=st.detail;let l=b.querySelector('.sync71label');if(l&&l.textContent!=='Đồng bộ')l.textContent='Đồng bộ'});let d=syncPanelDialog71?.querySelector('.sync71status');if(d){d.textContent=st.title+' · '+st.detail;d.dataset.state=st.color}let visit=$('visitSync87');if(visit){let statusText=st.title+((st.title==='Cần kiểm tra'||st.title==='Chưa kết nối kho quản lý'||st.title==='Mất mạng')?' · '+st.detail:'');if(visit.textContent!==statusText)visit.textContent=statusText;visit.dataset.state=st.color;visit.title=st.detail}let o=syncPanelDialog71?.querySelector('.sync71offline');if(o)o.textContent='Giữ app mở khi mất mạng; hàng chờ được lưu trên máy.'}
 function syncSettings71(){/* Đồng bộ luôn nằm ở thanh điều hướng phía trên. */}
 async function syncRequest71(path,options={},auth=syncLinked71()){
  let heads={'apikey':syncKey71,'Content-Type':'application/json',...options.headers};if(auth?.access_token)heads.Authorization='Bearer '+auth.access_token;
@@ -4532,4 +4536,12 @@ body.present #homeHeader64>.homeSession66,body.present #homeHeader64>.homeToolba
 .visit86proofs{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}.visit86proof{min-width:0;flex:1 1 115px;display:grid;gap:5px;font-size:12px;align-content:start}
 .visit86photo{width:100%;max-height:210px;border-radius:8px;object-fit:contain;background:#edf1f6}.visit86proof a{font-size:13px;overflow-wrap:anywhere}
 #visitMore86{margin:12px auto;display:block}#visitMore86[hidden]{display:none!important}
+</style><style id=visit87css>
+.visit87sync{display:flex;align-items:center;gap:8px;max-width:500px;margin:8px auto 0;padding:7px 9px;border-radius:9px;background:#f5f8fc}
+.visit87sync .sync71btn{flex:0 0 auto;font-size:12px;min-height:34px;padding:5px 8px}
+#visitSync87{min-width:0;font-size:12px;line-height:1.4;overflow-wrap:anywhere;color:#49637c}
+#visitSync87[data-state=green]{color:#16764f}#visitSync87[data-state=yellow]{color:#946019}#visitSync87[data-state=red]{color:#a2332a}
+#visitForm #visitNote87{width:100%;box-sizing:border-box;min-height:80px;resize:vertical}
+.visit87note{margin:10px 0;padding:9px 11px;border-radius:8px;background:#f4f7fb;font-size:13px;color:#304963;white-space:normal;overflow-wrap:anywhere}
+.visit87note b{display:block;margin-bottom:4px}.visit87note div{white-space:pre-wrap}
 </style></html>
