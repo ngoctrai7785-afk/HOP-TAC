@@ -1510,13 +1510,15 @@ function menu52Item(r,k,x){return '<button '+(x.pay?'id=payNav36 ':'')+'type=but
 
 function menu88(r,k,groups){
 let n=r===1?pending27():0;
-return '<div class=menu88><button type=button class=menu88toggle aria-expanded="false" aria-controls=menu88Items onclick="menu88Toggle()"><span class=menu88symbol aria-hidden=true>☰</span><span>Menu chức năng</span>'+(r===1?'<span id=supPending56 class=sup56badge '+(!n?'hidden':'')+'>'+n+'</span>':'')+'<span class=menu88arrow aria-hidden=true>⌄</span></button><div id=menu88Items class=menu88items hidden>'+groups.map(([label,ic,items])=>'<section class=menu88group><h3>'+esc(label)+'</h3><div class=menu88links>'+items.map(([page,label,icon])=>menu52Item(r,k,{page,label,icon,pay:r===0?page===7:page===13,review:r===1&&page===12})).join('')+'</div></section>').join('')+'</div></div>'
+let options=groups.map(([label,ic,items])=>'<optgroup label="'+esc(label)+'">'+items.map(([page,label])=>'<option '+((r===0?page===7:page===13)?'id=payNav36 ':'')+(r===1&&page===12?'id=review89 ':'')+'value="'+page+'">'+esc(label)+(r===1&&page===12&&n?' ('+n+')':'')+'</option>').join('')+'</optgroup>').join('');
+return '<div class=menu89><span class=menu89symbol aria-hidden=true>☰</span><select id=menu89Select aria-label="Menu chức năng" onchange="menu89Choose('+r+',this)" >'+'<option value="" selected disabled>Menu chức năng</option>'+options+'</select>'+(r===1?'<span id=supPending56 class=sup56badge '+(!n?'hidden':'')+'>'+n+'</span>':'')+'<span class=menu89arrow aria-hidden=true>⌄</span></div>'
 }
-function menu88Toggle(force){
-let box=$('menu88Items'),b=document.querySelector('#saleDesk .menu88toggle');if(!box||!b)return;
-let open=typeof force==='boolean'?force:box.hidden;
-box.hidden=!open;b.setAttribute('aria-expanded',String(open));
+function menu89Choose(r,select){
+let value=select.value;select.value='';if(value===''||!/^\d+$/.test(value))return;
+let page=Number(value),allowed=r===0?[0,1,6,2,10,11,3,4,7]:r===1?[0,11,4,6,1,2,3,12,14,10,5,13,15,16]:[];
+if(role===r&&allowed.includes(page))menu52Go(r,page)
 }
+function menu88Toggle(force){let select=$('menu89Select');if(select&&force===false)select.value=''}
 function saleMenu55(k){return menu88(0,k,[
 ['Công việc','time',[[0,'Tổng quan','home'],[1,'Bảng công','time'],[6,'Báo cáo hoạt động','doc']]],
 ['Khách hàng','user',[[2,'Danh sách khách hàng','user'],[10,'Đăng ký dùng thử','pen'],[11,'Hồ sơ hợp đồng','doc']]],
@@ -1824,7 +1826,7 @@ function open31(n){panel11(role===2?6:12);type27=n===1?'Lịch và phí':'Nhân 
 function refresh31(){
 if(![1,2].includes(role))return
 let nav=document.querySelector('#saleDesk aside');if(!nav)return
-if(role===1&&$('supPending56')){let n=pending27();$('supPending56').textContent=n;$('supPending56').hidden=!n;}if(role===2&&$('mgrPending57'))$('mgrPending57').textContent=pending27();if(role===2&&$('mgrHomePending73'))$('mgrHomePending73').textContent=pending27();
+if(role===1&&$('supPending56')){let n=pending27();$('supPending56').textContent=n;$('supPending56').hidden=!n;if($('review89'))$('review89').textContent='Duyệt hồ sơ'+(n?' ('+n+')':'');}if(role===2&&$('mgrPending57'))$('mgrPending57').textContent=pending27();if(role===2&&$('mgrHomePending73'))$('mgrHomePending73').textContent=pending27();
 for(let b of nav.querySelectorAll('button')){
 let text=b.textContent.trim()
 if(text.startsWith('Chờ duyệt ·'))b.lastChild.textContent='Chờ duyệt · '+pending27();if(text.startsWith('Duyệt hồ sơ ·'))b.lastChild.textContent='Duyệt hồ sơ · '+pending27()
@@ -4560,4 +4562,15 @@ body.present #homeHeader64>.homeSession66,body.present #homeHeader64>.homeToolba
 #saleDesk .menu88links .navitem52 span{min-width:0}
 @media(min-width:1000px){#saleDesk .menu88items:not([hidden]){grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:420px){#saleDesk .menu88items:not([hidden]){grid-template-columns:1fr;max-height:45vh}}
+</style><style id=menu89css>
+#saleDesk.menu52 aside:has(.menu89){padding:4px 9px;overflow:visible!important}
+#saleDesk .menu89{position:relative;display:flex;align-items:center;min-width:0;width:100%;min-height:44px}
+#saleDesk .menu89 select{width:100%!important;max-width:100%;min-width:0;min-height:44px;box-sizing:border-box;margin:0!important;padding:8px 64px 8px 42px!important;border:1px solid #ffffff50;border-radius:9px;background:#ffffff14;color:#fff;font-size:16px;font-weight:650;appearance:none;-webkit-appearance:none;cursor:pointer}
+#saleDesk .menu89 select option,#saleDesk .menu89 select optgroup{background:#fff;color:#17324c;font-size:16px;font-weight:normal}
+#saleDesk .menu89symbol,#saleDesk .menu89arrow,#saleDesk .menu89 .sup56badge{position:absolute;pointer-events:none;color:#fff}
+#saleDesk .menu89symbol{left:13px;font-size:20px}
+#saleDesk .menu89arrow{right:13px;font-size:24px;line-height:1}
+#saleDesk .menu89 .sup56badge{right:38px}
+#saleDesk .menu89 [hidden]{display:none!important}
+#saleDesk .menu89 select:focus-visible{outline:2px solid #d1eaff;outline-offset:1px}
 </style></html>
