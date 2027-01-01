@@ -1098,7 +1098,7 @@ from31=false;let mgr=role===2,items=nav11.slice(0,8);if(mgr){items[1]='Quản l�
 if(!active11().includes(selected11))selected11=active11()[0]||'SL000'
 context11(selected11)
 openBox('Điều hành',desk48(role,navPage));
-if(k===4){$('picker11').insertAdjacentHTML('beforebegin',tabs27());if(!msg)return hub27()}if(mgr&&k===7){settings15();$('supInner').insertAdjacentHTML('beforeend',qrPanel41());initQR41();return;}if(!mgr&&[2,3,4].includes(k)&&!active11().length){$('supInner').innerHTML=(k===2?bt('Bảng công cá nhân','supTime11()'):'')+'<div class=box13>Chưa có NVKD đã kích hoạt.</div>';return}if(k===12){reset27();return review27()}if(k>=8)return view13(k);if(k===3&&msg!=='profiles86')return customerVisits86(msg==='one86'?selected11:'');if([2,3,4].includes(k)){
+if(k===4){$('picker11').insertAdjacentHTML('beforebegin',tabs27());if(!msg)return hub27()}if(mgr&&k===7){settings15();$('supInner').insertAdjacentHTML('afterbegin',gm91CodePanel());$('supInner').insertAdjacentHTML('beforeend',qrPanel41());initQR41();return;}if(!mgr&&[2,3,4].includes(k)&&!active11().length){$('supInner').innerHTML=(k===2?bt('Bảng công cá nhân','supTime11()'):'')+'<div class=box13>Chưa có NVKD đã kích hoạt.</div>';return}if(k===12){reset27();return review27()}if(k>=8)return view13(k);if(k===3&&msg!=='profiles86')return customerVisits86(msg==='one86'?selected11:'');if([2,3,4].includes(k)){
 $('picker11').innerHTML='<div class=bar><b>Xem theo nhân viên</b><select class=choice11 id=person11>'+(k===2?(mgr?[mgr13,...teams13]:[team12]).map(t=>'<option value="'+t+'">'+esc(pro15(t).name)+' · Bảng công cá nhân</option>').join(''):'')+active11().map(x=>'<option value="'+x+'" '+(x===selected11?'selected':'')+'>'+boss11(x)+' / '+x+' · '+esc(staff11(x).name)+'</option>').join('')+'</select></div>'
 $('person11').onchange=e=>{if(e.target.value===mgr13)return view13(11);if(e.target.value.startsWith('SUP'))return personalTime48(e.target.value);selected11=e.target.value;panel11(k,k===4?"sale":k===3?'profiles86':'')}}
 if(k===0){if(mgr)mgrOverview57();else supOverview56();return}
@@ -2235,8 +2235,8 @@ function gm77Status(){
 }
 function gm77Render(){
  let p=syncPanelDialog71?.querySelector('.sync71content');if(!p)return;
- p.innerHTML='<h2>Đồng bộ dữ liệu · Tự kết nối lại</h2><p class=sync71status></p><p><b>Chỉ cấp quyền kết nối cho tablet quản lý tin cậy.</b> Các tablet quản lý cùng kho nhận dữ liệu nghiệp vụ đã mã hóa. Chỉ dùng dữ liệu mẫu vì chưa có phân quyền máy chủ theo từng nhân viên.</p><p>Tự gửi khi lưu, kiểm tra lại mỗi 30 giây khi có Internet. Đồng bộ hồ sơ, chấm công, khách hàng, hợp đồng, báo cáo, đề xuất, thông báo, lương, cài đặt chung và tệp thư viện đến 4 MB. Nhóm quá lớn hoặc xung đột giữ trên máy và báo cần kiểm tra.</p>'+
- (gm77Session&&gm77Key?'<button type=button class=primary onclick="gm77Kick(true)">Đồng bộ ngay</button>'+(window.auth59?.role===2?'<button type=button class=soft onclick="gm73SeedExisting()">Gửi dữ liệu cũ chưa có trên máy chủ</button>':''):'<button type=button class=soft onclick="gm80Resume(true)">Thử kết nối lại</button><form id=gm77pair><label>Mã kho hoặc link QR riêng<input name=code type=password autocomplete=off required placeholder="Dán mã hoặc đường dẫn QR riêng"></label><button type=submit class=primary >Kết nối thiết bị</button><p class=sync71err role=status></p></form>');
+ p.innerHTML='<h2>Đồng bộ dữ liệu</h2><p class=sync71status></p><p><b>Chỉ cấp quyền kết nối cho tablet quản lý tin cậy.</b> Các tablet quản lý cùng kho nhận dữ liệu nghiệp vụ đã mã hóa. Chỉ dùng dữ liệu mẫu vì chưa có phân quyền máy chủ theo từng nhân viên.</p><p>Tự gửi khi lưu, kiểm tra lại mỗi 30 giây khi có Internet. Đồng bộ hồ sơ, chấm công, khách hàng, hợp đồng, báo cáo, đề xuất, thông báo, lương, cài đặt chung và tệp thư viện đến 4 MB. Nhóm quá lớn hoặc xung đột giữ trên máy và báo cần kiểm tra.</p>'+
+ (gm77Session&&gm77Key?'<button type=button class=primary onclick="gm77Kick(true)">Đồng bộ ngay</button>'+(window.auth59?.role===2?'<button type=button class=soft onclick="gm73SeedExisting()">Gửi dữ liệu cũ chưa có trên máy chủ</button>':''):'<button type=button class=soft onclick="gm80Resume(true)">Thử kết nối lại</button><form id=gm77pair><label>Mã đồng bộ quản lý<input name=code type=password autocomplete=off required placeholder="Nhập mã hoặc dán link QR quản lý"></label><button type=submit class=primary >Kết nối thiết bị</button><p class=sync71err role=status></p></form>');
  let f=p.querySelector('form');if(f)f.onsubmit=gm77Pair;syncPaint71();
 }
 function gm78IsSup(k){return /^sup\.11(?:\.\d{1,6})?$/.test(k)}
@@ -4040,9 +4040,28 @@ QRCode.createBytes = function(buffer, rsBlocks) {
 module.exports = QRCode;
 
 }},cache={};function req(n){if(!cache[n]){const m={exports:{}};cache[n]=m;mods[n](m,m.exports,req)}return cache[n].exports}return req('./index')})();
-function qrPanel41(){if(role!==2)return '';return `<section class="p15" style="display:block;margin-top:14px"><h3>QR cài đặt / đổi thiết bị</h3><p>Quét bằng camera máy mới để mở app. Không chứa PIN hoặc dữ liệu cá nhân.</p><label>Đường dẫn app HTTPS <input id="qrUrl41" type="url" placeholder="https://..." style="width:100%;box-sizing:border-box"></label><div class="line13"><button type="button" onclick="drawQR41()">Tạo QR</button><button type="button" onclick="copyQR41()">Sao chép link</button></div><p id="qrMsg41" role="status"></p><canvas id="qrCanvas41" hidden style="max-width:100%;image-rendering:pixelated"></canvas><p><small>QR riêng chứa quyền truy cập kho tài khoản quản lý. Chỉ quét trên tablet quản lý tin cậy; không gửi QR cho NVKD hoặc công khai. Nếu chưa kết nối kho, QR chỉ mở app.</small></p></section>`}
+function gm91Manager(){return role===2&&window.auth59?.role===2&&!window.support59}
+function gm91CodePanel(){
+ if(!gm91Manager())return '';
+ return '<section class="p15 gm91code"><h3>Mã đồng bộ quản lý</h3><p>Mã giữ nguyên trên các thiết bị quản lý tin cậy. Chỉ nhập một lần.</p><div class="line13"><button type="button" class="primary" onclick="gm91CopyCode()">Sao chép mã</button><button type="button" class="soft" onclick="gm91RevealCode()">Xem mã</button><button type="button" class="soft" onclick="syncPanel71()">Kết nối / kiểm tra</button></div><input id="gm91codeValue" type="password" aria-label="Mã đồng bộ riêng của quản lý" autocomplete="off" readonly hidden><p id="gm91codeStatus" role="status"></p><small>Mã này có quyền truy cập toàn kho. Không gửi cho Sale hoặc Giám sát; tài khoản nhân viên cần phân quyền máy chủ riêng.</small></section>'
+}
+function gm91GetCode(){
+ if(!gm91Manager())throw Error('Chỉ tài khoản Quản lý được xem mã.');
+ if(!gm77Session||!gm77Key||!gm73Code)throw Error('Máy chưa kết nối kho. Hãy kết nối bằng máy quản lý đã đồng bộ.');
+ return gm81Code(gm73Code)
+}
+function gm91RevealCode(){
+ let input=$('gm91codeValue'),status=$('gm91codeStatus');if(!input||!status)return;
+ if(!input.hidden){input.value='';input.type='password';input.hidden=true;status.textContent='Đã ẩn mã.';return}
+ try{input.value=gm91GetCode();input.type='text';input.hidden=false;status.textContent='Chỉ chia sẻ với người quản lý được tin cậy.'}catch(e){status.textContent=e.message}
+}
+async function gm91CopyCode(){
+ let status=$('gm91codeStatus');if(!status)return;
+ try{let code=gm91GetCode();if(!navigator.clipboard?.writeText)throw Error('Không thể sao chép tự động. Bấm Xem mã để sao chép thủ công.');await navigator.clipboard.writeText(code);status.textContent='Đã sao chép mã đồng bộ riêng.'}catch(e){status.textContent=e.message||'Không thể sao chép mã.'}
+}
+function qrPanel41(){if(!gm91Manager())return '';return `<section class="p15" style="display:block;margin-top:14px"><h3>QR cài đặt / đổi thiết bị</h3><p>Quét bằng camera máy mới để mở app. Không chứa PIN hoặc dữ liệu cá nhân.</p><label>Đường dẫn app HTTPS <input id="qrUrl41" type="url" placeholder="https://..." style="width:100%;box-sizing:border-box"></label><div class="line13"><button type="button" onclick="drawQR41()">Tạo QR</button><button type="button" onclick="copyQR41()">Sao chép link</button></div><p id="qrMsg41" role="status"></p><canvas id="qrCanvas41" hidden style="max-width:100%;image-rendering:pixelated"></canvas><p><small>QR riêng chứa quyền truy cập kho tài khoản quản lý. Chỉ quét trên tablet quản lý tin cậy; không gửi QR cho NVKD hoặc công khai. Nếu chưa kết nối kho, QR chỉ mở app.</small></p></section>`}
 function currentQR41(){if(location.protocol!=='https:')throw Error('QR chỉ tạo khi mở đúng bản online.');let u=new URL('./v51.html',location.href);u.searchParams.set('build','reconnect81');if(!gm73Code||!gm77Session||role!==2||window.auth59?.role!==2||window.support59)throw Error('Chưa kết nối kho. Không tạo QR chuyển máy từ thiết bị này. Dùng máy quản lý đã đồng bộ.');u.hash='gm73='+gm73Code;return u.href}
-function initQR41(){if(role!==2)return;let e=$('qrUrl41');if(!e)return;e.readOnly=true;try{e.value=currentQR41();drawQR41()}catch(ex){e.value='';$('qrMsg41').textContent=ex.message}}
+function initQR41(){if(!gm91Manager())return;let e=$('qrUrl41');if(!e)return;e.readOnly=true;try{e.value=currentQR41();drawQR41()}catch(ex){e.value='';$('qrMsg41').textContent=ex.message}}
 function validQR41(){return currentQR41()}
 function drawQR41(){if(role!==2)return;let c=$('qrCanvas41'),m=$('qrMsg41');c.hidden=true;try{let u=validQR41(),q=new QR41(-1,1);q.addData(u);q.make();let n=q.getModuleCount(),k=Math.max(3,Math.floor(300/(n+8)));c.width=c.height=(n+8)*k;let x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';for(let r=0;r<n;r++)for(let j=0;j<n;j++)if(q.isDark(r,j))x.fillRect((j+4)*k,(r+4)*k,k,k);c.hidden=false;m.textContent='QR sẵn sàng. Không chia sẻ QR quản lý công khai.'}catch(e){m.textContent=e.message||'Không tạo được QR.'}}
 async function copyQR41(){try{let u=validQR41();await navigator.clipboard.writeText(u);$('qrMsg41').textContent='Đã sao chép link.'}catch{$('qrUrl41').select();$('qrMsg41').textContent='Hãy sao chép đường dẫn đã chọn.'}}
@@ -4569,7 +4588,7 @@ body.present #homeHeader64>.homeSession66,body.present #homeHeader64>.homeToolba
 #saleDesk .menu88links .navitem52 span{min-width:0}
 @media(min-width:1000px){#saleDesk .menu88items:not([hidden]){grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:420px){#saleDesk .menu88items:not([hidden]){grid-template-columns:1fr;max-height:45vh}}
-</style><style id=menu89css>
+</style><style id=gm91css>.gm91code input:not([hidden]){display:block;width:100%;box-sizing:border-box;margin-top:8px;font-family:monospace}.gm91code [hidden]{display:none!important}.gm91code .line13{display:flex;flex-wrap:wrap;gap:8px}.gm91code h3{margin:0 0 8px}</style><style id=menu89css>
 #saleDesk.menu52 aside:has(.menu89){padding:4px 9px;overflow:visible!important}
 #saleDesk .menu89{position:relative;display:flex;align-items:center;min-width:0;width:100%;min-height:44px}
 #saleDesk .menu89 select{width:100%!important;max-width:100%;min-width:0;min-height:44px;box-sizing:border-box;margin:0!important;padding:8px 64px 8px 42px!important;border:1px solid #ffffff50;border-radius:9px;background:#ffffff14;color:#fff;font-size:16px;font-weight:650;appearance:none;-webkit-appearance:none;cursor:pointer}
